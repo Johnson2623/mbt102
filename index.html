@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}.coin4{display:inline-block;border:2px solid #b78b38;border-radius:50%;padding:8px;color:var(--fg);background:var(--card)}#nav4{border:2px solid var(--now)}#nav4 label{display:block;margin-bottom:8px}
+.q54[hidden]{display:none!important}.answers54{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}.answers54 button{min-height:42px;padding:6px 4px;font-size:13px;white-space:normal;line-height:1.25}.answers54 button.ans-alt{grid-column:span 2;background:var(--bg);color:var(--mute);font-size:13px;min-height:36px}.answers54 button.ans-alt:last-child{grid-column:span 3}.answers54 button[aria-pressed=true]{background:#6940a5!important;color:#fff!important;border-color:#6940a5!important}
+@media (max-width:420px){.answers54{grid-template-columns:repeat(3,minmax(0,1fr))}.answers54 button.ans-alt{grid-column:span 1}.answers54 button.ans-alt:last-child{grid-column:span 2}}
+.toast58{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:999;max-width:90vw;text-align:center}
+.toast58.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.cascade58{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+@media (max-width:480px){.cascade58{grid-template-columns:1fr}}#days42 label{display:block;margin:10px 0}#panel-test h2{color:#7547a5}#panel-route h2{color:#a45b16}#panel-plan h2{color:#23744b}
+</style>
+<title>易經 × MBTI 人格智慧人生起卦工作室 v6.0 — 48大人生主題與六十四卦3,072組生活情境深度分析版</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+/* 單欄響應式：分頁導覽（抽爻起卦／九型路線／現況定卦） */
+:root{
+ --bg:#eef1ee;--card:#fbfcfb;--fg:#1c2a27;--mute:#556661;--line:#cbd5d1;--on:#fff;
+ --now:#0b57d0;--next:#b8146b;--habit:#b54708;--adj:#146c2e;--me:#6b21a8;--accent:#c62828;--core:#7d5b00;--core-b:#c99700;
+ --w木:#246b28;--w火:#b52222;--w土:#855300;--w金:#5c5c66;--w水:#1256a3
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--on:#1a0b09;
+ --now:#7cc0ff;--next:#ff85cc;--habit:#ff944d;--adj:#86f79e;--me:#d1a8ff;--accent:#ff7b73;--core:#ffe566;--core-b:#f0c43c;
+ --w木:#82d686;--w火:#ff8c82;--w土:#ebc059;--w金:#d9d9e2;--w水:#7ebcff;
+ color-scheme:dark
+}}
+:root[data-theme="dark"]{
+ --bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--on:#1a0b09;
+ --now:#7cc0ff;--next:#ff85cc;--habit:#ff944d;--adj:#86f79e;--me:#d1a8ff;--accent:#ff7b73;--core:#ffe566;--core-b:#f0c43c;
+ --w木:#82d686;--w火:#ff8c82;--w土:#ebc059;--w金:#d9d9e2;--w水:#7ebcff;
+ color-scheme:dark
+}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 "Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:36rem;margin:auto;padding-block:20px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+h1,h2{font-family:"Noto Serif TC",serif;margin:0;letter-spacing:.02em}
+h1{font-size:23px}h2{font-size:20px}
+p{color:var(--mute);margin:4px 0 14px}
+fieldset{border:0;padding:0;margin:0 0 12px;display:flex;gap:10px;flex-wrap:wrap}
+fieldset label{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:var(--card);border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
+button{font:inherit;font-weight:700;background:var(--accent);color:var(--on);border:0;border-radius:6px;padding:10px 20px;cursor:pointer;width:100%}
+button.sub{font-weight:400;background:var(--card);color:var(--fg);border:1px solid var(--line);padding:6px 12px;width:auto;font-size:14px;border-radius:6px}
+button.sub:hover{border-color:var(--fg)}
+.theme-btn{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;width:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 14px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;position:sticky;top:6px;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tabs button{background:transparent;color:var(--mute);font-size:13.5px;padding:8px 4px;border-radius:7px;font-weight:700;border:0;transition:background .15s,color .15s;line-height:1.25}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on)}
+.panel[hidden]{display:none}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px;margin-top:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.row{display:grid;grid-template-columns:3em 1fr 3.5em;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}
+.yao{display:flex;gap:18%;height:12px}.yao i{flex:1;background:var(--fg)}
+.chg .yao i{background:var(--accent)}.chg{color:var(--accent);font-weight:700}
+select,input[type="text"]{font:inherit;width:100%;padding:8px 10px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;margin-top:4px}
+option,optgroup{background:var(--card);color:var(--fg)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.pick{grid-template-columns:1fr}}
+.pick label.is-picked,.custom-q.is-picked{color:var(--me);font-weight:700}
+.pick label.is-picked select,.custom-q.is-picked input[type="text"]{border-color:var(--me);border-width:2px;color:var(--me)}
+.custom-q{display:block;margin-bottom:10px}
+h3{margin:14px 0 4px;font-size:16.5px;font-weight:700}
+dl{margin:0}dt{font-weight:700;margin-top:8px}dd{margin:0}
+.wx{font-size:14px;color:var(--fg);margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.el{display:inline-block;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 6px;margin:0 2px;font-weight:700}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s}
+.ck:has(input:checked){color:var(--me);border-color:var(--me);border-left-color:var(--me);background:color-mix(in srgb,var(--me) 8%,var(--card))}
+.ck.ck-core{color:var(--core);border-color:color-mix(in srgb,var(--core-b) 55%,var(--line));border-left-color:var(--core-b);background:color-mix(in srgb,var(--core-b) 9%,var(--card))}
+.ck.ck-core:has(input:checked){color:var(--me);border-color:var(--me);border-left-color:var(--core-b);background:color-mix(in srgb,var(--me) 8%,var(--card))}
+.ck input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--me)}
+.ck-no{font-size:12px;color:inherit;opacity:.75;min-width:1.6em;margin-top:3px;font-variant-numeric:tabular-nums}
+.ck-k{display:inline-block;font-weight:700;color:inherit;margin-right:2px}
+.core-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--core);border:1px solid var(--core-b);border-radius:4px;padding:0 5px;margin-right:4px;vertical-align:1px}
+#checks.only-core .ck:not(.ck-core){display:none}
+ul,ol{margin:6px 0;padding-left:1.3em}
+
+/* 語意色系統：邊框、標題與標籤使用語意色，內文維持高對比主文字色 */
+.k-now{--k:var(--now)}.k-next{--k:var(--next)}.k-habit{--k:var(--habit)}.k-adj{--k:var(--adj)}.k-me{--k:var(--me)}.k-warn{--k:var(--accent)}.k-core{--k:var(--core)}
+.k-now,.k-next,.k-habit,.k-adj,.k-me,.k-warn,.k-core{color:var(--k)}
+section[class*="k-"],div.d-card[class*="k-"]{color:var(--fg)}
+section[class*="k-"] :is(h2,h3,summary,.shift-tag,.term-note),div.d-card[class*="k-"] :is(h3,summary,.term-note){color:var(--k)}
+section[class*="k-"]>p:first-child{color:var(--k);font-weight:700}
+section[class*="k-"]{border-color:var(--k);border-width:2px;border-top-width:5px;background:color-mix(in srgb,var(--k) 3.5%,var(--card))}
+.danger-sub{font-weight:600;background:var(--card);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));padding:6px 12px;width:auto;font-size:13.5px;border-radius:6px}
+.danger-sub:hover{background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+.q-preview-box{margin:8px 0 12px;padding:10px 12px;border-left:4px solid var(--me);background:color-mix(in srgb,var(--me) 6%,var(--card));border-radius:0 6px 6px 0;font-size:15px;color:var(--fg)}
+.q-preview-box small{display:block;color:var(--me);font-weight:700;font-size:12.5px;margin-bottom:2px}
+.q-jump-grid{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}
+.q-jump-btn{width:auto;min-width:32px;height:32px;padding:0 6px;font-size:13px;font-weight:700;border-radius:6px;background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.q-jump-btn.is-answered{background:color-mix(in srgb,var(--me) 14%,var(--card));color:var(--me);border-color:color-mix(in srgb,var(--me) 45%,var(--line))}
+.q-jump-btn.is-current{border:2px solid var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+progress{-webkit-appearance:none;appearance:none;height:10px;border-radius:999px;overflow:hidden;border:0;background:color-mix(in srgb,var(--line) 65%,var(--bg));margin:2px 0 10px}
+progress::-webkit-progress-bar{background:color-mix(in srgb,var(--line) 65%,var(--bg));border-radius:999px}
+progress::-webkit-progress-value{background:var(--now);border-radius:999px;transition:width .25s ease}
+progress::-moz-progress-bar{background:var(--now);border-radius:999px}
+.head-btns{display:flex;gap:6px;align-items:center}
+section.link-card{border:2px solid var(--me);grid-column:1/-1}
+.d-card{margin-top:12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--k,var(--line)) 35%,var(--line));border-left:4px solid var(--k,var(--line));background:color-mix(in srgb,var(--k,transparent) 4%,var(--bg));border-radius:0 6px 6px 0}
+.d-card h3{margin:0 0 6px;font-size:16px}
+.d-card p,.d-card li{margin:4px 0}
+.d-card .d-sub{font-size:14px;opacity:.9;margin-bottom:8px}
+.yaod{margin-top:8px;border-top:1px dashed color-mix(in srgb,var(--k,var(--line)) 45%,var(--line));padding-top:6px}
+.yaod summary{cursor:pointer;font-size:14px;font-weight:700;user-select:none;padding:4px 0}
+.yaod ul{margin:6px 0 2px;font-size:14px}
+.d-note{margin:16px 0 0;padding:10px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 6px 6px 0;font-size:13.5px;color:var(--mute)}
+.d-note p{margin:4px 0;color:var(--mute)}
+.source-banner{margin:0 0 12px;padding:12px 14px;border-radius:8px;border:1.5px solid var(--k,var(--me));border-left:5px solid var(--k,var(--me));background:color-mix(in srgb,var(--k,var(--me)) 6%,var(--card));color:var(--fg)}
+.source-banner .sb-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--k,var(--me));border:1px solid currentColor;background:color-mix(in srgb,var(--k,var(--me)) 10%,var(--card));margin-bottom:6px}
+.source-banner h3{margin:0 0 4px;font-size:16px;color:var(--k,var(--me))}
+.source-banner p{margin:4px 0;font-size:14px;color:var(--fg)}
+.source-banner .sb-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fork-card{grid-column:1/-1;border:2px solid var(--accent);border-top-width:5px;background:color-mix(in srgb,var(--accent) 3.5%,var(--card));border-radius:8px;padding:16px}
+.fork-card>p:first-child{color:var(--accent);font-weight:700;margin-bottom:4px}
+.fork-card>h2{color:var(--accent);margin-bottom:6px}
+.fork-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+.fork-opt{padding:12px 14px;border-radius:8px;border:1.5px solid var(--k,var(--line));border-left:5px solid var(--k,var(--line));background:color-mix(in srgb,var(--k,transparent) 5%,var(--card));display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.fork-opt h3{margin:0;font-size:15.5px;color:var(--k)}
+.fork-opt p{margin:0;font-size:13.5px;color:var(--fg);line-height:1.55}
+.fork-opt .fork-btns{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.fork-opt .fork-btns button{width:100%;text-align:center}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font-size:12.5px;font-weight:700}
+.legend span{border:1.5px solid currentColor;border-radius:999px;padding:2px 10px;background:color-mix(in srgb,currentColor 12%,var(--card))}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px;font-size:14px;color:var(--mute)}
+.bar-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.bar-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.core-hint{color:var(--core);font-weight:700;border:1px solid var(--core-b);background:color-mix(in srgb,var(--core-b) 12%,var(--card));border-radius:999px;padding:1px 10px;font-size:13px;white-space:nowrap}
+.core-toggle{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--core-b);border-radius:999px;font-size:13px;font-weight:700;color:var(--core);background:var(--card);cursor:pointer;user-select:none}
+.core-toggle input{margin:0;accent-color:var(--core-b)}
+.stale{background:var(--card);border:1.5px dashed var(--accent);color:var(--accent);font-weight:700;padding:8px 12px;border-radius:6px;font-size:14px;margin-top:12px;display:none}
+.shift-tag{font-size:14px;margin:4px 0 10px}
+.term-note{display:inline-block;font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:0 7px;margin:0 3px 0 5px;vertical-align:1px;background:color-mix(in srgb,currentColor 8%,var(--card));white-space:nowrap}
+.act-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.copy-btn{width:auto;background:var(--card);color:var(--me);border:1.5px solid var(--me);padding:7px 14px;font-size:14px;border-radius:6px}
+.copy-btn:hover{background:color-mix(in srgb,var(--me) 10%,var(--card))}
+.jump-btn{width:auto;background:transparent;color:var(--now);border:1px solid var(--now);padding:5px 11px;font-size:13px;border-radius:6px;margin-top:8px}
+.jump-btn:hover{background:color-mix(in srgb,var(--now) 10%,var(--card))}
+footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+
+.quick-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;background:color-mix(in srgb,var(--now) 6%,var(--card));border:1.5px solid var(--now);border-radius:8px}
+.quick-bar-title{width:100%;font-size:13.5px;font-weight:700;color:var(--now);margin:0 0 2px}
+.quick-bar button{flex:1 1 13rem;min-height:42px;font-size:14px;padding:8px 12px}
+.detail-fold{grid-column:1/-1;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.detail-fold>summary{cursor:pointer;font-weight:700;color:var(--me);padding:12px 14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.detail-fold>summary::-webkit-details-marker{display:none}
+.detail-fold>summary::after{content:"▼";font-size:12px;opacity:.75;transition:transform .2s}
+.detail-fold[open]>summary::after{transform:rotate(180deg)}
+.detail-fold-body{padding:0 14px 14px;border-top:1px dashed var(--line)}
+.jump-fold592{margin:8px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.jump-fold592>summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--mute);padding:8px 12px;user-select:none}
+.jump-fold592 .q-jump-grid{margin:8px 12px 12px}
+.unsure-guide592{margin-top:12px;padding:12px;border-radius:8px;border:1px dashed var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--card))}
+.unsure-guide592 p{margin:0 0 8px;font-size:14px;color:var(--fg)}
+.unsure-guide592 .ug-btns{display:flex;flex-wrap:wrap;gap:8px}
+.unsure-guide592 .ug-btns button{width:auto;min-height:40px;font-size:13.5px;padding:6px 12px}
+.plan-badge592{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 12px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--me);background:color-mix(in srgb,var(--me) 8%,var(--card));color:var(--fg);font-size:13.5px;font-weight:700}
+.plan-badge592 .pb-tag{padding:1px 8px;border-radius:999px;border:1px solid var(--me);color:var(--me);background:var(--card);font-size:12px}
+.plan-badge592 .pb-hex{padding:1px 8px;border-radius:999px;border:1px solid var(--adj);color:var(--adj);background:var(--card);font-size:12px}
+</style>
+
+<main>
+<div class="top-head">
+ <h1>易經 × MBTI 人格智慧人生起卦工作室 v6.0</h1>
+ <div class="head-btns">
+  <button type="button" class="theme-btn" id="legendBtn" aria-expanded="false" aria-controls="legendBar">🎨 色碼</button>
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="切換淺色或深色主題">☀️ 淺色</button>
+ </div>
+</div>
+<div class="legend" id="legendBar" aria-label="顏色說明" hidden>
+ <span style="color:var(--now)">藍：現況／起點</span>
+ <span style="color:var(--next)">玫紅：之卦（象徵性轉變方向）</span>
+ <span style="color:var(--habit)">橘：慣性／留意</span>
+ <span style="color:var(--adj)">綠：成長／行動</span>
+ <span style="color:var(--me)">紫：你的問題與依據</span>
+ <span style="color:var(--accent)">紅：變爻／操作</span>
+ <span style="color:var(--core)">金：核心問題</span>
+</div>
+<nav class="tabs" role="tablist" aria-label="功能分頁">
+ <button type="button" role="tab" data-tab="cast" aria-selected="true" aria-controls="panel-cast">1. 起卦問事</button>
+ <button type="button" role="tab" data-tab="test" aria-selected="false" aria-controls="panel-test">2. 依現況定卦</button>
+ <button type="button" role="tab" data-tab="route" aria-selected="false" aria-controls="panel-route">3. 斷卦／解卦建議</button>
+ <button type="button" role="tab" data-tab="plan" aria-selected="false" aria-controls="panel-plan">4. 行動計畫</button>
+</nav><p id="progress42" aria-live="polite"></p>
+
+<div id="panel-cast" class="panel" role="tabpanel">
+ <p>心裡想好一個問題，由下往上抽六爻。<span style="color:var(--accent)">可從48 大主題任選一題（一次限選一題），或直接自行輸入問題</span>；不選不填直接起卦，會顯示目前主題解讀，並同步對照你所選的 MBTI 16 型人格視角。<span style="color:var(--accent)">起卦完成後，可選擇直接帶入卦象前往「<b>3. 斷卦／解卦建議</b>」看解析，或先到「<b>2. 依現況定卦</b>」用生活經驗交叉比對。</span></p>
+ <label style="display:block;margin-bottom:12px">選擇最像自己的個性（各頁同步）<select id="type2"></select></label>
+ <div class="cascade58">
+  <label>1. 問題大類（14 類）<select id="group"></select></label>
+  <label>2. 具體人生主題（48 項）<select id="topicSelect58"></select></label>
+ </div>
+ <label style="display:block;margin-bottom:10px">3. 選擇反思問題（選填，不選則依上方主題解讀）<select id="singleQ58"><option value="">請選擇反思問題（可不選）</option></select></label>
+ <label style="display:block;margin-bottom:12px">內在心情與想法視角（可自動推薦）<select id="inner"><option value="auto">智慧推薦</option></select></label>
+ <div id="qs" hidden></div>
+ <label class="custom-q" id="customQWrap">或自行輸入想問的問題（選填，輸入後會自動清除上方下拉選項）<input type="text" id="customQ" placeholder="例如：我該接下這個新專案嗎？" maxlength="500"></label>
+ <div id="customAreaWrap55" hidden style="margin-bottom:10px"><label style="font-size:14px;color:var(--me);font-weight:700">自訂提問對照的人生主題（各頁同步）<select id="customArea55"></select></label></div>
+ <div class="bar"><span id="qhint">未選特定問題（顯示目前主題解讀）</span><button type="button" class="sub" id="clearQ">清除問題</button></div>
+ <div id="selectedQPreview" class="q-preview-box" hidden></div>
+ <details style="margin:12px 0"><summary style="cursor:pointer;font-weight:700;color:var(--now);padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px">💡 不知道怎麼問？展開「幫我想一個好問題」引導器</summary>
+ <section id="nav4" style="margin-top:8px"><h2>幫我想一個好問題</h2><div class="pick"><label>我遇到了什麼事<select id="scene4"></select></label><label>我想知道什麼<select id="mode4"></select></label><label>想問多久的事<select id="period4"></select></label><label>發生了什麼事<input id="event4" type="text" maxlength="180" placeholder="例如：是否接受新工作"></label></div><p id="preview4" class="k-me"></p><p id="quality4" aria-live="polite"></p><button type="button" class="sub" id="apply4">使用這個問題</button></section>
+ </details><fieldset aria-label="起卦方法">
+  <label><input type="radio" name="m" id="coin" value="coin" checked> 三枚銅錢</label>
+  <label><input type="radio" name="m" value="shell"> 龜殼搖錢（模擬）</label><label><input type="radio" name="m" id="yarrow" value="yarrow"> 蓍草機率</label>
+ </fieldset>
+ <button type="button" id="go">起卦</button><div id="coins4" aria-live="polite"></div>
+ <div class="out" id="out" aria-live="polite"></div>
+</div>
+
+<div id="panel-route" class="panel" role="tabpanel" hidden>
+ <div id="sourceBanner" class="source-banner k-me" aria-live="polite"></div>
+ <h2>改善現況的建議/方向</h2>
+ <p>上方三卡看「起點卦象、依現況的卦象、解套／新局卦象」的對照與變動幅度；下方詳解看「爻變拆解與可做的小練習」。這是自我反思類比，未經驗證，不宜用來評斷他人。</p>
+ <div class="pick">
+  <label>個性類型<select id="type"></select></label>
+  <label>主題<select id="area"></select></label>
+ </div>
+ <div class="out" id="route" aria-live="polite"></div>
+ <section id="detail" style="margin-top:12px"></section>
+</div>
+
+<div id="panel-test" class="panel" role="tabpanel" hidden>
+ <h2 id="ctitle">了解自己的現況（64種生活情境比對）</h2>
+ <p id="cdesc"><b>為什麼起完卦還要做「2. 依現況定卦」？</b>「1. 起卦問事」提供的是隨機抽出的<b>卦象視角</b>（看局勢與轉化線索），但抽中某個卦不代表你這兩週的真實行為已經走到那個狀態；<span style="color:var(--accent)">本頁則用最近兩週的實際生活經驗進行<b>現實校準</b>，幫你確認哪一卦最貼近現況、避免只憑單一卦象下定論。</span><b>（此為選修交叉驗證步驟：若你對剛抽出的卦已經很有感覺，可直接點擊起卦結果下方路線 B 的「以本卦前往 3. 斷卦／解卦建議」一鍵帶入，不必硬性經過本頁。）</b></p>
+ <div class="pick">
+  <label>個性類型<select id="type3"></select></label>
+  <label>主題<select id="carea"></select></label>
+ </div>
+ <label id="mode44Wrap">想回答多少問題？（選「全部 64 卦」時適用；「起卦相關卦」自動精簡為核心 8 題）<select id="mode44"><option value="16" selected>核心問題(16題)</option><option value="32">快速了解（32題）</option><option value="64">一般了解（64題）</option><option value="128">深入了解（128題）</option></select></label><label style="display:block;margin-top:10px">比對卦象範圍（選「僅比對起卦相關卦」自動改為核心 8 題；選「全部 64 卦」則依上方題數出題）<select id="scope59"><option value="cast">僅比對前次起卦相關卦（本／之／互／錯／綜卦）</option><option value="all" selected>全部 64 卦（完整生活情境比對）</option></select></label><p id="scopeHint59" style="font-size:13.5px;color:var(--mute);margin:6px 0 8px"></p><div class="bar">
+  <div class="bar-info"><span id="ccount">已勾選 0 項（依實際經驗勾選，不必湊數）</span><span class="core-hint">5 級符合度計分；不確定及不適用不計分</span></div>
+  <div class="bar-acts">
+   <label class="core-toggle"><input type="checkbox" id="onlyCore"> 只看未回答題</label>
+   <button type="button" class="sub" id="clearC">清除回答</button>
+  </div>
+ </div>
+ <div id="checks" style="margin:8px 0 12px"></div>
+ <button type="button" id="judge">依現況定卦,點選後看下方結果</button>
+ <div class="stale" id="cstale">勾選項目已變更，請點擊上方按鈕更新分析結果。</div>
+ <div class="out" id="cresult" aria-live="polite"></div>
+</div>
+
+<div id="panel-plan" class="panel" role="tabpanel" hidden><h2>把想法變成行動</h2><p>整合目前同一主題的結果。未完成的步驟會清楚標示，不會假裝已有結果。</p><div id="combined42"></div><h3>我的七天行動計畫</h3><p>依現實情況調整，勾選完成的事項。內容只保留在本次開啟期間。</p><div id="days42"></div><label>我想補充的事情<textarea id="note42" rows="3" style="width:100%"></textarea></label><button id="copy42" type="button">複製綜合分析與行動計畫</button><p id="copyStatus42" aria-live="polite"></p></div><footer>紅色為變爻（老陰、老陽），之卦（象徵性轉變方向）是變爻陰陽反轉的結果。結果為隨機抽樣，僅供娛樂與反思，不具預測力。陰陽五行以下卦為內、上卦為外解讀，不同於梅花易數的體用法。48 主題內容為內在成長與外在生活領域的規則化反思延伸，非獨立驗證的人格模型。詮釋是依卦義做的現代解讀，不含卦辭、爻辭；若關係中有暴力或安全疑慮，請直接求助。</footer>
+<div id="toast58" class="toast58" role="status" aria-live="polite"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const escHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// 1. 深淺色手動切換（自動／淺色／深色）
+const THEME_MODES=["auto","light","dark"];
+const THEME_LABELS={auto:"🌓 自動",light:"☀️ 淺色",dark:"🌙 深色"};
+let curTheme="light";
+try{const saved=localStorage.getItem("iching_theme");if(THEME_MODES.includes(saved))curTheme=saved}catch(e){}
+function applyTheme(mode){
+ curTheme=mode;
+ if(mode==="auto")document.documentElement.removeAttribute("data-theme");
+ else document.documentElement.setAttribute("data-theme",mode);
+ $("themeBtn").textContent=THEME_LABELS[mode];
+ try{localStorage.setItem("iching_theme",mode)}catch(e){}
+}
+$("themeBtn").onclick=()=>{
+ const next=THEME_MODES[(THEME_MODES.indexOf(curTheme)+1)%THEME_MODES.length];
+ applyTheme(next);
+};
+applyTheme(curTheme);
+// 色碼圖例切換
+$("legendBtn").onclick=()=>{
+ const bar=$("legendBar");
+ const open=bar.hidden;
+ bar.hidden=!open;
+ $("legendBtn").setAttribute("aria-expanded",open?"true":"false");
+};
+// 完整傳統卦名輔助（如：水雷屯（屯））
+function hexFullNameByIndex(idx){
+ for(let lo=0;lo<8;lo++){
+  const up=KW[lo].indexOf(idx+1);
+  if(up>=0){
+   const full=lo===up?T[lo]+"為"+S[lo]:S[up]+S[lo]+N[idx];
+   return `${idx+1}. ${full}（${N[idx]}）`;
+  }
+ }
+ return `${idx+1}. ${N[idx]}`;
+}
+
+
+// 2. 分頁導覽切換
+function scrollToTop592(){
+ try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}
+ document.documentElement.scrollTop=0;
+ document.body.scrollTop=0;
+}
+function switchTab(name){
+ document.querySelectorAll('.tabs [role="tab"]').forEach(btn=>{
+  const on=btn.dataset.tab===name;
+  btn.setAttribute("aria-selected",on?"true":"false");
+ });
+ ["cast","route","test","plan"].forEach(p=>{$("panel-"+p).hidden=p!==name});
+ scrollToTop592();
+}
+document.querySelectorAll('.tabs [role="tab"]').forEach(btn=>{
+ btn.onclick=()=>switchTab(btn.dataset.tab);
+});
+
+// 3. 通用剪貼簿複製（支援本機與嵌入環境）
+const SUMMARIES={cast:"",route:"",test:""};
+function copySummary(btn,key){
+ const text=SUMMARIES[key]||"";
+ if(!text)return;
+ const done=()=>{
+  const orig=btn.dataset.orig||btn.textContent;
+  btn.dataset.orig=orig;
+  btn.textContent="✓ 已複製到剪貼簿";
+  setTimeout(()=>{btn.textContent=orig},1800);
+ };
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+ }else fallbackCopy(text,done);
+}
+function fallbackCopy(text,cb){
+ const ta=document.createElement("textarea");
+ ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+ document.body.appendChild(ta);ta.select();
+ try{document.execCommand("copy");cb()}catch(e){}
+ ta.remove();
+}
+document.addEventListener("click",e=>{
+ const cp=e.target.closest("[data-copy]");
+ if(cp){copySummary(cp,cp.dataset.copy);return}
+ const jp=e.target.closest("[data-jump-area]");
+ if(jp){
+  syncArea(jp.dataset.jumpArea);
+  switchTab("route");
+ }
+});
+
+// 卦序索引：下卦、上卦皆以「初爻為最低位」編碼 0..7
+const T=["坤","震","坎","兌","艮","離","巽","乾"], S=["地","雷","水","澤","山","火","風","天"];
+// KW[下][上]
+const KW=[
+[2,16,8,45,23,35,20,12],
+[24,51,3,17,27,21,42,25],
+[7,40,29,47,4,64,59,6],
+[19,54,60,58,41,38,61,10],
+[15,62,39,31,52,56,53,33],
+[36,55,63,49,22,30,37,13],
+[46,32,48,28,18,50,57,44],
+[11,34,5,43,26,14,9,1]];
+const N="乾 坤 屯 蒙 需 訟 師 比 小畜 履 泰 否 同人 大有 謙 豫 隨 蠱 臨 觀 噬嗑 賁 剝 復 无妄 大畜 頤 大過 坎 離 咸 恆 遯 大壯 晉 明夷 家人 睽 蹇 解 損 益 夬 姤 萃 升 困 井 革 鼎 震 艮 漸 歸妹 豐 旅 巽 兌 渙 節 中孚 小過 既濟 未濟".split(" ");
+const W={coin:[2,6,6,2],yarrow:[1,5,7,3]};
+// 依卦序 1..64：[主題, 生命, 生活, 職場, 婚姻]
+const I=[["主動開創","精力與志向正旺的階段，適合立大目標，也要提防過度自信。","開始運動、進修等自我要求高的計畫，重點是持續。","升任主管、創業、帶領專案。敢扛責任，但別獨斷。","兩人都強勢，容易爭主導權。需要分工，也要有人願意讓。"],["承載配合","沉澱、累積、支持他人的階段，成果來得慢而穩。","照顧家人、整理環境、打基本功。","擔任幕僚或執行角色。把事做實，勝過搶先表現。","包容與陪伴是力量，但付出要被看見，不能單方面犧牲。"],["起步艱難","剛換跑道或人生新階段，混亂是正常的。","搬家、育兒初期，事情一起湧上來。","新創或新部門草創。先找幫手、定優先順序，不急著擴張。","新婚磨合期。先建立基本默契，再談長遠規畫。"],["啟蒙學習","對方向懵懂，需要老師或榜樣。","學新技能、教養孩子。肯問比裝懂重要。","新人受訓或指導新人。要有耐心，也要有規矩。","還不懂彼此的期待。直接問，少猜測。"],["等待時機","條件未齊，等待期間養好自己。","等考試放榜、等檢查結果、等房屋交屋。照常吃睡。","等預算、等升遷、等客戶回覆。備妥方案，不催逼。","對方還沒準備好結婚或生子。給時間，同時約定何時再談。"],["爭執對立","價值觀衝突浮上檯面，需要分辨哪些值得爭。","鄰里、消費、租屋糾紛。留紀錄，優先調解。","功勞歸屬、合約爭議。講證據，見好就收。","爭對錯讓感情受損。先停火，必要時找第三方協助。"],["組織作戰","面對硬仗，需要紀律和長期部署。","辦大型活動、全家應對突發事件。要有人統籌。","帶團隊攻目標。規則清楚、指揮單一、賞罰公平。","一起面對房貸或照護長輩。是隊友，不是上下屬。"],["親近結盟","尋找歸屬與同路人。","加入社團、經營社區與朋友圈。","選對主管與合作夥伴，早點表態合作。","親密與信任升溫的時期。靠近要真誠，別只為怕孤單。"],["小有積蓄","力量還不夠大，先小步累積。","存錢、養習慣，暫時受些限制。","提案卡關、資源有限。先做小成果換取信任。","小摩擦如密雲不雨。把悶著的話溫和說開。"],["謹慎行事","走在有風險的路上，分寸決定結果。","開車、簽約、與難相處的人往來，守禮守規。","向強勢主管或大客戶進言。態度恭敬，立場清楚。","碰觸敏感話題或姻親關係時，注意語氣與界線。"],["通達順暢","內外協調的好時期，記得居安思危。","身心與家務都順，適合完成想做的事。","上下溝通良好，推動改革正是時候。","彼此願意交流、和樂。趁關係好時處理舊問題。"],["閉塞不通","低潮期，努力暫時得不到回應。","計畫接連受阻。收斂開支，保存體力。","上下脫節、小圈子當道。守住原則，另做準備。","冷戰、各過各的。從一件小事重啟對話。"],["志同道合","找到共同理想的群體。","志工、共學、合購等公開合作。","跨部門協作。目標公開，避免只照顧自己人。","有共同目標的伴侶關係，也要容許彼此不同。"],["豐收富足","資源與能力俱足，宜分享並保持謙虛。","收入或成果增加，做好管理。","業績亮眼、掌握大資源。歸功團隊，防人眼紅。","物質穩定時，別讓忙碌取代相處。"],["謙遜有終","實力藏於內，低姿態反而走得遠。","受稱讚時不張揚，遇事肯請教。","做出成績但不邀功。謙虛不等於放棄應得的權益。","願意先道歉、欣賞對方的付出。"],["歡愉預備","熱情高漲，要防安逸鬆懈。","旅行、慶祝、娛樂，事先安排更盡興。","士氣高時啟動行動，同時備好應變方案。","一起製造樂趣。別只在開心時才在一起。"],["順勢跟隨","環境改變，跟著調整比硬撐好。","配合家人作息、接受新潮流。","換主管、換策略。跟對人，守住底線。","輪流遷就彼此，不要永遠是同一人跟隨。"],["整治積弊","回頭處理原生家庭或長年習慣的問題。","大掃除、修繕、清債務。","接手爛攤子。先查根因，再分步改。","舊帳與累積的怨需要清理，可考慮諮商。"],["親臨關照","成長上升期，好機會正在靠近，要把握。","多陪孩子、親自參與。","走進現場帶人。趁勢擴展，預想景氣反轉。","主動關心，用陪伴代替指揮。"],["觀察省思","停下來看清全局，也看看自己給人的樣子。","旅行見聞、靜坐、旁聽。","先調查再表態。主管的身教被眾人看著。","觀察相處模式，想想自己扮演的角色。"],["咬破障礙","有一個卡住的東西必須正面解決。","處理拖欠、違約、壞習慣。","查弊、立規、解決阻撓者。依制度辦理。","隔閡要攤開談清楚，對事不對人。"],["修飾文采","注重形象與品味，勿忘內涵。","裝潢、穿搭、辦典禮。","簡報、品牌包裝。好看之外要有實據。","儀式感能添情趣，但撐不起全部。"],["剝落衰退","舊的支撐逐漸瓦解，宜守不宜攻。","體力、財務下滑，先止損。","組織縮編、支持者流失。保存實力，更新履歷。","信任一點點流失。及早正視，從基礎修補。"],["回歸重生","谷底後轉機出現，回到初心。","病後恢復、重拾舊興趣，循序漸進。","回任、重啟停擺的案子。","和好、重新約會。改變要有行動。"],["真實無妄","順著本心做事，不存僥倖；意外仍可能發生。","不貪便宜，不聽投機消息。","照實報告、照規矩做。遇無妄之災先冷靜澄清。","坦白相待，別設局試探對方。"],["厚積實力","深造與蓄能的好時期。","讀書、儲蓄、鍛鍊。","培養人才與技術，先忍住不出手。","累積共同資產與信任，為大事做準備。"],["養身養心","檢視自己吸收什麼、說出什麼。","飲食、睡眠、資訊攝取。","薪酬與培育是否養得住人，慎言。","彼此是否在情感上互相滋養。"],["負荷過重","非常時期，棟樑快撐不住。","工作與照護蠟燭兩頭燒，必須求援。","超載專案。減範圍、加人手，或果斷撤出。","一人扛全部。重新分配，別等垮掉。"],["重重險阻","困難接連而來，靠信心與步步為營。","同時遇上財務與健康壓力，尋求專業協助。","危機連環。先處理最急的，不冒險翻本。","共度難關，保持誠實聯繫。"],["光明依附","看清事理，也要找到可依靠的根基。","學習、創作、公開發表。","曝光度高。依附好平台，避免急躁。","熱情明亮但需要燃料，持續經營。"],["心意相感","被某人某事打動。","結識新朋友，直覺敏銳。","以同理心談判、服務客戶。","吸引與默契。放下成見，才感受得到對方。"],["持之以恆","長期志業，穩定中仍需調整。","固定作息與習慣。","深耕專業，不頻頻轉向，也不僵化。","長久關係靠日常承諾與一起更新。"],["適時退避","退一步是策略，不是認輸。","遠離耗損你的人與事。","局勢不利時低調或轉職，好好交接。","爭吵升高時先離開現場，並說明何時回來談。"],["氣勢強盛","力量大，考驗在節制。","體能好、衝勁足，防受傷與衝動消費。","佔上風時不硬壓人，依理而行。","別用嗓門或經濟優勢逼對方。"],["上升進展","才能被看見。","成績進步、得到肯定。","升遷、受賞識。主動呈現成果。","關係向前一步，兼顧雙方的發展。"],["光明受傷","處境黑暗，收斂光芒、保護自己。","不被理解時，先穩住身心。","主管昏庸或環境不公。低調蒐證，找出路。","一方壓抑受傷。需要說出來並找支持；有傷害就先求安全。"],["齊家分工","回到家庭責任與身教。","家務分配、家庭規矩。","團隊像家一樣，角色清楚、公私分明。","各盡其責、言行一致。分工依能力協議，不必依性別。"],["意見乖違","與周遭格格不入。","和親友觀念不同，求同存異。","部門對立。先做小範圍合作。","同床異夢感。找仍共通的事，接受差異。"],["寸步難行","前有險、後有山，宜繞道與反省。","行程或計畫受阻，改期。","硬推會失敗。找貴人、換路線。","遇到僵局，向信任的長輩或諮商師求助。"],["解除困難","壓力鬆開，重新出發。","還清款項、病情好轉、誤會冰釋。","危機解除後快速收尾，不追究小過。","原諒與放下，別再翻舊帳。"],["減損取捨","少即是多，有捨才能成。","斷捨離、節約、戒癮。","砍支出、聚焦核心。","各讓一些個人時間或偏好，讓關係受益。"],["增益成長","得到助力，宜行善與改過。","進修、健身見效。","擴張投資、照顧員工。把握窗口期。","互相成就，一方成長帶動另一方。"],["果決裁斷","該做的決定不能再拖。","戒除壞習慣、結束有害往來。","公開處理問題，講清理由，避免情緒化。","重大分歧要明確表態，語氣仍可溫和。"],["不期而遇","突然出現的人或事，先辨好壞。","偶遇、突發誘惑。","意外邀約、挖角。查清楚再答應。","外界吸引可能介入，守好界線並坦誠。"],["聚集匯合","人氣與資源聚攏。","家族聚會、社群活動，注意安全。","招募、大會、募資。需要明確的凝聚核心。","兩邊家庭相聚，事前講好分寸。"],["步步高升","像樹木生長，穩穩向上。","持續練習帶來進步。","按部就班晉升，多向前輩請益。","關係穩定加深，一起設下一個目標。"],["受困匱乏","有志難伸，考驗心性。","手頭緊、倦怠。向可信的人開口。","資源枯竭、說話沒人信。少辯多做，守住健康。","經濟或情緒匱乏，共同面對、不互相指責。"],["滋養根本","回到內在泉源，持續修整。","照顧基本健康與社區資源。","完善制度與知識庫，讓人人取用。","感情像井水，要常打理才清澈。"],["變革更新","到了脫胎換骨的時候。","徹底改作息、換環境。","組織改造。時機成熟、先取得信任再動。","舊相處規則不適用，重新協議。"],["確立新局","變革後建立新身分。","烹飪、置家、安頓。","接任要職、建新制度。量力任事、用對人。","組建穩定的家，兼顧彼此、經濟與分工。"],["震動驚醒","突發事件讓人警醒。","意外、地震、壞消息。先穩住，再檢查。","政策或市場急變。鎮定應對，事後補漏洞。","一次大衝擊，可能成為重新珍惜的起點。"],["適可而止","學會停下來。","休息、冥想、停止過度思慮。","守好本分，暫緩擴張。","給彼此空間，但要說清楚，不是冷處理。"],["循序漸進","成熟需要過程。","復健、學語言。","按程序累積資歷。","傳統上象徵按禮成婚。感情宜一步步推進。"],["名分不正","衝動之下進入不理想的位置。","倉促決定後才發現條件不利。","職稱權責不清。簽約前講明白。","因衝動或壓力結合要多想；確認雙方期待與地位平等。"],["盛大豐滿","高峰期，也是轉折前夕。","事情多采多姿，防忙亂。","業務鼎盛。趁勢決斷，預留退路。","熱鬧之中留一點兩人時光。"],["旅途在外","漂泊過渡，身分未定。","出差、旅居、搬遷，低調有禮。","外派、接案、新環境。尊重當地規矩。","遠距或聚少離多，固定聯絡、約定歸期。"],["柔順滲透","影響力來自持續而溫和的作用。","慢慢改變習慣。","反覆溝通推動政策，但不要猶豫不決。","柔軟表達比正面衝撞有效，仍要說出真正想法。"],["喜悅交流","分享帶來快樂。","聚餐、聊天、學習討論。","業務、公關、教學。避免只說好聽話。","多笑、多讚美，快樂要真誠。"],["渙散化解","打破封閉，重新凝聚。","紓壓、出外走走。","人心離散。重申共同願景。","消解心結；若漸行漸遠，安排固定相處。"],["節制有度","設定界限才能長久。","控制預算、飲食、螢幕時間。","訂規範與排程，不苛刻到做不到。","約定花費、家務與個人空間。"],["誠信感通","真誠是最大的資本。","守約，對寵物與家人也一樣。","靠信用談成合作。","互信是核心，言出必行。"],["小事略過","宜做小事、低飛，不圖大舉。","多檢查細節，寧可節儉謙恭一些。","守成、修小錯，不做大賭注。","小地方多體貼，小過失別放大。"],["大功告成","階段完成，最怕鬆懈。","事情辦妥後做好維護。","專案結案。盯緊交接與售後。","成家安定後仍要用心，不把對方視為理所當然。"],["尚未完成","結束也是開始，仍有可能性。","差最後一步，細心收尾。","案子未定。各就各位，謹慎過渡。","問題還在處理中，保持耐心與希望。"]];
+function explain(bits,hint){const r=I[KW[bits&7][bits>>3]-1];
+ return `<h3>${r[0]}</h3><p>${hint}</p><dl>`+AREAS.map((k,i)=>i!==((asked&&asked.k>=0)?asked.k:+$("area").value)?"":`<dt>${k}</dt><dd>${r[i+1]}</dd>`).join("")+"</dl>"}
+
+const TOPICS=[["真正想要的事", "辨認真正想得到的事", "區分需要與外界期待", "寫下最想得到的三件事"], ["最擔心的事", "辨認最害怕失去的事", "區分實際危險與想像", "列出恐懼的證據與反證"], ["做事的原因", "探索行為背後的目的", "辨認未說出口的期待", "回顧一次選擇並寫下三個可能動機"], ["放不下的事", "辨認反覆抓住的信念", "練習容許例外", "選一項低風險規則試著放寬"], ["平常的想法", "辨認自動出現的想法", "尋找替代解釋", "記錄一個念頭及兩種其他解釋"], ["遇事如何保護自己", "辨認自我保護反應", "承認不舒服的感受", "寫下事件、感受及反應"], ["容易生氣或難過的事", "找出引發強烈情緒的事件", "區分事件與個人解讀", "記錄一次觸發前後的變化"], ["壓力下的反應", "辨認壓力下的行為", "調整負荷與求助", "安排一段休息並列出可求助的人"], ["怎樣才安心", "辨認依賴的安全條件", "建立多元支持", "列出三項可掌握的資源"], ["沒注意到的問題", "探索未注意到的影響", "接納具體回饋", "請可信任的人描述一次互動"], ["學習不同的做法", "探索相鄰型的特質", "靈活使用不同策略", "試做一項平常較少採用的行動"], ["如何看待自己", "區分價值與表現", "接納不完美的自己", "寫下三項與成果無關的價值"], ["如何變得更好", "探索較有彈性的反應", "練習新行為", "選一個低風險情境練習不同反應"], ["壓力大時的改變", "察覺壓力下的轉變", "避免把類型當成宿命", "記錄壓力前後的行為差異"], ["最近過得好不好", "觀察近期功能與彈性", "辨認需要支持的地方", "檢視睡眠、關係及日常功能"], ["未來如何成長", "釐清長期價值與目標", "將理想化為小步驟", "訂出一個本週可完成的目標"], ["心裡的兩難", "辨認互相拉扯的需求", "容許兩種需求並存", "寫出兩方需求及折衷方案"], ["與人相處", "辨認重複出現的互動", "練習清楚表達界線", "在一次對話中確認彼此理解"], ["與另一半相處", "辨認親密與距離需求", "練習平等溝通", "在安全情境說出一項具體需要"], ["帶人與做主", "辨認對主導權的態度", "平衡責任與授權", "邀請一位夥伴參與決策"], ["如何做選擇", "辨認選擇時的偏向", "比較證據與代價", "列出兩個方案的利弊"], ["想做卻沒做", "辨認遲遲未行動的原因", "降低開始門檻", "用十分鐘完成第一步"], ["平常最在意的事", "觀察自保、社交與一對一關注", "平衡資源與連結", "記錄一天注意力分配"], ["更了解自己", "觀察當下念頭感受與行為", "不急著評價自己", "每天記錄一次事件與反應"]], GROUPS=["心裡的想法", "思考與情緒", "自我認識", "讓自己更好", "人際與關係", "做決定與行動"], MAP=[0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 3, 3, 2, 2, 2, 1, 0];
+const EXTERNAL=[["人生運勢", "盤點目前資源與限制", "辨別可控與不可控因素", "列出三項可改善的生活條件"], ["流年運勢", "整理今年目標與風險", "避免把偶然事件當成預兆", "制定季度檢視計畫"], ["人生方向", "釐清長期價值", "比較不同道路的代價", "寫出兩個人生方案"], ["事業發展", "辨認事業瓶頸", "核對市場與能力條件", "列出三個改善指標"], ["工作與轉職", "比較現職與新職條件", "區分逃避與合理轉變", "整理薪資工時與職涯選項"], ["升遷與求職", "盤點能力與職缺要求", "辨認成果與如何看待自己的差異", "更新履歷並尋求回饋"], ["創業與經商", "驗證客戶需求", "評估現金流與失敗成本", "設計小規模市場測試"], ["財運與收入", "檢視收入支出", "區分需要與衝動消費", "整理每月收支表"], ["投資與理財", "了解風險與資產配置", "避免以卦象決定買賣", "核對費用風險並諮詢合格專業人士"], ["愛情與桃花", "釐清伴侶期待", "尊重雙方意願", "寫下關係價值與界線"], ["婚姻與伴侶", "辨認共同需求", "尊重安全與平等", "安排一次安全的需求對話"], ["感情復合", "檢視分手原因", "尊重對方拒絕與界線", "寫下復合所需的實際改變"], ["家庭與家運", "整理家庭責任", "辨認可協商的分工", "討論一項家務安排"], ["子女與教育", "理解孩子需求", "避免以人格標籤限制孩子", "與孩子討論一個學習目標"], ["健康與身心", "觀察身心生活狀況", "不以卦象診斷疾病", "記錄症狀並視需要就醫"], ["人際與朋友", "辨認互動模式", "尊重彼此界線", "澄清一次具體誤會"], ["貴人與小人", "檢視可觀察的可信行為", "避免猜測他人惡意", "核對承諾與實際紀錄"], ["學業與考試", "辨認學習弱點", "區分焦慮與準備不足", "安排一次模擬測驗"], ["合作與契約", "釐清權責與利益", "核對書面條款", "請專業人士審閱重要契約"], ["房屋與搬遷", "比較居住需求與成本", "查核屋況與負擔能力", "列出房屋比較表"], ["旅行與遠行", "確認交通與安全條件", "保留應變空間", "檢查證件保險與行程"], ["官司與糾紛", "整理事實與證據", "避免以卦象推斷勝敗", "向合格法律專業人士諮詢"], ["重大選擇與決策", "比較方案與價值", "辨認決策偏誤", "列出利弊與可逆性"], ["困境與轉機", "辨認目前可用支持", "區分挫折與如何看待自己", "完成一件可控的小事"]]; const EXQ=["未來的人生有哪些方向值得探索？", "今年應該優先準備哪些事情？", "我該如何選擇下一階段方向？", "如何突破事業瓶頸？", "我現在該如何評估轉職？", "如何增加求職或升遷機會？", "創業前需要確認哪些條件？", "如何改善收入與財務壓力？", "如何評估投資風險？", "如何增加認識合適對象的機會？", "如何改善夫妻相處？", "我該如何看待復合的可能？", "如何改善家庭困境？", "如何支持孩子成長？", "如何改善生活與身心狀態？", "如何改善朋友關係？", "如何辨識可靠合作對象？", "如何提升考試準備品質？", "如何評估合作機會？", "搬家或購屋前應注意什麼？", "遠行前應如何準備？", "如何妥善處理糾紛？", "面對兩難如何取捨？", "如何走出目前低潮？"]; const RECOMMEND=[15, 7, 15, 20, 21, 11, 20, 8, 20, 18, 18, 16, 17, 17, 7, 17, 9, 21, 19, 20, 8, 16, 20, 15]; TOPICS.push(...EXTERNAL); MAP.push(...[0, 0, 0, 2, 2, 2, 2, 1, 1, 3, 3, 3, 3, 1, 1, 1, 2, 1, 2, 1, 1, 2, 0, 0]); GROUPS.push(...["生活｜人生運勢", "生活｜事業工作", "生活｜財富經營", "生活｜愛情婚姻", "生活｜家庭身心", "生活｜人際學習", "生活｜生活機遇", "生活｜人生抉擇"]);
+const groupOf=k=>k<24?Math.floor(k/4):6+Math.floor((k-24)/3); const groupStart=g=>g<6?g*4:24+(g-6)*3;
+const AREAS=TOPICS.map(r=>r[0]);
+const plainQ=["我現在最想得到什麼？", "我最怕失去什麼？", "我為什麼會做這個決定？", "有什麼事我一直放不下？", "我是不是總用同一種方式想事情？", "遇到批評時我通常怎麼做？", "最近什麼事讓我特別難過或生氣？", "壓力大時我該怎麼照顧自己？", "什麼能讓我更安心？", "我是不是漏看了什麼重要的事？", "我可以試試哪種不同的做法？", "我是不是太在意別人的肯定？", "我可以從哪裡開始改變？", "最近壓力是否改變了我的脾氣？", "我最近睡得好、過得好嗎？", "接下來我想成為怎樣的人？", "我心裡為什麼拿不定主意？", "我該怎麼和別人好好相處？", "我該怎麼和另一半溝通？", "我是否太想自己做主？", "我該怎麼做出適合自己的選擇？", "我為什麼一直沒有開始？", "我平常最在意錢、朋友還是親密關係？", "我最近對自己有什麼新發現？"]; const Q=TOPICS.map(([n,a,b,c],i)=>[plainQ[i]||`關於${n}，我現在該注意什麼？`,`我可以怎麼${a}？`,`我可以怎麼${b}？`,`最近發生了什麼事讓我在意這個問題？`,`我有沒有漏掉重要的事實？`,`我可以先做哪一件小事？`]);
+EXQ.forEach((q,i)=>Q[i+24].unshift(q));
+I.forEach(r=>{const old=r.slice();r.splice(1,4,...TOPICS.map(([n,a,b,c],k)=>`以「${old[0]}」為反思線索，${a}；${b}。原情境參考：${old[MAP[k]+1]}`))});
+let asked=null; // {k:主題(-1表自訂), q:問題}
+function updateQHint(){
+ const k=AREAS.findIndex((_,j)=>$("q"+j).value);
+ const custom=$("customQ").value.trim();
+ AREAS.forEach((_,j)=>{
+  const sel=$("q"+j);
+  if(sel&&sel.parentElement)sel.parentElement.classList.toggle("is-picked",j===k&&!custom);
+ });
+ $("customQWrap").classList.toggle("is-picked",Boolean(custom));
+ $("customAreaWrap55").hidden=!custom;
+ const hint=$("qhint"), prev=$("selectedQPreview");
+ if(custom){
+  hint.className="k-me";hint.style.fontWeight="700";
+  hint.textContent=`已鎖定【自訂提問】（對照主題：${AREAS[+$("area").value]}）`;
+  prev.hidden=false;
+  prev.innerHTML=`<small>已輸入的自訂反思問題</small>${escHtml(custom)}`;
+ }else if(k>=0){
+  hint.className="k-me";hint.style.fontWeight="700";
+  hint.textContent=`已鎖定【${AREAS[k]}】主題單一問題`;
+  prev.hidden=false;
+  prev.innerHTML=`<small>已選反思問題（${escHtml(AREAS[k])}）</small>${escHtml($("q"+k).value)}`;
+ }else{
+  hint.className="";hint.style.fontWeight="";
+  hint.textContent="未選特定問題（顯示目前主題解讀）";
+  prev.hidden=true;prev.innerHTML="";
+ }
+}
+AREAS.forEach((a,k)=>{const l=document.createElement("label");l.textContent=a;const el=document.createElement("select");el.id="q"+k;
+ el.add(new Option("請選擇反思問題（可不選）",""));
+ el.onchange=()=>{AREAS.forEach((_,j)=>{if(j!==k)$("q"+j).value=""});$("customQ").value="";$("out").innerHTML="";updateQHint()};
+ l.appendChild(el);$("qs").appendChild(l); l.dataset.group=groupOf(k)});
+$("customQ").addEventListener("input",()=>{
+ if($("customQ").value.trim())AREAS.forEach((_,j)=>{$("q"+j).value=""});
+ $("out").innerHTML="";
+ updateQHint();
+});
+$("clearQ").onclick=()=>{AREAS.forEach((_,j)=>{$("q"+j).value=""});if($("singleQ58"))$("singleQ58").value="";$("customQ").value="";lastCast58=null;$("out").innerHTML="";$("coins4").innerHTML="";const preBtn=$("panel-cast").querySelector('[data-next42="test"]');if(preBtn)preBtn.hidden=false;if(typeof setScope59Mode==="function")setScope59Mode("all",true);updateQHint()};
+
+const toss4=()=>Array.from(crypto.getRandomValues(new Uint8Array(3)),n=>2+(n&1));
+let throws4=[];
+function draw(m){if(m!=="yarrow"){const c=toss4();throws4.push(c);return c.reduce((a,b)=>a+b,0)}let r=crypto.getRandomValues(new Uint8Array(1))[0]%16,i=0;while(r>=W[m][i])r-=W[m][i++];return 6+i}
+// 八卦五行（順序同 T：坤震坎兌艮離巽乾）；相生順序：木火土金水
+const WX="土木水金土火木金".split("");
+const el=x=>`<span class="el" style="--c:var(--w${x})">${x}</span>`;
+function wuxingInfo(bits){
+ const lo=WX[bits&7], up=WX[bits>>3], d=("木火土金水".indexOf(lo)-"木火土金水".indexOf(up)+5)%5;
+ const [name,text]=[["比和","內外一致，也可能過度"],["外生內","環境支持你"],["外剋內","感到壓力"],["內剋外","想掌控局面，要費力"],["內生外","你在付出、消耗"]][d];
+ const n=[0,1,2,3,4,5].filter(i=>bits>>i&1).length;
+ const yy=n>3?"偏向行動，留意過度":n<3?"偏向等待與配合，留意停滯":"行動與配合均衡";
+ return {lo,up,name,text,n,yy};
+}
+function wuxing(bits){
+ const w=wuxingInfo(bits);
+ return `<p class="wx">陽 ${w.n}・陰 ${6-w.n}：${w.yy}<br>上卦${el(w.up)}、下卦${el(w.lo)}・<b>${w.name}</b>：${w.text}</p>`;
+}
+function hexFullName(bits){
+ const lo=bits&7,up=bits>>3,n=KW[lo][up];
+ return {lo,up,n,short:N[n-1],full:lo===up?T[lo]+"為"+S[lo]:S[up]+S[lo]+N[n-1]};
+}
+let toastTimer58=null;
+function showToast58(msg){
+ const el=$("toast58");if(!el)return;
+ el.textContent=msg;el.classList.add("show");
+ clearTimeout(toastTimer58);
+ toastTimer58=setTimeout(()=>el.classList.remove("show"),2200);
+}
+function card(label,bits,vals,subtitle,shiftNote,kind){
+ const f=hexFullName(bits), kCls=kind?` class="k-${kind}"`:"";
+ let h=`<section${kCls}><p>${label}・第 ${f.n} 卦</p><h2>${f.full}</h2><p>上${T[f.up]}下${T[f.lo]}</p>`;
+ if(subtitle)h+=`<p class="shift-tag"><b>${subtitle}</b></p>`;
+ for(let i=5;i>=0;i--){const yang=bits>>i&1,v=vals&&vals[i],c=v===6||v===9||v==="x";
+  h+=`<div class="row${c?" chg":""}"><span>${["初","二","三","四","五","上"][i]}爻</span><span class="yao"><i></i>${yang?"":"<i></i>"}</span><span>${v?{6:"老陰",7:"少陽",8:"少陰",9:"老陽",x:"已變"}[v]:""}</span></div>`}
+ if(shiftNote)h+=`<p class="wx ${kind?"k-"+kind:(shiftNote.startsWith("相較起點")?"k-next":"")}">${shiftNote}</p>`;
+ return h+wuxing(bits)+"</section>";
+}
+
+// 每型依序：生命、生活、職場、婚姻；[起點卦象, 依現況的卦象, 精簡慣性句, 解套／新局卦象, 精簡成長句]
+const TYPES=[
+ "ISTJ 物流師","ISFJ 守衛者","INFJ 提倡者","INTJ 建築師",
+ "ISTP 鑑賞家","ISFP 探險家","INFP 調停者","INTP 邏輯學家",
+ "ESTP 企業家","ESFP 表演者","ENFP 競選者","ENTP 辯論家",
+ "ESTJ 總經理","ESFJ 執政官","ENFJ 主人公","ENTJ 指揮官"
+];
+const R=[
+ ["蠱,艮,照舊規矩改到僵住、抗拒臨時變數,升,接受微幅調整、穩步推進","節,坎,規則越訂越緊、自己先被壓垮,兌,留出不設限的放鬆空檔","蠱,巽,反覆核對細節卻遲遲不敢定案,鼎,訂好80分標準並放心交付","節,屯,把不滿按規矩忍住、累積到失控,中孚,先表達體諒再協議家務規則"],
+ ["坤,剝,事事替人兜底、自己能量耗盡,復,找回一件單純為自己做的事","咸,大過,有求必應、把別人家務全攬上身,遯,適時說不、留出個人休息時段","坤,謙,默默收拾殘局、功勞從不主動提,師,明確劃分權責與工作邊界","咸,蹇,委屈自己配合、心裡卻覺得不被珍惜,革,用溫和語氣說出真實需要"],
+ ["大畜,艮,想太遠太深、遲遲沒踏出第一步,泰,把長遠藍圖縮成今天20分鐘小行動","離,旅,渴望深度共鳴卻常覺得像個過客,大有,看見並珍惜身邊已有的支持","明夷,謙,在心裡預演各種劇本卻不開口確認,既濟,把想法整理成具體方案並完成交付","離,噬嗑,過度腦補對方立場、情緒陷入內耗,同人,直接核對彼此想法並對齊目標"],
+ ["大有,大壯,標準拉太高、對低效率失去耐心,大畜,放慢節奏、先肯定既有成果再優化","晉,未濟,腦中永遠在規劃下一階段、難享當下,豫,允許自己有一段無目的的空白時間","大有,乾,事必躬親直接修正、讓夥伴感到冷硬,鼎,說明共同利益並建立可複製制度","晉,旅,把關係當專案分析、少了一點情感溫度,噬嗑,先傾聽感受再一起解決問題"],
+ ["坎,困,遇到問題自己悶頭拆解、切斷外界聯繫,比,找一位可信賴的夥伴交換實務經驗","需,小畜,怕麻煩與繁文縟節、重要決定一再拖延,泰,先處理最關鍵一步、讓生活流動起來","大畜,蠱,默默把系統修好卻忘了向團隊同步進度,大有,用簡短條列主動回報階段成果","觀,否,一遇到情緒討論就想抽離、各自過日子,益,每天做一件具體且貼心的小行動"],
+ ["明夷,賁,表面順從維持和平、心裡已悄悄拉開距離,泰,坦誠說出內心在意的兩條原則","咸,大過,為了不破壞氣氛而答應超出負荷的請託,遯,優先照顧自身情緒與個人空間","明夷,謙,不愛爭搶曝光、有好點子也藏在心裡,既濟,把擅長的實作成果穩穩完成並呈現","離,噬嗑,把委屈吞進肚裡、直到某天突然冷卻,同人,在輕鬆氣氛中平靜表達真實底線"],
+ ["明夷,賁,太在意內心完美畫面、日常進度一再拖延,泰,用15分鐘無壓力草稿啟動第一步","觀,剝,把還沒發生的困難想太重、越縮越回去,比,靠近能理解你價值觀的小圈子","大畜,蠱,擔心成果不夠理想、遲遲不敢交出初版,大有,先發表階段作品並收集真實回饋","離,噬嗑,期待對方自動懂你、沒說出口卻暗自失望,同人,用具體生活語言說出需要與感受"],
+ ["大畜,艮,花太多時間研究原理、錯過實際動手窗口,泰,把研究一半的想法拿出來小規模試做","需,小畜,對日常行政瑣事感到煩躁、索性全部擱置,節,幫生活瑣事套用固定模板省去心力","大畜,蠱,不斷推演邏輯漏洞、方案一直停在草稿,大有,濃縮成三個選項與代價並主動提案","觀,否,只用邏輯分析感情問題、忽略先安撫情緒,益,先肯定對方感受再一起討論解法"],
+ ["大有,大壯,衝得太快就拍板、忽略長遠風險與收尾,大畜,重大決定前強制隔夜冷靜24小時","兌,歸妹,一時興起答應邀約或花費、事後覺得勉強,節,為預算與時間設下明確上限","大有,乾,搶先開局卻不愛處理後續繁瑣細節,鼎,找細心夥伴分工盯緊執行與收尾","晉,旅,忙著追逐新鮮刺激、忽略伴侶日常陪伴,噬嗑,靜下心來把卡住的承諾一次談清"],
+ ["豫,震,同時答應太多活動、精力分散難以收尾,坤,推掉一項應酬、專注完成眼前一件事","兌,歸妹,用熱鬧聚會填滿時間、逃避嚴肅生活課題,節,每週留出兩個不排行程的空白晚上","豫,萃,擅長帶動氣氛卻容易在枯燥細節中分心,小過,把眼前一件工作細節徹底檢查收尾","兌,隨,只想維持開心氣氛、避談現實分工問題,履,在輕鬆對話中約定彼此的責任分寸"],
+ ["豫,震,點子開得太多太快、遇到枯燥收尾就想跳開,坤,從所有點子中只選一件堅持推進到交付","兌,歸妹,一時熱情承諾太多人情、讓自己分身乏術,節,答應新計畫前先清點手邊未完成事項","豫,萃,擅長破題發想卻在執行中段失去新鮮感,小過,與執行型夥伴搭檔並拆解每日小進度","兌,隨,話題跳躍或三分鐘熱度、讓伴侶覺得不踏實,履,用具體行動兌現答應過的一件小事"],
+ ["大壯,豐,同時開太多戰線並反覆辯證、難以聚焦落地,泰,選定一條最可行路線並穩步執行","需,小畜,覺得舊規則無效率卻只停在批判、沒動手改,升,每天花15分鐘建立更聰明的新習慣","大壯,夬,會議上只顧著辯贏邏輯、刺傷夥伴自尊心,大有,先肯定對方方案優點再提出補充建議","乾,履,把伴侶的傾訴當成辯論題、越講氣氛越僵,同人,開口反駁前先複述並接住對方情緒"],
+ ["大壯,豐,把所有標準與責任往自己身上扛、容易過載,泰,容許80分先上線並適度放手","節,坎,生活作息與家務規矩拉太緊、全家跟著緊繃,兌,保留不按表操課的家庭輕鬆時光","大壯,夬,語氣急著下指令盯進度、讓同事沒有空間,大有,講清目標與期限後把執行權交給夥伴","乾,履,用管專案的方式對待伴侶、語氣強硬無緩衝,同人,用平等協商代替單方面下決定"],
+ ["坤,剝,太在意大家怎麼看、不敢做出得罪人的決定,復,寫下自己真正想要的選項並優先照顧","咸,大過,為了維持表面和氣而過度操心、委屈自己,遯,對超出負荷的請求練習溫和說不","坤,謙,忙著協調人際禮數卻忽略自身核心績效,師,明確表達立場並把精力聚焦在關鍵任務","咸,蹇,把期待藏在暗示裡、對方沒猜到就暗自難過,革,把暗示改為具體、平靜的直接請求"],
+ ["坤,剝,把別人的成長與情緒全扛上身、忽略自己休息,復,從行事曆刪掉一件別人的事留給自己充電","咸,大過,過度介入照顧身邊人、自己累到身心俱疲,遯,支持別人前先確認自己是否有餘力","大有,乾,熱心指導卻無形中給夥伴帶來壓力,鼎,多用提問引導代替直接替對方做決定","咸,蹇,為關係付出全部心力卻忘了表達個人界線,革,坦誠分享自己的疲累並重新協議分工"],
+ ["大壯,豐,習慣高壓衝刺主導全局、少了一點柔軟留白,泰,放慢步調並傾聽不同視角的聲音","乾,夬,連休閒生活都在追求效率、缺乏喘息緩衝,小畜,練習做一件不追求任何成果的純休閒","大壯,夬,快速拍板定案讓團隊覺得只能被迫配合,大有,在會議中刻意最後發言先聽完各方顧慮","乾,履,把伴侶當成執行夥伴下指令、氣氛緊繃,同人,放下主導權、用溫柔傾聽陪伴對方"]
+];
+R.forEach((r,t)=>{const old=r.slice();r.splice(0,4,...TOPICS.map(([n,a,b,c],k)=>{const x=old[MAP[k]].slice();x[2]=`${n}：${x[2]}`;x[4]=`${b}；${c}`;return x}))});
+const CENTERS=[
+ ["SJ 護衛者・務實執行","習慣照規矩與過往經驗辦事，留意臨時變動時容易緊繃，或對不按牌理出牌的人失去耐心"],
+ ["SJ 護衛者・暖心支援","習慣先顧全大局與他人感受，留意把別人的責任攬上身，累到委屈卻不說出口"],
+ ["NF 外交家・深度洞察","習慣預判長遠意義與人心動向，留意過度腦補對方立場，或因追求完美而遲遲不行動"],
+ ["NT 分析家・戰略規劃","習慣從系統效率與全局找解法，留意對低效率感到不耐煩，或忽略先安撫對方的情緒"],
+ ["SP 探險家・冷靜拆解","習慣用最省力、實際的方式解決眼前問題，留意對冗長會議或重複溝通感到抗拒"],
+ ["SP 探險家・真誠體驗","習慣順應當下感受與個人價值行動，留意遇到正面衝突或硬性期限時容易選擇逃避"],
+ ["NF 外交家・價值共鳴","習慣確認事情符合內心原則才全力投入，留意過度美化理想，導致日常執行進度拖延"],
+ ["NT 分析家・原理推演","習慣把邏輯漏洞想透徹才肯拍板，留意花太多時間研究細節，錯過實際測試的最佳時機"],
+ ["SP 探險家・臨場應變","習慣邊做邊調整、快速搶占先機，留意衝太快而忽略合約細節、後續收尾或他人步調"],
+ ["SP 探險家・熱情帶動","習慣用樂觀與行動活絡氣氛，留意同時答應太多邀約與任務，導致精力分散、難以收尾"],
+ ["NF 外交家・點子啟發","習慣看見各種新可能並激發團隊熱情，留意開頭興奮、中段遇到繁瑣執行細節就想換跑道"],
+ ["NT 分析家・破框思辨","習慣挑戰既有規則並提出替代方案，留意在討論中只顧著辯贏邏輯，讓夥伴覺得不被尊重"],
+ ["SJ 護衛者・高效統籌","習慣明確分工、盯緊進度並扛起責任，留意語氣過於直接強勢，讓身邊人覺得沒有討論空間"],
+ ["SJ 護衛者・協調凝聚","習慣主動照顧團隊氣氛與人際禮數，留意過度在意他人評價，不敢做出會得罪人的決定"],
+ ["NF 外交家・引導賦能","習慣鼓勵他人發揮潛力並凝聚共識，留意把別人的成長課題當成自己的責任，忽略自身休息"],
+ ["NT 分析家・果斷決策","習慣設定高標準並全力推動目標落地，留意把伴侶或同事當成執行下屬，少了一點柔軟傾聽"]
+];
+function bitsOf(name){const n=N.indexOf(name)+1;for(let lo=0;lo<8;lo++){const up=KW[lo].indexOf(n);if(up>=0)return lo|up<<3}}
+TYPES.forEach((t,i)=>$("type").add(new Option(t,i)));
+AREAS.forEach((a,i)=>{$("area").add(new Option(a,i));$("customArea55").add(new Option(a,i));});$("customArea55").onchange=()=>syncArea($("customArea55").value);
+// [性格傾向, 壓力方向, 成長方向]
+const P=[
+ ["重承諾、講求事實依據與穩定步驟","壓力大時容易過度執著細節、對變數產生焦慮，甚至陷入「萬一失控怎麼辦」的悲觀推演","把「80 分就能先上線」列入規則，練習容許小幅度的彈性調整"],
+ ["細心體貼、擅長維護日常秩序與關係溫度","壓力大時容易把不滿全吞進肚子裡，表面客氣配合、心裡卻覺得付出完全不被看見","在答應幫忙前先問自己「我今天有餘力嗎」，練習用溫和語氣說出真實需求"],
+ ["善於讀懂弦外之音、重視深層意義與共識","壓力大時容易過度內耗或突然抽離社交，也可能在情緒緊繃時衝動做出極端決定","把腦中的長遠藍圖拆成今天就能做的一件小事，並直接向對方核對想法而非猜測"],
+ ["獨立思考、擅長抓出核心問題並設計長遠對策","壓力大時容易對周遭人的疏失失去耐心，語氣變得冷硬，或陷入無止境的細節修正","溝通時先肯定對方的出發點再提修改方案，並為重要任務設定明確的「停止修改截止線」"],
+ ["冷靜務實、擅長在危機中快速找到可行工具","壓力大時容易完全切斷溝通、自己悶頭處理，讓伴侶或團隊完全不知道你的進度與想法","在關鍵節點主動傳一句「我目前處理到哪裡、預計何時完成」，減少外界無謂干擾"],
+ ["真誠敏銳、重視個人空間與當下的真實感受","壓力大時容易對自己或他人產生強烈自我否定，表面沉默順從、實際上已悄悄拉開距離","遇到意見不合時不急著退縮，先寫下你最在意的兩條底線，心平氣和地讓對方知道"],
+ ["富有同理心、堅持內在價值與真誠互動","壓力大時容易對現實細節感到無力，把還沒發生的困難放大，導致事情越拖越難開口","設定「15 分鐘無壓力起步法」，先完成最粗糙的草稿，把評價留到完成之後再說"],
+ ["好奇心強、擅長拆解複雜系統並找出邏輯盲點","壓力大時容易對繁瑣人情或重複行政感到極度煩躁，甚至因為怕麻煩而把重要決定一再擱置","區分「需要深度研究的問題」與「夠用就好的日常瑣事」，日常瑣事直接套用固定模板"],
+ ["行動派、擅長在變動現場抓準機會並解決問題","壓力大時容易靠加倍忙碌或衝動消費／拍板來轉移焦慮，忽略了長遠風險與夥伴感受","做重大承諾或花費前強制執行「隔夜冷靜 24 小時」，並請一位細心的夥伴幫忙看細節"],
+ ["熱情大方、擅長化解尷尬並帶動身邊人的好心情","壓力大時容易用熱鬧行程填滿時間以逃避嚴肅問題，事後卻覺得身心俱疲、正事沒動","每週刻意留出兩個不排任何聚會的空白晚上，把最重要的一件事排在精神最好的上午"],
+ ["腦力活躍、擅長連結人脈與點子並激勵他人","壓力大時容易同時開太多新戰場，遇到枯燥的收尾階段就想逃避，讓承諾變得難以兌現","在啟動任何新點子前，先規定自己「必須把手邊其中一件未完成任務收尾」才能開新案"],
+ ["反應敏捷、擅長多角度辯證並找出破局新路","壓力大時容易把每場對話都變成邏輯辯論，忽略了伴侶或同事此刻其實只需要被傾聽與支持","開口反駁前先複述一次對方的重點（「你的意思是…對嗎？」），確認情緒被接住再談解法"],
+ ["目標明確、擅長建立標準流程並推動團隊達標","壓力大時容易覺得「只有照我的做法才不會出錯」，忍不住事必躬親、直接下指令指揮別人","交付任務時只講清楚「最終要達成什麼結果與期限」，把中間怎麼做的決定權交還給對方"],
+ ["熱心周到、擅長記住每個人的需求並維持團隊和諧","壓力大時容易過度操心他人的看法，為了維持表面和平而委屈自己，或忍不住碎念提醒","把「別人是否開心」與「我是否盡到本分」分開，練習直接提出具體請求而非暗示"],
+ ["具感染力、擅長傾聽鼓勵並帶領大家朝共同願景前進","壓力大時容易過度攬下別人的情緒與責任，忘了照顧自己的體力，甚至對親近的人產生控制感","定期檢視行事曆，刪掉兩件「其實別人自己也能處理」的幫忙，把時間留給自己的核心目標"],
+ ["果斷有魄力、擅長快速整合資源並解決結構性難題","壓力大時容易對猶豫不決的人失去耐性，語氣顯得強勢武斷，無意間築起溝通高牆","在重要會議或家庭討論中刻意當「最後一個發言的人」，先聽完所有人的顧慮再做裁決"]
+];
+const V="順動險悅止明入健".split(""), POS=["初","二","三","四","五","上"], WHERE=["起步的第一步","內心與身邊親近的人","由內轉向外的關口","剛踏進外部環境時","做主、負責的位置","事情的收尾與分寸"];
+
+function matchInRoute(hexShort,t){
+ const hits=[];
+ R[t].forEach((r,area)=>{
+  if(r[0]===hexShort)hits.push({area,role:"起點卦象",cls:"k-now",desc:`此卦為你【${AREAS[area]}】路線的起點卦象；留意自動滑向依現況的卦象「${r[1]}（${r[2]}）」，可刻意練習解套／新局卦象「${r[3]}（${r[4]}）」`,actHex:r[3]});
+  if(r[1]===hexShort)hits.push({area,role:"依現況的卦象",cls:"k-habit",desc:`此卦正是你【${AREAS[area]}】路線容易滑入的依現況的卦象（${r[2]}）；建議轉向解套／新局卦象「${r[3]}（${r[4]}）」`,actHex:r[3]});
+  if(r[3]===hexShort)hits.push({area,role:"解套／新局卦象",cls:"k-adj",desc:`此卦正是你【${AREAS[area]}】路線的解套／新局卦象（${r[4]}），值得順勢落實`,actHex:r[3]});
+ });
+ return hits;
+}
+
+function renderEnneagramLink(a,x){
+ const t=+$("type2").value, focusK=(asked&&asked.k>=0)?asked.k:+$("area").value;
+ const fA=hexFullName(a), fB=x?hexFullName(a^x):null;
+ const chgIdx=[0,1,2,3,4,5].filter(i=>(x>>i)&1), chgCount=chgIdx.length;
+ const chgGuide=chgCount===0?"無變爻：無變爻（不代表現實穩定），重心放在本卦的當下狀態與應對。"
+  :chgCount<=2?`共 ${chgCount} 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：屬局部調整期，主看本卦，以之卦（象徵性轉變方向）作為微調參考。`
+  :chgCount===3?`共 3 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：處於轉折關口，本卦與之卦（象徵性轉變方向）同等重要，留意內外拉扯。`
+  :`共 ${chgCount} 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：變動幅度較大，舊局正在鬆動，重心逐漸移往之卦（象徵性轉變方向）的新局。`;
+
+ const buildHexBlock=(label,bits,f,isNext)=>{
+  const labelHtml=isNext?`${label}<span class="term-note">象徵性轉變方向</span>`:label;
+  const labelText=isNext?`${label}（象徵性轉變方向）`:label;
+  const hits=matchInRoute(f.short,t).filter(h=>h.area===focusK);
+  if(hits.length){
+   const best=hits.find(h=>h.area===focusK)||hits[0];
+   const act=(WEEK[best.actHex]&&WEEK[best.actHex][best.area])||"";
+   const extraAreas=hits.length>1?`（另出現在${hits.filter(h=>h!==best).map(h=>`【${AREAS[h.area]}】${h.role}`).join("、")}）`:"";
+   return {
+    html:`<div class="d-card ${best.cls}">
+     <h3>${labelHtml}「${f.short}」＝ ${t+1} 型【${AREAS[best.area]}】${best.role}${extraAreas}</h3>
+     <p>${best.desc}。</p>
+     ${act?`<p><b>建議微行動（${best.actHex}卦）：</b>${act}。</p>`:""}
+     <button type="button" class="jump-btn" data-jump-area="${best.area}">前往檢視 ${t+1} 型【${AREAS[best.area]}】路線詳解 →</button>
+    </div>`,
+    text:`- ${labelText}「${f.short}」命中 ${t+1} 型【${AREAS[best.area]}】${best.role}：${best.desc}。${act?" 建議微行動："+act+"。":""}`
+   };
+  }
+  const w=wuxingInfo(bits);
+  const act=(WEEK[f.short]&&WEEK[f.short][focusK])||"";
+  const tip=w.n>3?`此卦陽爻較多（偏主動），結合 ${t+1} 型特質，推進時留意節制與留白。`
+   :w.n<3?`此卦陰爻較多（偏靜守配合），結合 ${t+1} 型特質，留意別因等待而失去自身立場。`
+   :`此卦陰陽均衡，適合以 ${t+1} 型的優勢穩步應對，同時保持彈性。`;
+  return {
+   html:`<div class="d-card ${isNext?"k-next":"k-now"}">
+    <h3>以 ${TYPES[t]} 視角看${labelHtml}「${f.short}」</h3>
+    <p>${tip}（${w.name}：${w.text}）</p>
+    ${act?`<p><b>參考微行動（${AREAS[focusK]}）：</b>${act}。</p>`:""}
+   </div>`,
+   text:`- ${labelText}「${f.short}」（${TYPES[t]} 視角）：${tip}${act?" 參考微行動："+act+"。":""}`
+  };
+ };
+
+ const blkA=buildHexBlock("本卦",a,fA,false);
+ const blkB=fB?buildHexBlock("之卦",a^x,fB,true):null;
+ const html=`<section class="link-card">
+  <p class="k-me">MBTI 連動對照・${TYPES[t]}（${CENTERS[t][0]}）</p>
+  <h2 class="k-me">從你的性格視角讀這一卦</h2>
+  <p>${CENTERS[t][1]}。</p>
+  <p class="wx ${chgCount?"k-next":"k-now"}"><b>變爻判讀重點：</b>${chgGuide}</p>
+  ${blkA.html}
+  ${blkB?blkB.html:""}
+  <div class="act-row"><button type="button" class="copy-btn" data-copy="cast">📋 複製本次起卦摘要</button></div>
+ </section>`;
+ const text=[
+  `【MBTI 連動】${TYPES[t]}（${CENTERS[t][0]}）`,
+  `變爻重點：${chgGuide}`,
+  blkA.text,
+  blkB?blkB.text:""
+ ].filter(Boolean).join("\n");
+ return {html,text,chgGuide};
+}
+
+let lastCast58=null;
+function cast(reuse58){
+ const custom=$("customQ").value.trim();
+ const k=custom?-1:AREAS.findIndex((_,j)=>$("q"+j).value);
+ asked=custom?{k:+$("area").value,q:custom}:(k<0?null:{k,q:$("q"+k).value});
+ let m,v,a,x;
+ if(reuse58&&lastCast58){({m,v,a,x,throws:throws4}=lastCast58);}
+ else{throws4=[];m=document.querySelector("[name=m]:checked").value;v=[...Array(6)].map(()=>draw(m));a=0;x=0;v.forEach((y,i)=>{if(y%2)a|=1<<i;if(y===6||y===9)x|=1<<i});lastCast58={m,v,a,x,throws:throws4.slice()};}
+ $("coins4").innerHTML=throws4.length?`<section><h3>${m==="shell"?"龜殼搖錢模擬":"三枚銅錢"}・六次擲錢紀錄</h3>${throws4.map((c,i)=>`<p>${POS[i]}爻：${c.map(n=>`<span class="coin4">${n===2?"反":"正"} ${n}</span>`).join(" ")} → ${v[i]}</p>`).join("")}</section>`:"";
+ const qLabel=asked?(asked.k<0?"自訂提問":AREAS[asked.k]):"";
+ const link=renderEnneagramLink(a,x);
+
+ const hIdxA=hexFullName(a).n-1, hIdxB=x?hexFullName(a^x).n-1:null;
+ const focusKQuick=(asked&&asked.k>=0)?asked.k:+$("area").value;
+ const quickJumpBar=`<div class="quick-bar" role="region" aria-label="起卦結果快捷操作"><div class="quick-bar-title">⚡ 快捷前往下一步（免滑動直達）</div><button type="button" data-adopt-cast="${hIdxA}" style="background:var(--now);color:var(--on)">✨ 以本卦【${N[hIdxA]}卦】看解卦建議 →</button>${hIdxB!==null?`<button type="button" class="sub" data-adopt-cast="${hIdxB}" style="border-color:var(--next);color:var(--next);font-weight:700">或以之卦【${N[hIdxB]}卦】看解卦建議 →</button>`:""}<button type="button" class="sub" data-next42="test" data-fork-test59="1" style="border-color:var(--adj);color:var(--adj);font-weight:700">先做 2. 依現況定卦校準（核心 8 題）</button></div>`;
+ $("out").innerHTML=
+  (asked?`<section style="grid-column:1/-1"><p>你的問題・${qLabel}</p><h2>${escHtml(asked.q)}</h2></section>`:"")
+  +card("本卦",a,v,null,null,"now").replace("</section>",explain(a,"本卦：看目前的處境。")+"</section>")
+  +(x?card('之卦<span class="term-note">象徵性轉變方向</span>',a^x,null,null,null,"next").replace("</section>",explain(a^x,"之卦（象徵性轉變方向）：看變爻之後象徵性轉變方向。")+"</section>"):`<section class="k-now"><p class="k-now">無變爻・守本卦</p><h2 class="k-now">無變爻（不代表現實穩定）</h2><p>目前沒有變爻，重點先看本卦的當下狀態與應對。</p></section>`)
+  +quickJumpBar
+  +link.html
+  +`<details style="grid-column:1/-1;margin-top:4px"><summary style="cursor:pointer;font-weight:700;color:var(--mute);padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px">展開延伸參考卦象（互卦・錯卦・綜卦）</summary><div class="out" style="margin-top:10px">${card("互卦",((a>>1)&7)|(((a>>2)&7)<<3))+card("錯卦",a^63)+card("綜卦",Array.from({length:6},(_,i)=>((a>>i)&1)<<(5-i)).reduce((u,v)=>u|v,0))}</div></details>`
+  +`<section class="fork-card" aria-label="起卦完成後的下一步選擇">
+   <p>起卦完成・選擇你的下一步路線</p>
+   <h2>接下來，你想怎麼深入解讀？</h2>
+   <p style="margin-bottom:6px"><b>為什麼抽完卦還可以做「2. 依現況定卦」？</b>起卦提供的是「<b>卦象視角</b>」，但抽中某個卦不代表這兩週的真實行為已經走到那個狀態；「2. 依現況定卦」則是<b>選修的現實校準步驟</b>，幫你用實際生活經驗驗證哪一卦最貼近現況。</p>
+   <div class="fork-grid">
+    <div class="fork-opt k-adj">
+     <div>
+      <h3>路線 A｜先交叉比對生活現況（選修校準）</h3>
+      <p><b>適合情況：</b>抽到本卦／之卦／互卦等多個卦象拿不定主意，或想驗證「抽到的卦」與「最近兩週的實際行為」是否對得上，避免只憑單一卦象下定論。</p>
+     </div>
+     <div class="fork-btns">
+      <button type="button" data-next42="test" data-fork-test59="1" style="background:var(--adj);color:var(--on)">前往 2. 依現況定卦（起卦 + 現實校準） →</button>
+     </div>
+    </div>
+    <div class="fork-opt k-now">
+     <div>
+      <h3>路線 B｜直接帶入卦象看解讀（免做測驗）</h3>
+      <p><b>適合情況：</b>對剛抽出的「本卦」或「之卦」已經很有感覺，不想另外做生活情境比對，想直接查看解套思路、逐爻拆解與MBTI 盲點提醒。</p>
+     </div>
+     <div class="fork-btns">
+      <button type="button" data-adopt-cast="${hIdxA}" style="background:var(--now);color:var(--on)">✨ 以本卦【${N[hIdxA]}卦】前往 3. 斷卦／解卦建議 →</button>
+      ${hIdxB!==null?`<button type="button" class="sub" data-adopt-cast="${hIdxB}" style="border-color:var(--next);color:var(--next);font-weight:700">或以之卦【${N[hIdxB]}卦】前往 3. 斷卦／解卦建議 →</button>`:""}
+     </div>
+    </div>
+   </div>
+  </section>`;
+
+ const focus=k>=0?k:+$("area").value, inner=$("inner").value==="auto"?(focus>=24?RECOMMEND[focus-24]:focus):+$("inner").value;
+ const it=TOPICS[inner], ot=TOPICS[focus], profile=P[+$("type2").value][0];
+ const dual=`主要主題：${ot[0]}；內在人格：${it[0]}；人格傾向：${profile}；卦象反思：${I[hexFullName(a).n-1][0]}；內在探索：${it[1]}、${it[2]}；現實行動：${ot[3]}；人格練習：${it[3]}。`;
+ $("out").insertAdjacentHTML("afterbegin",`<section class="link-card k-me"><h2>內外雙重智慧分析</h2><p>${escHtml(dual)}</p><p>以上是規則式反思，不是預測。健康、法律、財務與安全問題須依現實證據及專業意見處理。</p></section>`);
+ if(typeof detail53==='function') $("out").insertAdjacentHTML("beforeend",`<details class="detail-fold"><summary>📖 展開【${escHtml(AREAS[focus])} × ${N[hexFullName(a).n-1]}卦】完整生活情境與行動詳解</summary><div class="detail-fold-body">${detail53(focus,hexFullName(a).n-1,+$("type2").value)}</div></details>`);
+ // 建立純文字複製摘要
+ const t=+$("type2").value, fA=hexFullName(a), rA=I[fA.n-1], wA=wuxingInfo(a);
+ const fB=x?hexFullName(a^x):null, rB=fB?I[fB.n-1]:null;
+ const today=new Date().toLocaleDateString("zh-TW");
+ const areaIdx=(asked&&asked.k>=0)?asked.k:-1;
+ SUMMARIES.cast=[
+  `【易經九型人格起卦紀錄】${today}`,
+  `個性類型：${TYPES[t]}｜方法：${m==="shell"?"龜殼搖錢模擬":m==="coin"?"三枚銅錢":"蓍草機率"}`,
+  asked?`問題（${qLabel}）：${asked.q}`:"問題：未指定（目前主題解讀）",
+  `本卦：第 ${fA.n} 卦 ${fA.full}（${rA[0]}）｜陽${wA.n}陰${6-wA.n}・${wA.name}（${wA.text}）`,
+  areaIdx>=0?`本卦【${AREAS[areaIdx]}】：${rA[areaIdx+1]}`:`本卦目前主題「${rA[+$ ("area").value+1]}」`,
+  fB?`之卦（象徵性轉變方向）：第 ${fB.n} 卦 ${fB.full}（${rB[0]}）`:"之卦（象徵性轉變方向）：無變爻（守本卦）",
+  fB&&areaIdx>=0?`之卦（象徵性轉變方向）【${AREAS[areaIdx]}】：${rB[areaIdx+1]}`:"",
+  dual,link.text, ...v.map((n,i)=>`${POS[i]}爻：${n}${throws4[i]?"（"+throws4[i].join("+")+"）":""}`)
+ ].filter(Boolean).join("\n");
+}
+$("go").onclick=cast;
+
+function changeList(a,b){
+ return [0,1,2,3,4,5].filter(i=>(a^b)>>i&1).map(i=>`<li><b class="chg">${POS[i]}爻（${a>>i&1?"陽轉陰・收讓":"陰轉陽・出做"}）</b>：著力點在「${WHERE[i]}」</li>`);
+}
+function shiftSummary(a,b){
+ const ch=[0,1,2,3,4,5].filter(i=>(a^b)>>i&1);
+ const toYin=ch.filter(i=>a>>i&1).length, toYang=ch.length-toYin;
+ const lo=ch.filter(i=>i<3).length, up=ch.length-lo;
+ const dir=toYin>toYang?"以「收斂放手」為主":toYang>toYin?"以「主動出擊」為主":"收放並進、剛柔互調";
+ const loc=lo>up?"重點落在內在心態與近身互動":up>lo?"重點落在外部環境與互動應對":"內在心態與外部應對同步調整";
+ return `變動重心：${dir}，${loc}。`;
+}
+function trigramChange(a,b){
+ return [["下卦（內在）",a&7,b&7],["上卦（外在）",a>>3,b>>3]].filter(t=>t[1]!==t[2]).map(([n,x,y])=>`${n}由${S[x]}（${V[x]}）轉為${S[y]}（${V[y]}）`).join("；") || "內外上下卦象維持不變";
+}
+function detail(){
+ const t=+$("type").value, k=+$("area").value, [st,h,ht,g,gt]=R[t][k], area=AREAS[k];
+ const a=bitsOf(st), bh=bitsOf(h), bg=bitsOf(g), info=b=>I[KW[b&7][b>>3]-1], x=info(a), p=P[t];
+ const chH=changeList(a,bh), chG=changeList(a,bg);
+ const weekAct=(WEEK[g]&&WEEK[g][k])?WEEK[g][k]:gt;
+ $("detail").innerHTML=`<h2>解套／新局拆解與練習・${TYPES[t]}（${area}）</h2>
+ <p>${CENTERS[t][0]}・${p[0]}。路線分兩條：<b class="k-habit">依現況的卦象</b>是順著原有習氣自動滑行的狀態；<b class="k-adj">解套／新局卦象</b>是察覺卡點後，刻意多跨出一步所進入的狀態。</p>
+ <div class="d-card k-now">
+  <h3>一、起點卦象：${st}（${x[0]}）</h3>
+  <p>${x[k+1]}</p>
+ </div>
+ <div class="d-card k-habit">
+  <h3>二、依現況的卦象：${st} → ${h}（${ht}）</h3>
+  <p><b>${shiftSummary(a,bh)}</b></p>
+  <p class="d-sub">${trigramChange(a,bh)}。</p>
+  <details class="yaod"><summary>展開逐爻變化（共 ${chH.length} 爻）</summary><ul>${chH.join("")}</ul></details>
+ </div>
+ <div class="d-card k-adj">
+  <h3>三、解套／新局卦象：${st} → ${g}（${gt}）</h3>
+  <p><b>${shiftSummary(a,bg)}</b></p>
+  <p class="d-sub">${trigramChange(a,bg)}。</p>
+  <p><b>解套核心義理（${g}卦）：</b>${escHtml(I[KW[bg&7][bg>>3]-1][0])}象徵以新的切入點承接轉變。相較於「${h}」容易在「${ht}」上打轉或消耗精力，「${g}」提醒你把做法與界線定清楚之後，就能穩步往「${gt}」推進。</p>
+  <p><b>在「${escHtml(area)}」的職場與生活對照：</b>${escHtml(TOPICS[k][1])}，${escHtml(TOPICS[k][2])}；面對「${escHtml(area)}」卡關時，先盤點手邊可掌握的條件與時間界線，選出一個低風險、可驗證的步驟先動起來。</p>
+  <p><b>MBTI 視角提醒（${escHtml(TYPES[t])}）：</b>你的核心優勢在於${escHtml(p[0])}；但壓力下容易出現「${escHtml(p[1])}」。解套的關鍵是練習：<b>${escHtml(p[2])}</b>。</p>
+  <details class="yaod"><summary>展開逐爻變化（共 ${chG.length} 爻）</summary><ul>${chG.join("")}</ul></details>
+ </div>
+ <div class="d-card k-adj">
+  <h3>四、本週可做的小練習</h3>
+  <ol>
+   <li><span class="k-habit"><b>覺察慣性：</b>回想最近一次出現「${ht}」時，當時眼前發生了什麼事？</span></li>
+   <li><b>成長練習（${g}卦行動）：</b>這週挑一個低壓力的場合，試著練習「${gt}」——具體做法：<b>${weekAct}</b>。</li>
+   <li><b>一週回看：</b>哪一步讓你覺得比較自在，哪一步還需要微調？</li>
+  </ol>
+ </div>
+ <div class="act-row"><button type="button" class="copy-btn" data-copy="route">📋 複製本路線與練習摘要</button></div>
+ <blockquote class="d-note">
+  <p>MBTI 行為提醒（${escHtml(TYPES[t])}）：${escHtml(CENTERS[t][0])}——${escHtml(CENTERS[t][1])}。</p>
+  <p>卦象本身不分好壞。人格與卦象的配對是生活與職場的自我反思類比，請以你的實際處境與證據為準。</p>
+ </blockquote>`;
+
+ SUMMARIES.route=[
+  `【改善現況的方向】${TYPES[t]}・${area}`,
+  `起點卦象：${st}（${x[0]}）— ${x[k+1]}`,
+  `依現況的卦象：${st} → ${h}（${ht}）｜${shiftSummary(a,bh)}`,
+  `解套／新局卦象：${st} → ${g}（${gt}）｜${shiftSummary(a,bg)}`,
+  `本週具體練習（${g}卦）：${weekAct}`
+ ].join("\n");
+}
+function route(){
+ const [st,h,ht,g,gt]=R[$("type").value][$("area").value], a=bitsOf(st);
+ const countDiff=b=>[0,1,2,3,4,5].filter(i=>(a^b)>>i&1).length;
+ const to=(label,name,text)=>{
+  const b=bitsOf(name), v=[0,1,2,3,4,5].map(i=>(a^b)>>i&1?"x":0), cnt=countDiff(b);
+  return card(label,b,v,text,`相較起點，共變 ${cnt} 爻（${cnt>=4?"結構翻轉較大":cnt>=2?"內外明顯調整":"局部微調"}）`,label.startsWith("照平常")?"habit":"adj");
+ };
+ $("route").innerHTML=card("起點卦象",a,null,"目前的出發點與基礎狀態","起點基準卦","now")+to("依現況的卦象",h,ht)+to("解套／新局卦象",g,gt);
+}
+
+const everydayTypes=[
+ "太堅持照既有規矩，對突發變數感到焦慮",
+ "太習慣先顧別人需求，累到委屈卻沒說出口",
+ "想太多長遠可能，反而遲遲沒踏出第一步",
+ "標準拉得太高，對周遭人的效率失去耐心",
+ "只想自己快速處理，懶得花時間向人解釋",
+ "怕破壞氣氛或起衝突，把真實底線吞回去",
+ "太在意內心完美畫面，把日常瑣事一再拖延",
+ "花太多時間分析原理，錯過實際動手的時機",
+ "衝得太快就拍板，事後才發現細節沒談清楚",
+ "同時答應太多活動與人情，精力被嚴重分散",
+ "點子開得太多太快，遇到繁瑣收尾就想跳開",
+ "只顧著辯贏邏輯道理，忽略對方的情緒感受",
+ "語氣太急著下指令，讓身邊人覺得沒有空間",
+ "太在意大家怎麼看，不敢做出得罪人的決定",
+ "把別人的問題全扛上身，忘了留時間給自己",
+ "太快跳進主導與裁決，少了一點柔軟傾聽"
+]; const TQ=TYPES.map((type,t)=>TOPICS.map(([n,a,b,c])=>[`關於${n}，我會不會${everydayTypes[t]}？`,`這件事讓我最在意什麼？`,`我有沒有聽聽別人的想法？`,`我可以找誰幫忙？`,`我可以怎麼${b}？`,`今天我能先做什麼？`]));
+const KIND=["平常的做法","在意的事","其他想法","找人幫忙","遇到的困難","下一步"];
+function fill(){
+ const t=+$("type").value;
+ AREAS.forEach((_,k)=>{const el=$("q"+k);while(el.children.length>1)el.lastElementChild.remove();
+  const own=document.createElement("optgroup");own.label=`【依個性推薦】${TYPES[t]}・心裡的困擾`;
+  TQ[t][k].forEach((q,i)=>own.append(new Option(`${KIND[i]}｜${q}`,q)));
+  const dir=document.createElement("optgroup");dir.label="【通用問題】主題反思";
+  Q[k].slice(0,10).forEach(q=>dir.append(new Option(q,q)));
+  const rel=document.createElement("optgroup");rel.label="【通用問題】日常狀態與關係互動";
+  Q[k].slice(10).forEach(q=>rel.append(new Option(q,q)));
+  el.append(own,dir,rel);el.value=""});
+ if($("topicSelect58"))syncSingleQ58(+$("topicSelect58").value);
+ if(lastCast58&&$("out").innerHTML.trim()){renderCastFull58(true);showToast58("✓ 已依新個性重新解析目前卦象");}else{$("out").innerHTML="";}
+ updateQHint();
+}
+
+// 完整情境庫（現況定卦用）：涵蓋所有路線涉及的 52 卦
+const SCEN={"乾":[["想自己拍板｜最近覺得與其等別人點頭，不如自己定下大方向","直接啟動｜這兩週至少有一件重要計畫，是自己先動手才通知別人"],["節奏拉滿｜心裡覺得每天行程排滿才算沒有浪費時間","快速定案｜這兩週生活大小事，多半沒多問別人就直接決定"],["扛起主導｜覺得團隊進度偏慢，心裡冒出「我自己來最快」的念頭","親自跳下來｜這兩週有幾次直接接手同事的環節，自己拍板推進"],["習慣帶領｜心裡覺得由自己拿主意，兩人的事會處理得更有效率","主導安排｜這兩週家裡或約會的決定，多半照著你提出的方案走"]],"坤":[["先看大家｜最近思考未來時，腦中先浮現的是身邊人的期待","先配合別人｜這兩週把原本想做的事往後挪，先幫別人完成了急事"],["順著安排｜覺得不用事事堅持，配合家人的生活節奏也無妨","有求必應｜這兩週親友開口請託時，幾乎沒拒絕就答應下來"],["幕後支援｜覺得把分內的事做穩就好，不太想在會議上搶發言","默默補位｜這兩週主動接下沒人想做的收尾或支援工作"],["包容體諒｜心裡覺得少計較一點，兩人的氣氛就能維持安穩","順應對方｜這兩週生活行程或餐點選擇，多半照著伴侶的喜好走"]],"屯":[["頭緒未清｜剛換環境或新階段，腦中覺得事情太多不知從哪抓起","邊做邊摸索｜這兩週試了兩三種不同做法，還在找最適合的起步方式"],["還在適應｜剛經歷搬家、作息或角色變動，心裡有種還沒安頓的感覺","應付雜事｜這兩週每天都在處理剛冒出來的生活小狀況"],["草創摸索｜剛接下新專案或新任務，覺得規則與資源都還沒到位","四處找幫手｜這兩週忙著問人、查資料，想先把基本架構搭起來"],["初期磨合｜剛進入新的相處階段，對彼此的生活習慣還在摸索","反覆協調｜這兩週針對日常小事來回討論了好幾次，還沒定出默契"]],"需":[["等待契機｜心裡覺得現在條件還沒齊全，再等一陣子會更穩","暫緩出手｜這兩週把原本想啟動的計畫先擱著，還沒真正行動"],["觀望消息｜正在等某個通知、結果或時機，心裡暫時不想做大變動","維持現狀｜這兩週照常過日子，刻意不去催促還沒明朗的事"],["等上層拍板｜覺得預算或方向還沒核准，現在硬推也沒什麼意義","先備好方案｜這兩週把前置資料整理好，靜靜等主管或客戶回覆"],["等對方準備｜感覺伴侶對某件事還沒準備好，決定先給彼此空間","延後攤談｜這兩週有個重要話題想聊，但覺得時機不對就先沒提"]],"師":[["嚴陣以待｜心裡把眼前這段時期當成一場硬仗，神經繃得比較緊","按表操課｜這兩週幫自己訂了明確的進度表與紀律，嚴格照著執行"],["統籌全局｜覺得家裡有大事要處理，心裡一直盤算怎麼分配人力","分配任務｜這兩週主動跳出來指揮協調，把家務或活動拆給大家做"],["講求紀律｜覺得團隊太鬆散，心裡很想把規則與標準重新拉齊","盯緊進度｜這兩週頻繁確認各環節的時程，不放過任何延誤"],["並肩作戰｜把目前的房貸、育兒或家事壓力，視為兩人要打贏的任務","就事論事｜這兩週和伴侶討論事情時，重點都放在分工與執行效率"]],"比":[["想找同路人｜最近特別想認識理念相近的人，聊聊彼此的想法","主動聯繫｜這兩週主動約了一位信任的朋友或同好見面聊天"],["渴望歸屬｜覺得一個人待著有點悶，想參與有溫度的團體活動","參加聚會｜這兩週實際去參加了社團、課程或親友的小聚會"],["尋找盟友｜在工作上很想找到能互信合作、步調一致的夥伴","請益合作｜這兩週主動向欣賞的前輩請教，或邀同事一起合作"],["想多靠近｜最近心裡特別想多花點時間，單純待在伴侶身邊","安排相處｜這兩週主動提議一起出門散步、吃飯或分享心事"]],"小畜":[["先存實力｜覺得現在條件還不夠成熟，心裡只想先低調累積","小步練習｜這兩週沒有大動作，只維持著每天一點點的小進度"],["顧慮偏多｜做生活決定前，腦中會先浮現好幾個現實限制","縮手保守｜這兩週有想買或想做的事，最後因為顧慮多而先收手"],["暫時受限｜感覺手上的資源有限，大提案目前很難一次過關","先交小成果｜這兩週先挑了一個小範圍的任務做好，慢慢累積信任"],["悶在心裡｜對伴侶有幾件小在意，心裡轉了好幾圈還沒找到時機說","欲言又止｜這兩週有幾次話到嘴邊，怕引起誤會又吞了回去"]],"履":[["步步為營｜感覺目前處在容錯率低的階段，做每件事都很小心","反覆確認｜這兩週做重要決定或回覆訊息前，都會再三檢查分寸"],["守禮守規｜和難相處的人或長輩互動時，心裡特別留意別踩線","謹慎處理｜這兩週處理金錢、合約或重要瑣事時，格外仔細核對"],["敬畏紅線｜面對強勢主管或大客戶時，心裡時刻提醒自己注意語氣","措辭審慎｜這兩週在會議或信件裡，反覆修改字句才敢送出"],["如履薄冰｜感覺最近兩人氣氛有點敏感，怕說錯一句話就點燃摩擦","小心應對｜這兩週碰到敏感話題或姻親事務時，刻意放軟語氣處理"]],"泰":[["內外合拍｜最近感覺心裡想的方向，和實際做的事沒有太多拉扯","順勢推進｜這兩週至少有一件重要的事，照著舒服的節奏順利推進"],["身心舒展｜這幾天覺得生活步調剛剛好，沒有一直被追著跑的感覺","收放自如｜這兩週既留了時間給自己，也順手幫了身邊的人一把"],["溝通順暢｜覺得最近和團隊在同一個頻道上，討論事情不用費力猜","雙向交流｜這兩週提出的建議獲得回應，自己也順利接納了別人回饋"],["相處融洽｜這幾天和伴侶待在一起，心裡有種輕鬆自在的踏實感","坦誠對話｜這兩週和對方聊了幾句真心話，氣氛平和沒有針鋒相對"]],"否":[["隔著一道牆｜最近覺得周遭人的想法和自己不在同一條線上","懶得解釋｜這兩週被誤解或問起近況時，決定簡單帶過不再多說"],["提不起勁說｜心裡明明有需要幫忙的地方，卻覺得開口也沒人懂","安靜聽著｜這兩週家人或朋友說話時，多半只是點頭很少回應"],["訊息斷層｜感覺主管或跨部門各做各的，自己講的專業別人聽不進去","各自為政｜這兩週減少了主動溝通，先埋頭把自己的份內事做完"],["說了也沒用｜心裡覺得某些話題再怎麼講，兩個人也還是沒有交集","陷入冷場｜這兩週兩人對話變短，多半只剩必要的生活事務確認"]],"同人":[["找到共鳴｜最近遇見理念相近的人，心裡有種「終於同路」的踏實感","公開合作｜這兩週和不同背景的人一起完成了一件共同感興趣的事"],["樂於共享｜覺得好東西或好點子大家一起參與，比自己獨享更有趣","參與共學｜這兩週投入了志工、讀書會或朋友間的共同活動"],["聚焦共識｜心裡覺得團隊不該分小圈子，應該把共同目標擺在最前面","跨組協作｜這兩週主動跨出自己的業務範圍，和別組夥伴對齊目標"],["方向一致｜感覺自己和伴侶對接下來的生活藍圖，有很高的共識","一起規劃｜這兩週兩人坐下來，一起討論並規劃了共同的未來目標"]],"大有":[["底氣充足｜最近感覺過去累積的能力與人脈，正派上用場","大方分享｜這兩週把自己的經驗或資源，主動分享給需要的人"],["感到富足｜盤點手邊的生活資源與成果，心裡有種穩定踏實的感覺","款待親友｜這兩週有餘力招待親友、送禮或完成一件滿意的作品"],["成果亮眼｜覺得自己近期的專業表現很穩，有信心承擔更大責任","公開呈現｜這兩週正式發表了成果，並公開感謝協助過你的夥伴"],["心懷欣賞｜最近常常看見伴侶的優點，心裡覺得這段關係很珍貴","具體肯定｜這兩週直接稱讚了對方的付出，也大方投入時間陪伴"]],"謙":[["不張揚實力｜心裡覺得事情做到位就好，不需要到處宣傳自己多厲害","低調請教｜這兩週遇到稱讚時客氣帶過，有不懂的也主動向人請教"],["客氣退讓｜覺得生活小事不用爭第一，讓別人先選也無妨","默默打理｜這兩週安靜做好了幾件對家裡有幫助的小事，沒特別提"],["不愛邀功｜覺得成果是大家一起做的，心裡不太習慣替自己爭取頭功","把功勞讓人｜這兩週匯報進度時，刻意把亮點留給了其他同事"],["願意先低頭｜發生小摩擦時，心裡覺得先道歉也沒什麼大不了","主動釋善意｜這兩週有一次小不愉快，是你先放軟態度打破僵局"]],"豫":[["點子湧現｜最近對未來冒出好多新靈感，心裡覺得充滿期待","提前規劃｜這兩週開始幫下一個有趣的目標蒐集資料或寫下清單"],["想找樂子｜這幾天心情特別想換個氣氛，安排點好玩的事犒賞自己","安排休閒｜這兩週實際訂了旅行、餐廳或娛樂活動，準備好好放鬆"],["士氣高昂｜感覺手邊的專案很有潛力，心裡躍躍欲試想立刻啟動","帶動氣氛｜這兩週在會議上拋出新點子，讓團隊討論變得熱絡起來"],["想添樂趣｜心裡覺得日子不能只有瑣事，想幫兩人製造一點笑聲","規劃約會｜這兩週主動找了有趣的去處或小驚喜，約伴侶一起體驗"]],"隨":[["順勢而行｜覺得環境變了就跟著調整，心裡不想跟趨勢硬碰硬","跟著改計畫｜這兩週臨時順著親友或現場氣氛，改變了原本的安排"],["隨遇而安｜對日常行程沒有太多執著，覺得看當下感覺走就好","跟風嘗鮮｜這兩週看到別人推薦的新事物或活動，就順手跟著試了"],["配合新方向｜面對主管換策略或新做法，心裡願意先跟著試試看","調整步調｜這兩週照著團隊最新的指示修正做法，沒有多做反駁"],["樂於遷就｜覺得配合伴侶的步調去體驗他的興趣，其實也蠻輕鬆的","陪對方玩｜這兩週順著伴侶的提議，一起去做了他原本想做的事"]],"蠱":[["舊課題重現｜最近發現同一個困擾多年的老問題，又再次冒出來","著手清理｜這兩週決定不再拖著，開始翻出舊課題想辦法從根源改"],["看不下去｜看到家裡堆積已久的雜物或帳單，心裡覺得不能再放了","大舉整頓｜這兩週動手清理了拖延很久的修繕、帳單或居家死角"],["欠事堆積｜感覺前面開了太多頭卻沒收尾，心裡掛念著一堆未結項目","收拾殘局｜這兩週花了不少時間在補舊漏洞，或整理前人留下的攤子"],["舊帳浮現｜覺得兩人之間有個沒講開的老問題，最近又被勾起來","清理心結｜這兩週開始正視累積已久的抱怨，思考怎麼徹底修補"]],"觀":[["抽離旁觀｜最近很想先跳出忙碌，從高一點的角度看清楚全局","安靜觀察｜這兩週遇到新選項時沒急著報名，先在旁邊看了好一陣子"],["想先看清楚｜對感興趣的活動或課程，心裡傾向先多比較再決定","旁聽蒐集｜這兩週瀏覽了很多資訊或評價，但還沒真正掏錢或參加"],["先聽再說｜開會時心裡已有想法，但覺得先摸清各方立場比較保險","按兵不動｜這兩週在會議上多半安靜聆聽，很少搶第一個表態"],["分析反應｜相處時腦中常自動分析伴侶的語氣與表情背後的意思","看臉色開口｜這兩週都會先觀察對方的心情，再決定要不要提某件事"]],"噬嗑":[["不想再繞路｜心裡確定有個關鍵障礙擋在前面，非得正面處理不可","直接面對｜這兩週挑了一件一直逃避的事，正式開始處理沒再閃躲"],["忍無可忍｜對某個拖欠、違約或壞習慣，心裡決定這次要徹底解決","照規矩辦｜這兩週針對生活糾紛或壞習慣，採取了明確的處理動作"],["整頓卡點｜覺得專案被某個環節卡死，心裡決定直接點出問題所在","立下規矩｜這兩週在工作上明確要求照制度走，不再容忍模糊地帶"],["攤開來講｜覺得再冷處理只會越積越深，心裡決定把隔閡講明白","正面溝通｜這兩週主動找伴侶坐下來，把卡住彼此的事一次談清楚"]],"賁":[["在意呈現｜心裡很希望自己過得有質感，給人的印象保持在好狀態","修飾包裝｜這兩週花了不少心思在整理形象、空間或文字表達上"],["靠美感調劑｜心情有點悶的時候，心裡會想透過穿搭或布置轉換氣氛","打造儀式感｜這兩週買了喜歡的小物、整理穿搭或安排了精緻的一餐"],["注重賣相｜覺得作品或提案一定要夠好看，別人才會願意聽下去","精修簡報｜這兩週花了很多時間在調整版面、視覺與對外包裝上"],["講究氣氛｜希望兩人的相處保留浪漫與體面，不太想露出狼狽一面","維持體面｜這兩週就算心裡有小情緒，表面上還是把氣氛維持得很好"]],"剝":[["支撐變少｜最近感覺原本帶給你能量的興趣或交流，正在一點點減少","漸漸淡出｜這兩週默默退出了某個群組，或減少了原本常做的活動"],["習慣鬆動｜心裡察覺自己的體力或生活規律，比前陣子下滑了不少","推掉邀約｜這兩週訊息回得比平常慢，也推掉了原本會去的聚會"],["資源流失｜感覺自己在團隊裡的參與度變低，手上的支持正在縮減","減少參與｜這兩週少參加了幾場討論，和同事間的私下聯繫也變少了"],["互動變淡｜隱約覺得兩人之間的默契或信任，比以前少了一點溫度","各過各的｜這兩週一起做的共同活動變少，各自滑手機的時間變長"]],"復":[["念頭回溫｜低潮了一陣子後，最近心裡重新冒出「想再試試看」的動力","撿回舊愛｜這兩週把以前喜歡卻中斷很久的興趣，重新拿出來做了一次"],["想回正軌｜心裡覺得不能再繼續亂下去，想慢慢把作息拉回健康狀態","恢復習慣｜這兩週重新開始早睡、散步或記錄開銷，從小步做起"],["重拾手感｜對工作重新找回一點興趣，心裡想把停擺的案子救回來","重啟聯繫｜這兩週打開了擱置已久的檔案，或重新聯絡了一位舊夥伴"],["願意回暖｜心裡放下前陣子的彆扭，想重新找回兩個人相處的溫度","重新約會｜這兩週主動釋出善意，約對方好好吃頓飯或聊聊天"]],"大畜":[["想再多學點｜心裡覺得自己還要多累積一些知識，將來一定派得上用場","持續囤課｜這兩週又買了書、存了教學文章，或報名了新的進修課"],["還在研究｜對想開始的運動或興趣，心裡覺得把方法研究透再動手更好","只看不做｜這兩週花了很多時間比價、看心得，但器材或教材還沒拆封"],["私下蓄能｜心裡把工作上的難題想得很深，覺得還沒完美前先別拿出來","反覆補資料｜這兩週一直在幫報告或筆記補充細節，還沒正式對外提出"],["心裡排練｜學了不少溝通方法，腦中已經演練好想對伴侶說的話","等待試用｜這兩週心裡準備好要改變互動方式，但還沒實際對對方試過"]],"大過":[["快撐到極限｜心裡覺得肩上扛的責任太重，有點擔心自己哪天會垮掉","咬牙硬扛｜這兩週明明已經很累，還是沒開口求援，自己撐完所有事"],["蠟燭兩頭燒｜覺得工作、家庭與人情同時壓過來，完全沒有喘氣的空檔","行程爆表｜這兩週每天忙到精疲力竭，幾乎沒有留給自己的休息時間"],["任務超載｜心裡清楚這個專案的量已經超過負荷，卻覺得不能喊停","連續加班｜這兩週為了趕進度大幅壓縮休息，把超量的工作全吞下來"],["獨自承擔｜在關係裡覺得大部分的壓力都落在自己身上，心裡很沉重","一人全包｜這兩週家裡的大小事幾乎都由你處理，沒請伴侶分攤"]],"坎":[["關卡連環｜覺得一個難題還沒過，下一個考驗又接著來，心裡很緊繃","步步防備｜這兩週腦中反覆推演最壞情況，做事時格外謹慎不敢大意"],["壓力夾擊｜同時掛心財務、健康或家裡狀況，心裡很難真正放輕鬆","睡不好覺｜這兩週晚上常想事情翻來覆去，白天精神明顯緊繃"],["危機四伏｜感覺目前的工作環境充滿變數，心裡一直處於備戰狀態","忙著救火｜這兩週接連處理了好幾個突發狀況，幾乎沒空規劃長遠事"],["難關當前｜兩人面臨現實壓力或僵局，心裡覺得這段路走得很吃力","警戒溝通｜這兩週和伴侶談正事時，心裡帶著防備怕一開口就受傷"]],"離":[["渴望被懂｜心裡很期待找到能讓自己發光、又能被真心理解的舞台","投入創作｜這兩週透過寫字、畫畫、音樂或公開分享，抒發內在想法"],["感受敏銳｜最近情緒很容易被周遭的氣氛、作品或別人的反應牽動","尋求共鳴｜這兩週花了不少時間尋找能觸動自己的內容或交流對象"],["展現風格｜心裡很想在工作中做出有個人特色的作品，不想只是照抄","爭取曝光｜這兩週主動在會議或公開場合呈現想法，希望被看見"],["期盼火花｜渴望和伴侶有深度的心靈交流，不只是聊柴米油鹽","表達渴望｜這兩週試著把內心細膩的感受說出來，期待對方接住你"]],"咸":[["直覺敏銳｜最近很容易被某句話、某個人或某個瞬間深深打動","順著感覺走｜這兩週憑著直覺做了一個決定，或主動靠近了欣賞的人"],["察覺需求｜身邊有人心情不好或需要幫忙時，你心裡總是第一個感覺到","主動伸手｜這兩週還沒等家人或朋友開口，你就先主動幫忙打點好了"],["懂對方心思｜談合作或溝通時，心裡很快就能抓到對方真正介意的點","溫和圓場｜這兩週在團隊氣氛尷尬時，主動幫忙緩頰並照顧大家情緒"],["心有靈犀｜最近特別在意伴侶的微表情，很容易感應到他的情緒起伏","貼心回應｜這兩週細心捕捉到伴侶的小需求，主動給了溫暖的回應"]],"遯":[["想先退一步｜面對消耗你的人事物，心裡覺得拉開距離比硬撐更明智","主動抽離｜這兩週果斷離開了一個讓你不舒服的話題、群組或場合"],["需要留白｜覺得最近外界雜音太多，心裡只想安靜躲回自己的角落","推掉應酬｜這兩週刻意推掉非必要的社交，把時間留給自己放空充電"],["低調避鋒芒｜覺得現在職場局勢不利，心裡決定先不爭一時的輸贏","默默準備｜這兩週在爭議中保持低調，安靜做好交接或私下找退路"],["先冷靜一下｜感覺爭執快要升高時，心裡知道現在繼續吵只會兩敗俱傷","暫離現場｜這兩週意見不合時先離開現場冷靜，並約好晚點再回來談"]],"大壯":[["衝勁十足｜最近覺得自己精力很旺，心裡迫不及待想立刻突破現狀","強勢推進｜這兩週看準方向就直接衝了，沒花太多時間等別人跟上"],["理直氣壯｜覺得自己站得住腳時，心裡不太願意為了和氣而妥協","直話直說｜這兩週遇到看不慣的事，直接開口表達立場沒多做修飾"],["氣勢正強｜在工作上佔了上風，心裡覺得正是大刀闊斧推動的好機會","直接下令｜這兩週在團隊裡語氣比較果斷，要求大家照著你的節奏走"],["急著解決｜面對關係裡的問題，心裡想立刻處理掉、不想再拖泥帶水","語氣偏硬｜這兩週和伴侶討論事情時，音量或立場不知不覺變得強硬"]],"晉":[["看見進展｜感覺自己前陣子的努力開始有回報，心裡很有成就感","設定新標｜這兩週剛完成一個階段目標，就立刻幫自己定下更高一階"],["越跑越快｜覺得生活過得充實有效率，心裡還想再多安排幾項進修","行程緊湊｜這兩週積極參加學習、運動或活動，很少停下來發呆"],["表現搶眼｜覺得自己的專業正被看見，心裡積極想爭取升遷或更大舞台","主動匯報｜這兩週整理了漂亮的成果，主動向主管或客戶展現進度"],["想往前邁進｜希望兩人的關係或生活品質，能盡快進入下一個階段","積極張羅｜這兩週忙著為兩人的未來打拼規劃，閒下來的時間變少了"]],"明夷":[["藏起鋒芒｜覺得現在環境不太友善，心裡決定先收起想法保護自己","低調不語｜這兩週心裡有很多感觸，但對外幾乎沒說出真實的看法"],["強撐平靜｜心裡其實有點受傷或低落，但不想讓身邊的人擔心或追問","裝作沒事｜這兩週在親友面前照常說笑，回家後才自己默默消化情緒"],["有志難伸｜覺得主管或環境不太公平，心裡明白現在硬碰只會吃虧","暗自蒐證｜這兩週在工作上保持安靜配合，私下默默保留紀錄與退路"],["委屈吞肚裡｜在關係裡覺得不被理解，心裡受傷卻覺得說了只會更糟","沉默壓抑｜這兩週把對伴侶的不滿藏在心底，表面上維持安靜沒多提"]],"蹇":[["進退兩難｜感覺前面有阻礙、後面有壓力，心裡一時找不到突破口","被迫暫停｜這兩週原本想推的事接連卡關，只能先停下來重新想辦法"],["行程受阻｜原本安排好的生活計畫出現意外變數，心裡覺得綁手綁腳","臨時改期｜這兩週因為突發阻礙，不得不把原本的計畫延後或取消"],["撞上瓶頸｜覺得專案卡在結構性問題，心裡清楚硬推只會更耗力","向外求助｜這兩週發現單靠自己解不開，開始找前輩或貴人請教新路"],["陷入僵局｜兩人對某個關鍵問題各持己見，心裡覺得怎麼談都轉不開","暫停拉鋸｜這兩週卡在同一個死結上，開始考慮找信任的人或專家協助"]],"益":[["嘗到甜頭｜做了一個小小的嘗試後，心裡明顯感覺到正向的改變","持續加碼｜這兩週因為改掉一個小習慣很有效，決定繼續多做一點"],["看到進步｜覺得最近調整的生活方式很適合自己，心裡充滿動力","穩定執行｜這兩週開始的運動或學習已經看到起色，順利延續下來"],["互利共贏｜覺得多分享一點資源或提早交初版，對團隊和自己都有好處","主動多走一步｜這兩週在工作上多幫了夥伴一把，意外帶來新的合作"],["關係回暖｜發現只要自己先做一點小改變，兩人的互動氣氛就變好了","貼心行動｜這兩週主動做了一件伴侶很在意的小事，對方給了正向回應"]],"夬":[["決定不再拖｜心裡醞釀很久的念頭已經成熟，覺得現在非做決定不可","果斷切割｜這兩週正式結束了一件耗損你的計畫，或告別了某個舊習慣"],["一次清掉｜對拖延很久的生活麻煩，心裡決定今天就要徹底解決","立刻動手｜這兩週不再猶豫，一口氣處理完積壓的帳單或棘手雜事"],["準備攤牌｜忍耐了很久的職場問題，心裡覺得必須公開講清楚不能再忍","明確表態｜這兩週在會議上直接點出問題與底線，要求立刻做出決斷"],["講明立場｜對關係裡的重大分歧，心裡覺得再裝沒事下去沒有意義","直球對決｜這兩週直接向伴侶攤開核心分歧，明確說出你的決定"]],"萃":[["人氣匯聚｜最近覺得身邊志同道合的人變多了，心裡很有被凝聚的感覺","加入群體｜這兩週積極參與了新社群或團隊，認識了不少新朋友"],["生活熱鬧｜這幾天活動與邀約特別多，心裡覺得日子過得很充實熱鬧","連趕聚會｜這兩週參加了好幾場家族聚餐、朋友聚會或社團活動"],["資源湧入｜感覺專案、人手或合作機會同時靠過來，心裡正想怎麼整合","召開大會｜這兩週忙著招募、籌辦活動或把大家聚在一起對齊方向"],["家族互動多｜最近有很多機會和雙方親友聚在一起，生活重心偏向外圍","安排聚餐｜這兩週花了不少時間參與雙方家庭或朋友圈的聚會活動"]],"升":[["穩穩向上｜心裡不再急著一步登天，覺得每天進步一點點就很踏實","按部就班｜這兩週照著自己的節奏持續練習，感覺基礎比以前更穩"],["漸入佳境｜覺得最近的生活作息與狀態，正在一天比一天更順手","累積小勝｜這兩週每天固定完成一件健康或學習小任務，沒有中斷"],["實力累積｜心裡覺得把基本功練好，升遷或機會自然會一步步靠近","虛心請益｜這兩週在工作上按部就班累積成果，也主動向前輩討教細節"],["穩定升溫｜覺得兩人的感情不需要大起大落，平穩往前走就很有安全感","共設小標｜這兩週和伴侶一起訂下一個踏實的生活小目標，慢慢推進"]],"困":[["覺得沒路｜反覆思考眼前的困境，心裡越想越覺得手上的選擇好少","陷入停擺｜這兩週面對難題找不到出口，連平常會做的事都提不起勁"],["資源吃緊｜手頭有點緊或體力快見底，心裡覺得撐得很辛苦","悶著不說｜這兩週生活遇到財務或身心壓力，卻不知道該向誰開口"],["有理說不清｜在工作上覺得資源不夠，心裡覺得就算解釋別人也不會信","少說多做｜這兩週在受挫的環境裡減少爭辯，只先勉強顧好基本工作"],["情緒匱乏｜覺得自己很需要被安慰，但感覺對方目前也給不出力量","無力溝通｜這兩週面對生活或情緒壓力，兩人都有點提不起勁深談"]],"井":[["回歸根本｜心裡不想再追逐外在花俏的東西，只想把內在根基打穩","靜心修整｜這兩週減少外界干擾，花時間整理自己的核心信念與狀態"],["顧好基本盤｜覺得把吃飯、睡覺和健康顧好，比什麼大計畫都重要","打理日常｜這兩週認真整理了居家常用物品，把生活基本作息調順"],["建立系統｜心裡覺得靠人治太累，想建立一套大家都能共用的穩定做法","整理文件｜這兩週花時間寫了標準流程、範本或知識庫，方便日後取用"],["細水長流｜覺得感情就像井水一樣，需要每天花點小心思維護才清澈","日常保養｜這兩週刻意維持每天幾分鐘的關心問候，細心打理相處細節"]],"革":[["想徹底翻篇｜心裡清楚舊的那套已經走不通，準備好迎接大改變了","打破慣性｜這兩週下定決心改掉一個長年習慣，換了全新的做法"],["全面翻新｜看著一成不變的生活模式，心裡冒出想大改造的念頭","重排生活｜這兩週大幅調整了作息、飲食或房間擺設，換了新氣象"],["推動改革｜覺得公司舊流程太沒效率，心裡醞釀著要推動實質變革","試行新規｜這兩週先取得夥伴信任，正式開始測試一套全新的工作流程"],["重寫規則｜感覺以前兩人的相處模式不再適用，心裡想重新約法三章","重新協議｜這兩週和伴侶坦誠討論，針對家務或相處方式訂了新規矩"]],"鼎":[["確立新局｜經歷過一陣調整後，心裡對自己的新身分與定位越來越清楚","整合端出｜這兩週把手邊的資源與經驗整合起來，準備交出新代表作"],["安頓生活｜心裡有種定下來的踏實感，想把日常日子過得更有品質","用心置家｜這兩週認真下廚、布置家裡或添購實用器具，安頓生活"],["建制授權｜接下重要角色後，心裡思考的是怎麼用對人、把制度立起來","放心交棒｜這兩週把原本自己抓著的工作交給合適的夥伴，建立新分工"],["共築安穩｜感覺兩人經歷磨合後，心裡對「一起經營這個家」更有把握","穩健分工｜這兩週和伴侶把經濟與家務分工理順，生活運作變得很穩"]],"震":[["突然驚醒｜最近發生的一件意外插曲，讓你心裡猛然意識到不能再這樣下去","立刻盤點｜這兩週遇到突發變化後，馬上停下來重新檢查自己的方向"],["一時慌神｜原本平靜的日子突然冒出壞消息或意外，心裡嚇了一跳","緊急應變｜這兩週先穩住情緒，動手處理了突然冒出來的生活突發狀況"],["市場急變｜政策、人事或專案突然大轉彎，心裡瞬間進入高度警戒","補強漏洞｜這兩週冷靜處理完職場急變後，立刻回頭修補原本的疏漏"],["大吵驚醒｜一場突如其來的衝突，震醒了你對這段關係長期的忽略","重新珍惜｜這兩週在情緒震盪過後，開始認真面對並修補彼此的關係"]],"艮":[["停住不想動｜心裡想學或想做的事不少，但一想到要開始就覺得好重","原地擱置｜這兩週原本排好的計畫完全沒碰，決定先停在原地不動"],["只想放空｜週末或下班後，心裡只想安靜待著，連喜歡的事都不想做","延後決定｜這兩週碰到需要做選擇的生活小事，先放著完全沒去處理"],["覺得還沒好｜心裡總覺得自己「還沒準備好」，不敢輕易接下新任務","停在原地｜這兩週推掉了一個機會，手邊卡關的進度也完全沒往下推"],["不想碰這題｜一想到某個敏感話題，心裡就自動拉下鐵門不想面對","沉默停住｜這兩週話題一聊到關鍵處，你就選擇安靜不回應或轉移焦點"]],"歸妹":[["答應太快｜事後回想起來，心裡覺得當初好像太衝動就答應了這件事","處在不適位｜這兩週發現自己接下的角色或位置，其實條件對自己不利"],["一時興起｜當下被氣氛或優惠沖昏頭，心裡沒多想就做了生活決定","事後微悔｜這兩週衝動消費或答應了人情邀約，事後覺得有點勉強"],["條件沒談清｜心裡隱約覺得接這份任務時，權責和回報都沒講明白","吃力配合｜這兩週硬著頭皮做著權責不清的工作，越做越覺得不划算"],["太快妥協｜覺得自己當初在壓力或衝動下答應得太快，心裡有點委屈","界線模糊｜這兩週發現兩人在期待或地位上不太對等，卻已經先答應了"]],"豐":[["機會爆棚｜手邊同時有好幾個想做的舞台與活動，心裡既興奮又怕顧不過來","多線並進｜這兩週同時跑了好幾條線，日程表被各種機會塞得滿滿的"],["多采多姿｜最近生活安排非常豐富，心裡覺得每天都精彩但有點忙亂","行程滿檔｜這兩週聚會、學習與娛樂接連不斷，幾乎沒有空白的半天"],["業務鼎盛｜感覺工作正處在成果高峰期，心裡想趁勢把能拿的都拿下來","高壓衝刺｜這兩週每天都在處理重要事務，忙到沒時間停下來盤點退路"],["熱鬧卻忙｜生活圈和家族活動都很豐富，心裡卻隱約覺得少了點安靜感","少了獨處｜這兩週兩個人都在忙著應付熱鬧行程，真正獨處的時間很少"]],"旅":[["像個過客｜心裡有種漂泊、還沒真正定下來的感覺，正在尋找歸屬","保持距離｜這兩週在團體或環境裡表現得客氣低調，沒有投入太多感情"],["奔波在外｜最近生活處於移動或過渡期，心裡覺得節奏不太安定","頻繁移動｜這兩週有出差、搬遷或在外奔波的行程，多半照當地規矩走"],["還在摸規矩｜剛到新部門、外派或接新案，心裡還在試探這裡的潛規則","低調行事｜這兩週在新環境裡做事格外客氣謹慎，先觀察不輕易表態"],["聚少離多｜因為距離或各自忙碌，心裡有種和伴侶生活錯開的疏離感","零碎聯繫｜這兩週見面時間很少，多半只靠短訊或零碎的通話維繫"]],"巽":[["反覆權衡｜做決定前腦中會考慮各種細節與後果，不太喜歡硬碰硬","溫和滲透｜這兩週用慢慢溝通、分次調整的方式，一點點推動你的想法"],["察言觀色｜和身邊人相處時，心裡會隨著對方的反應微調自己的做法","猶豫微調｜這兩週在改變生活習慣上慢慢嘗試，遇到選擇時想了很久"],["耐心說服｜覺得強推政策大家會反彈，心裡傾向一次次溫和溝通","反覆修稿｜這兩週把提案來回修改了好幾版，卻還沒真正定案拍板"],["柔軟表達｜心裡怕正面衝突傷感情，決定用比較委婉的方式說出想法","溫言溝通｜這兩週避開了硬碰硬的爭辯，改用溫和語氣慢慢和對方談"]],"兌":[["心情開朗｜最近心境比較輕鬆，很享受和別人聊天、分享快樂的感覺","輕鬆交流｜這兩週找了聊得來的朋友聚會，暢快地分享了彼此的近況"],["單純開心｜覺得人生不用時刻這麼緊繃，想做點純粹讓自己快樂的事","享受聚餐｜這兩週和親友吃飯、聊天或參與輕鬆活動，笑得很開心"],["氣氛融洽｜在工作上覺得把互動氣氛弄好，很多事情自然就好談了","正向鼓勵｜這兩週在團隊或客戶面前表現親切，多半說著鼓勵的好聽話"],["製造笑聲｜心裡希望兩個人在一起時輕鬆快樂，不想把氣氛搞得沉重","說笑讚美｜這兩週常和伴侶開玩笑、互相誇獎，相處氣氛很愉快"]],"渙":[["想透透氣｜覺得悶在原本的框架裡太久了，心裡很想出去換個空氣","走出封閉｜這兩週刻意安排出門走走，打破了原本宅在原地的循環"],["放下糾結｜心裡原本卡著的一件煩心事，這幾天突然覺得可以放開了","出外紓壓｜這兩週透過散步、旅行或運動，把累積的壓力好好散掉了"],["打破隔閡｜感覺團隊人心有點散，心裡想重新把大家的向心力聚起來","坦誠交流｜這兩週主動說出心中的疑慮，打破了原本僵硬的溝通隔閡"],["化開心結｜心裡不想再讓誤會繼續發酵，想把兩人之間那層冰融化掉","安排出遊｜這兩週主動找伴侶出去走走，在輕鬆氣氛下化解了小疙瘩"]],"節":[["設定界線｜心裡覺得精力有限，必須幫自己畫出清楚的紅線才能長久","嚴格自律｜這兩週刻意控制了作息、飲食或滑手機時間，照規矩執行"],["守住預算｜面對花費或時間安排，心裡很在意有沒有超出原本的標準","按表限制｜這兩週幫自己訂了幾條生活規矩，有時覺得稍微有點緊"],["公私分明｜心裡覺得工作排程要有明確規範，不該無止盡地加班配合","守住邊界｜這兩週準時劃清工作與下班界線，照著排好的時程推進"],["約法三章｜覺得親密關係也需要清楚的分寸，各自保有空間才舒服","談妥分工｜這兩週和伴侶明確約定了花費、家務或獨處時間的界線"]],"中孚":[["重視真誠｜心裡覺得與其講求技巧，不如坦坦蕩蕩說真話最踏實","說到做到｜這兩週對自己或別人許下的承諾，每一件都認真兌現了"],["卸下防備｜在信任的親友面前，心裡覺得不需要偽裝可以做真實自己","真誠守約｜這兩週對家人、朋友或寵物細心守約，互動充滿信賴感"],["以誠相待｜覺得職場上最值錢的是信用，心裡決定不玩花招照實溝通","透明合作｜這兩週靠著坦白分享進度與誠意，贏得了夥伴的信任"],["深度信任｜對伴侶心裡有種踏實的安全感，不需要猜來猜去就能安心","坦露真心｜這兩週真誠說出了自己的想法與善意，也得到了對方回應"]],"小過":[["穩妥低飛｜覺得現階段不適合做大冒險，心裡只想把眼前小事顧好","檢查細節｜這兩週放慢腳步、保持謙虛，把注意力放在修補小疏漏上"],["寧可保守｜面對生活花費或計畫，心裡覺得節儉一點、低調一點比較安心","處理細務｜這兩週沒展開大計畫，專心把帳單、家務等小細節都弄妥"],["守成為主｜覺得工作上目前不宜做大賭注，心裡只想確保零失誤","修補小錯｜這兩週把現有流程裡的小問題逐一修正，穩穩守住基本盤"],["小處體貼｜覺得感情藏在細節裡，心裡提醒自己別為了小過失放大責怪","日常關心｜這兩週多做了幾件不起眼的小體貼，沒跟對方計較小失誤"]],"既濟":[["階段完成｜感覺前陣子努力的目標終於告一段落，心裡鬆了一口氣","做好維護｜這兩週事情辦妥後沒有立刻放飛，開始留意後續怎麼維持"],["平衡安穩｜這幾天覺得生活作息、財務與健康都維持在不錯的狀態","守住好習慣｜這兩週持續維護已經建立好的生活節奏，防止鬆懈走樣"],["順利結案｜手上的專案或任務順利收尾，心裡正準備迎接下一個階段","盯緊交接｜這兩週仔細核對了結案後的交接與售後細節，確保沒漏掉"],["安穩踏實｜感覺兩人的關係進入穩定階段，心裡有種平靜的安心感","用心保鮮｜這兩週在安穩的日常裡，仍刻意留了一點心思照顧對方感受"]],"未濟":[["差最後一步｜感覺人生目標還沒完全定案，心裡有種還在過渡期的懸浮感","細心收尾｜這兩週沒有急著慶祝，正耐著性子處理最後幾個未完成環節"],["還沒定案｜生活裡同時有幾件事做到一半，心裡一直掛念著還沒收尾","逐項收斂｜這兩週把做到一半的整理或待辦挑出來，一點一點往下收"],["局勢未明｜專案還沒最終拍板，心裡知道現在每個環節都不能大意","謹慎過渡｜這兩週在結果明朗前各就各位，仔細核對每一個未定細節"],["還在磨合｜感覺兩人的問題還沒徹底解決，但心裡對未來仍保有希望","耐心溝通｜這兩週沒有急著逼對方給答案，保持耐心繼續慢慢磨合"]]};
+
+// 完整行動庫（本週一件事）：涵蓋所有路線涉及的 52 卦
+const WEEK={
+ "乾":["寫下今年最想完成的一個核心目標，並定出第一個行動日","挑一件拖延已久的事，今天花二十分鐘直接啟動","在專案中明確拍板一個方向，同時聽取一位夥伴的意見","在一個日常決定上主動提出方案，並詢問對方的想法"],
+ "坤":["寫下三件你最近想為自己做的小事，挑一件本週完成","留出兩小時完全屬於自己的時間，不處理任何人的請求","整理一份自己近期完成的工作清單，在會議中適度呈現","向伴侶坦率說出一件你希望被體貼或分擔的小事"],
+ "屯":["把眼前混亂的思緒寫在紙上，只挑出最優先的一件事來做","整理家中或書桌的一個小角落，先建立一點秩序感","找一位有經驗的同事請教，釐清目前專案的第一步","和伴侶坐下來聊十分鐘，先對齊這週最重要的兩件家事"],
+ "需":["在等待的期間照顧好作息，每天做一件為未來蓄能的小事","放下對結果的焦急，把今天該吃的飯、該睡的覺安穩做好","利用等待回覆的空檔，把備案與細節再檢查一次","和伴侶約定一個明確的時間點，屆時再一起好好討論那件事"],
+ "師":["把眼前的長期目標拆成三個階段，確立本週的第一步紀律","和家人一起明確分配這週的家務與突發任務責任","在團隊會議中清楚定義每個人的權責與目標優先順序","放下誰對誰錯的爭執，和伴侶像隊友一樣討論問題解法"],
+ "比":["主動聯絡一位價值觀契合的朋友，安排一次深度交流","報名或參加一次你感興趣的社團或小聚會","在職場上找一位可信任的夥伴或前輩，請教一個關鍵問題","安排一段不看手機的兩人時光，專心聽對方分享近況"],
+ "小畜":["把大目標縮小成這週就能完成的一件小事，先累積一點成就感","存下一筆小錢或堅持三天小習慣，肯定自己微小的累積","在團隊裡先完成一個小任務，用實際成果換取更多空間","把悶在心裡的小在意，用溫和的語氣對伴侶說出來"],
+ "履":["面對有壓力的場合時，先在心裡站穩立場，再用禮貌的方式表達","處理重要文件或生活瑣事時，按部就班檢查每一個細節","向主管或合作方進言前，先肯定對方的立場再提出建議","在容易起衝突的話題上保持冷靜分寸，就事論事不翻舊帳"],
+ "泰":["幫身邊一個人解決一個小問題，在交流中創造正向循環","記下讓這週生活運作順暢的一個好做法，繼續維持下去","主動向合作對象請一次回饋，讓溝通保持雙向流通","和伴侶各自說出一件這週希望對方知道的心情或計畫"],
+ "否":["對一位信任的朋友說出一句你此刻最真實的感受","回家時對家人說一句完整的關心，而不只是點頭或沉默","用對方聽得懂的生活例子，重新解釋一次你的專業想法","和伴侶對話時先說出自己的感受，再慢慢討論道理"],
+ "同人":["主動聯繫一個與你理念相近的社群或夥伴，開啟合作對話","參與一項公益、共學或團體活動，在開放互動中拓展視野","在跨部門合作中先對齊共同目標，主動分享手邊的資訊","和伴侶一起討論一個今年想共同實現的生活小願景"],
+ "大有":["把你擅長的一項經驗或知識，大方分享給需要的人","整理並展示一件你最近完成的作品或成果，肯定自己的努力","在團隊中公開分享階段性成果，並感謝曾經協助你的夥伴","具體稱讚伴侶最近做得很好的一件事，表達你的欣賞"],
+ "謙":["在得到他人肯定時保持平常心，主動向有經驗的人請教一件事","今天低調做好一件對家人或室友有幫助的小事，不刻意張揚","做出成績時與團隊共享榮耀，同時也合理說明自己的貢獻","在一個小摩擦中練習先釋出善意，欣賞對方的努力與付出"],
+ "豫":["把腦中興奮的新點子寫下來，同時補上一個風險應變方案","安排一趟輕鬆的小旅行或慶祝活動，讓身心好好充電","在團隊士氣高昂時趁勢啟動一項行動，並設定明確檢查點","主動為兩人安排一件新鮮有趣的約會小活動，增添生活樂趣"],
+ "隨":["在順應環境的同時，寫下一件你無論如何都要守住的原則","今天為自己做一個小決定，不詢問任何人的意見","在配合團隊方向之餘，提出一個屬於你自己的專業建議","在陪伴伴侶的同時，也溫和地說出你這週想做的事情"],
+ "蠱":["挑一個拖延已久的人生舊課題，寫下今天可執行的第一步","處理一張積壓的帳單、預約一次看診，或整理一個雜亂抽屜","把做到一半卻卡住的專案重新盤點，優先收尾其中一件","挑一件兩人一直沒解決的舊問題，約好時間心平氣和只談這一件"],
+ "觀":["花十五分鐘安靜觀察自己最近的行為慣性，不做批判只做記錄","這週末安排一次散步、看展或靜坐，讓大腦從忙碌中抽離","在會議上先完整聽完各方意見，再提出你觀察到的全局重點","試著從伴侶的視角觀察你們的相處模式，並溫和分享你的發現"],
+ "噬嗑":["針對人生中一直逃避的關鍵問題，定出本週正面處理的時間","今天立刻處理掉一個困擾生活的壞習慣或未解決的瑣事","在專案卡關處主動召集相關人員，把權責與阻礙一次攤開釐清","和伴侶坐下來坦誠面對一件彼此迴避已久的話題，對事不對人"],
+ "賁":["卸下外在的修飾，誠實寫下你此刻最真實、不完美的心情","享受一次簡單的儀式感，但不把它當成逃避問題的方式","在漂亮的簡報之外，補上一個最紮實的數據或行動證據","向伴侶說一句不加修飾的真心話，分享你真實的感受"],
+ "剝":["主動聯絡一位久未聯繫、但能聊心事的朋友","保住一個最基本的健康習慣，例如固定時間上床睡覺","主動向一位同事或主管詢問近況，重新接上團隊資訊","安排一件兩人可以一起做的輕鬆小事，例如散步或吃頓飯"],
+ "復":["重新拾起一個你以前喜歡、但中斷很久的興趣十五分鐘","今晚比平常早半小時放下手機，讓作息回到正軌","挑一件之前擱置的小任務，重新打開並完成其中一小部分","主動傳一則溫暖的訊息給伴侶，不帶任何責備或要求"],
+ "大畜":["挑一項你學過的知識，寫下具體「何時、用在哪裡」","拿出一件買了卻一直放著的書或器材，今天實際使用一次","把私下研究的筆記整理成一頁重點，分享給一位同事看","把學到的一個溝通小技巧，在今天的對話中實際試用一次"],
+ "大過":["檢視本週行程，果斷取消或延後一件非必要的人生承諾","向家人或朋友開口求助，分擔一件讓你喘不過氣的家務","向主管坦誠溝通目前的工作負荷，討論調整優先順序","告訴伴侶你最近其實很累，請對方分擔一件家裡的事"],
+ "坎":["把最讓你焦慮的難題拆成三小步，今天只處理最小的第一步","遇到壓力時先做五分鐘深呼吸，今晚不把煩惱帶上床","針對目前最急的職場危機列出應變清單，先處理最關鍵的一項","向伴侶坦誠說出你目前的壓力來源，請對方陪你一起面對"],
+ "離":["寫下最近最觸動你的一件事，思考它反映了你的哪種渴望","做一件能帶來美感的小事，例如插一朵花或聽一張好專輯","在會議或報告中清楚展現你的觀點，讓團隊看見你的思考","和伴侶分享一個你最近內心的真實感受，而不只是聊瑣事"],
+ "咸":["靜下來覺察自己今天的情緒變化，寫下背後真正的需求","在幫助別人之前先問自己：「我現在有餘力嗎？」","在與人溝通時先同理對方的立場，再提出你的建議","觀察伴侶今天的情緒，給他一個不帶說教的擁抱或傾聽"],
+ "遯":["暫時遠離一個讓你感到消耗的社交群組或話題一天","這個週末推掉一場非必要的聚會，留在家裡安靜充電","在職場爭執中先退一步不硬辯，把精力留給重要的事","當討論快變成爭吵時，溫和地說「我們先休息十分鐘再聊」"],
+ "大壯":["在準備衝刺之前，先花十分鐘檢查有沒有忽略的風險","去運動流一場汗，把體內過剩的衝勁與壓力釋放出來","在推動方案時多問一句團隊意見，用溝通代替直接下令","說話前先放慢語速、放柔語氣，讓對方感受到尊重"],
+ "晉":["肯定自己最近完成的一個進步，寫下來鼓勵自己","在忙碌的計畫之間，刻意安排半天不排任何行程的空白","把近期的階段性成果整理出來，主動向主管或客戶匯報","每天睡前放下手機十分鐘，專心聽伴侶聊聊今天的生活"],
+ "明夷":["在日記裡誠實寫下你最近的委屈，不需要在自己面前裝堅強","做一件單純讓自己感到安心的小事，好好照顧受傷的心情","在複雜的職場環境裡保持低調，默默把核心能力練得更穩","用溫和的語氣告訴伴侶「我最近有點低落，需要一點陪伴」"],
+ "蹇":["承認眼前這條路暫時走不通，寫下另一個可能的替代方案","把受阻的計畫先放一旁，出門散步或找信任的朋友聊聊","主動向有經驗的前輩請教，借重別人的視角突破工作瓶頸","當兩人在某個話題卡住時，先暫停爭論，改天再心平氣和談"],
+ "益":["把最近做過最有效的一個小行動，今天再重複執行一次","記錄這週生活裡的一個小進步，給自己一點正向回饋","在工作上主動多走一步，或先交出初版收集大家的意見","主動為伴侶做一件他平常很在意的小事，觀察對方的反應"],
+ "夬":["針對猶豫很久的人生選擇定下截止日，時間到就做出決定","今天立刻戒掉或處理掉一個困擾你很久的生活小壞習","在會議上清楚講明你的底線與原則，避免事情繼續模糊下去","挑一件必須面對的關係議題，用平靜的語氣和對方談清楚"],
+ "萃":["主動聯繫一個你欣賞的學習社群或同好，參與一次交流","安排一次和家人或老朋友的聚會，維繫重要的人際連結","在團隊會議中重申共同目標，把大家的注意力重新凝聚起來","在忙碌的社交行程中，刻意為兩人保留一段不被打擾的約會"],
+ "升":["把大目標拆解成每天十五分鐘的小步驟，今天完成第一天","堅持一項健康的日常小習慣，不求快只求連續做到七天","在工作上向資深前輩請益一個細節，穩穩提升專業度","和伴侶一起設定一個三個月內可以共同完成的生活小目標"],
+ "困":["停止獨自鑽牛角尖，找一位信任的朋友說出你目前的困境","今天早點休息、吃頓熱食，先照顧好身體的基本能量","在資源有限的情況下少辯解、多做事，先穩住手上的基本盤","向伴侶坦誠目前的無力感，不互相指責，一起討論度過難關"],
+ "井":["靜下心來寫下支撐你度過低潮的三個核心信念或優勢","檢查家裡的日常用品與健康作息，把生活基礎重新打理好","整理手邊的工作筆記與流程，建立一套自己可重複使用的範本","每天花五分鐘關心伴侶的日常細節，像打理井水一樣經營感情"],
+ "革":["檢視自己最想改變的一個舊習慣，今天開始嘗試新的做法","幫房間換個擺設或調整作息時間，為生活注入一點新氣象","針對工作上效率低落的流程，提出一個具體的改善小實驗","和伴侶坦誠討論一個舊的相處慣性，一起約定新的溝通方式"],
+ "鼎":["盤點你目前擁有的資源與經驗，規劃一個能發揮價值的計畫","親手為自己或家人做一頓飯，享受把生活安頓好的踏實感","在團隊裡確立新的分工規則，並放手讓夥伴去執行","和伴侶重新確認彼此在家庭中的角色與期望，建立穩固默契"],
+ "震":["冷靜檢視最近的突發變動，寫下它提醒了你哪件被忽略的事","遇到突發狀況時先深呼吸三次，確認安全與優先順序再行動","針對工作上的急變列出應變對策，事後補上原本的漏洞","把最近一次爭吵當成提醒，和伴侶好好聊聊彼此真正的在意"],
+ "艮":["挑一件五分鐘內就能完成、且與目標有關的小事立刻動手","出門快走十分鐘，用身體的移動打破腦袋的停滯感","打開停住不動的工作檔案，今天只寫下「下一步要做什麼」","當伴侶提起重要話題時，至少回應一句「我聽到了，我們晚點聊」"],
+ "歸妹":["在答應任何新邀約或承諾之前，先給自己一晚的考慮時間","檢視最近有沒有因為人情壓力而做的決定，適度調整界線","接下新任務前，先把職責範圍與預期成果白紙黑字確認清楚","和伴侶核對彼此對未來的期待，確認雙方都處在平等的位置"],
+ "豐":["在忙碌熱鬧的行程中，寫下你現階段最想守住的核心重點","推掉一兩場純應酬的活動，讓生活從過載回到剛好的狀態","趁著工作成果亮眼時做好風險控管，並感謝團隊的協助","在熱鬧的家庭或社交生活裡，刻意留出兩小時的兩人專屬時光"],
+ "旅":["在變動過渡期裡，建立一個無論到哪都能維持的個人小習慣","出門或處在新環境時保持低調有禮，先觀察再融入","在新的工作環境裡先摸清規則與人際脈絡，穩健展現專業","如果是遠距或聚少離多，約定一個固定的視訊或通話時間"],
+ "巽":["用溫和但堅定的方式，向身邊的人表達一個你平時不敢說的想法","透過每天微調十分鐘作息，慢慢把生活節奏拉回理想狀態","在推動跨部門溝通時保持耐心，用具體例子取代反覆說教","用柔軟的語氣對伴侶說出你的真實需求，不委屈也不硬碰硬"],
+ "兌":["找一位聊得來的朋友分享最近的心得，享受真誠交流的快樂","安排一件單純讓自己開心的休閒活動，不帶任何功利目的","在團隊裡肯定一位同事的表現，營造輕鬆正向的工作氣氛","和伴侶一起做一件能讓兩人都開心的事，多笑、多讚美對方"],
+ "渙":["出門到公園或郊外走走，打破最近悶在家裡的封閉狀態","把心裡糾結的一件小事說出口，讓累積的情緒自然流動","在團隊裡主動分享資訊，打破部門或同事之間的無形隔閡","安排一次輕鬆的散步或咖啡時間，溫和地化開彼此的心結"],
+ "節":["為自己設定一個明確的時間界線，下班後不再處理工作訊息","設定本週的娛樂或飲食預算上限，體會「有節制反而更自由」","幫目前的工作排程加上明確的緩衝時間，不把行程塞到滿","和伴侶一起約定各自滑手機與專心陪伴的時間界線"],
+ "中孚":["檢視自己最近說過的話，確保對自己與他人都保持誠實守信","對家人或朋友兌現一個你之前答應過的小承諾","在合作中主動透明地分享進度，用誠信建立長久的信任基礎","對伴侶說一句發自內心的感謝或真心話，加深彼此的信任"],
+ "小過":["今天把注意力放在細節上，穩穩做好眼前每一件平凡小事","檢查家裡的水電、帳單或日常用品，把小疏漏提前補好","在工作上不貪快求大，把現有流程中的小錯誤仔細修正","對伴侶多一點日常的小體貼，遇到小失誤時寬容帶過"],
+ "既濟":["在事情順利完成後保持謙虛，思考如何維護得來不易的成果","把已經建立好的健康作息記錄下來，防止自己因為鬆懈而走樣","專案結案後仔細確認交接與後續維護，畫下完美的句點","感謝伴侶一直以來的穩定陪伴，為平凡的日常增添一點儀式感"],
+ "未濟":["針對還沒完成的人生計畫，寫下最後收尾的三個具體步驟","把家裡做到一半的整理或待辦事項，挑一件徹底收尾","在專案還沒定案前保持耐心，仔細檢查每一個尚未確認的環節","面對還在磨合的感情課題，保持耐心並肯定彼此已經走過的路"]
+};
+
+// 安全防護：確保全 64 卦皆有預設值
+N.forEach((name,idx)=>{
+ if(!SCEN[name]){const r=I[idx];SCEN[name]=[1,2,3,4].map(a=>[`一般狀態｜${r[a]}`,`日常留意｜留意「${r[0]}」在近況中的表現`]);}
+ if(!WEEK[name]){const r=I[idx];WEEK[name]=[1,2,3,4].map(a=>`針對「${r[0]}」，落實：${r[a]}`);}
+});
+
+// 1～9 型各型專屬同分辨析：[卦A, 卦B, 辨析提問]
+Object.keys(SCEN).forEach(name=>{const old=SCEN[name].slice();SCEN[name]=TOPICS.map(([n,a,b,c],k)=>old[MAP[k]].map(q=>q+`（請只勾選與「${n}」實際相關的經驗）`))});
+Object.keys(WEEK).forEach(name=>{const old=WEEK[name].slice();WEEK[name]=TOPICS.map(([n,a,b,c],k)=>`${c}；卦象參考：${old[MAP[k]]}`)});
+
+// 依目前選定的個性類型動態取得該型「現況定卦」的卦象清單與路線
+function currentTypeData(){
+ const t=+$("type3").value;
+ const r=R[t][+$ ("carea").value];
+ const rows=[r]; const hexes=[...new Set([r[0],r[1],r[3]])];
+ return {t, rows, hexes};
+}
+
+TYPES.forEach((t,i)=>$("type3").add(new Option(t,i)));
+AREAS.forEach((a,i)=>$("carea").add(new Option(a,i)));
+
+function fmtScen(text){
+ const p=text.split("｜");
+ return p.length>1?`<b class="ck-k">【${p[0]}】</b>${p[1]}`:text;
+}
+const scen=(name,k)=>SCEN[name][k];
+const habits44=[
+ ["按規矩把事做好","對臨時變數感到焦慮並抓緊細節","容許80分先完成並保留調整空間"],
+ ["主動照顧身邊人","把別人責任全攬上身卻默默委屈","先確認自身餘力並溫和說出需要"],
+ ["從長遠意義思考方向","過度腦補對方立場或停在空想","把藍圖拆成今天20分鐘可做的小事"],
+ ["抓出核心問題並規劃解法","對低效率失去耐心、語氣冷硬","先肯定對方優點再提出修改建議"],
+ ["冷靜拆解並快速修好問題","切斷溝通自己悶頭做、不同步進度","主動傳簡短進度更新讓夥伴安心"],
+ ["忠於內心真實價值與空間","表面順從答應、私下卻拉開距離","在剛覺得卡住時平靜說出底線"],
+ ["堅持內在原則與真誠互動","擔心成果不夠完美而一再拖延","用15分鐘無壓力草稿踏出第一步"],
+ ["深入分析原理與邏輯漏洞","花太多時間研究而錯過動手機會","列出三個事實後先做小規模測試"],
+ ["臨場應變並快速抓住機會","衝太快拍板而忽略細節與收尾","重大決定前強制隔夜冷靜24小時"],
+ ["熱情互動並活絡現場氣氛","答應太多邀約與任務導致精力分散","每週留出兩個空白晚上專注正事"],
+ ["發想新點子並連結人脈","開太多新戰線卻逃避枯燥收尾","只選一件進行中的任務推進到交付"],
+ ["多角度辯證並找出破局新路","只顧著辯贏邏輯而忽略對方情緒","開口反駁前先複述並接住對方感受"],
+ ["建立秩序並高效推動達標","語氣急著下指令、事必躬親","講清目標期限後把執行權交給夥伴"],
+ ["維護團隊和諧與人際溫度","過度在意他人評價不敢做決定","把暗示改為具體平靜的直接請求"],
+ ["傾聽鼓勵並凝聚共同願景","把別人的課題全扛上身忘了休息","從行事曆刪掉一件別人的事留給自己"],
+ ["果斷整合資源並解決難題","對猶豫的人失去耐性、強勢主導","在討論中刻意最後發言先傾聽顧慮"]
+];
+const frames44=[
+['我通常會{h}。','我會先想清楚自己需要什麼。','我願意花時間了解事情的來龍去脈。','我會留意自己的心情。','我會考慮身邊人的需要。','我會安排時間處理這件事。','我會先確認手邊有哪些資源。','我希望事情有清楚的方向。','我會回想以前的經驗。','我會想想這件事對生活的影響。','我會留意自己的身體感受。','我會考慮不同做法。','我會向熟悉的人了解情況。','我會留意自己的期待。','我會想清楚自己的責任。','我會記下重要資訊。','我會考慮事情的先後順序。','我會想想自己的能力範圍。','我會留意事情的變化。','我會想想自己能提供什麼幫助。'],
+['我常常{h}。','我反覆想同一件事，卻沒有新進展。','我因這件事感到煩躁。','我明知需要處理，卻一直拖延。','我很難聽進不同的意見。','我因這件事忽略了休息。','我把猜測當成事實。','我很難說出自己的真正想法。','我遇到困難就沿用舊做法。','我覺得自己沒有其他選擇。','我因這件事對別人失去耐心。','我常在事後後悔自己的反應。','我忽略了可以求助的人。','我很難停下來整理心情。','我把責任全部放在自己或別人身上。','我沒有確認資訊就做了判斷。','我因害怕不如預期而停下來。','我讓這件事影響其他生活安排。','我知道舊做法沒用卻仍繼續。','我很難接受事情不照期待發展。'],
+['我最近開始{h}。','我能說出自己真正需要什麼。','我能把事實和猜測分開。','我已嘗試一個新的小做法。','我願意聽取不同的意見。','我有安排休息時間。','我會確認重要資訊再決定。','我能平靜表達不同意見。','我會檢查做法是否有效。','我能接受暫時沒有答案。','我願意在需要時請人幫忙。','我能承認自己有做不到的事。','我會記錄實際進展。','我能在情緒平穩後再回應。','我願意調整不切實際的期待。','我會為自己的選擇負責。','我能找出下一個可行步驟。','我會尊重自己和別人的界線。','我能從不順利的經驗中學習。','我願意給自己時間慢慢改變。']];
+let items44=[];
+function updateCheckCount(){const a=[...$('checks').querySelectorAll('select')];const n=a.filter(x=>x.value==='yes').length; $('ccount').textContent=`符合 ${n} 項／${a.length} 題；已回答 ${a.filter(x=>x.value).length} 題（不必湊數）`;}
+function checks(){const k=+$('carea').value,{t,rows}=currentTypeData(),r=rows[0],n=+$('mode44').value/3;const names=[r[0],r[1],r[3]];items44=[];for(let j=0;j<n;j++)for(let g=0;g<3;g++){const i=(g+j)%3;const core=n===2?j===0:[0,3,8,12,17,19].slice(0,n===10?3:6).includes(j);let q=j<2?SCEN[names[i]][k][j].split('｜').pop().split('（請只勾選')[0]:frames44[i][j-2].replace('{h}',habits44[t][i]);if(j>=2)q=`關於${AREAS[k]}，${q}`;items44.push({g:i,core,q});} $('ctitle').textContent='了解自己的現況';$('cdesc').textContent=`最近兩週：${TYPES[t]}／${AREAS[k]}。請按實際經驗回答，金色題稍加權，不確定或不適用不計分。`; $('checks').innerHTML=items44.map((x,i)=>`<div class="ck${x.core?' ck-core':''}" style="display:block"><span>${i+1}. ${x.core?'★ ':''}${escHtml(x.q)}</span><select aria-label="第${i+1}題" data-i="${i}"><option value="">尚未回答</option><option value="yes">符合</option><option value="no">不符合</option><option value="unsure">不確定</option><option value="na">不適用</option></select></div>`).join('');$('cresult').innerHTML='';$('cstale').style.display='none';SUMMARIES.test='';updateCheckCount();}
+function judge(){const {rows}=currentTypeData(),r=rows[0],k=+$('carea').value;const names=[r[0],r[1],r[3]],labels=['原本的自己','照平常做法','改變做法'];let a=[0,0,0],b=[0,0,0],counts=[0,0,0];$('checks').querySelectorAll('select').forEach((el,i)=>{const x=items44[i],w=x.core?1.25:1;if(['yes','no'].includes(el.value)){b[x.g]+=w;counts[x.g]++;if(el.value==='yes')a[x.g]+=w;}});const p=a.map((v,i)=>b[i]?Math.round(100*v/b[i]):0);const min=Math.ceil(items44.length/3/2),enough=counts.every(v=>v>=min),max=Math.max(...p),win=p.map((v,i)=>v===max?i:-1).filter(i=>i>=0);let msg=!enough||max===0?'線索不足，請補充實際經驗，不必勉強回答。':win.length>1?'多種做法同時出現，暫不指定單一卦象。':p.filter(v=>v>=75).length>1?'多種做法都很常出現，建議回想不同情境，不宜強行定卦。':`較接近${labels[win[0]]}（${names[win[0]]}卦）。`;const action=WEEK[r[3]][k];$('cresult').innerHTML=`<section style="grid-column:1/-1"><h2>${msg}</h2>${labels.map((l,i)=>`<p>${l}・${names[i]}：${counts[i]?p[i]+'%':'未有答案'}（有效回答 ${counts[i]} 題）</p><progress max="100" value="${p[i]}" style="width:100%"></progress>`).join('')}<h3>可以嘗試的做法</h3><p>${escHtml(action)}</p><p>分數是回答符合比例，不是人格診斷或預測機率。</p><button class="copy-btn" data-copy="test">複製摘要</button></section>`;SUMMARIES.test=enough&&max>0?[AREAS[k],msg,...labels.map((l,i)=>`${l}：${p[i]}%`),`可以嘗試：${action}`].join('\n'):'';$('cstale').style.display='none';}
+$('mode44').onchange=()=>{checks();if(typeof saved42!=='undefined'){saved42.test='';render42();}};
+$("onlyCore").onchange=()=>{
+ $("checks").classList.toggle("only-core",$("onlyCore").checked);
+};
+$("checks").onchange=()=>{
+ updateCheckCount();
+ SUMMARIES.test=""; if($("cresult").innerHTML.trim()){$("cstale").style.display="block";}
+};
+$("clearC").onclick=()=>{
+ document.querySelectorAll("#checks select").forEach(x=>x.value="");
+ $("cresult").innerHTML="";
+ $("cstale").style.display="none";
+ SUMMARIES.test="";
+ updateCheckCount();
+};
+$("judge").onclick=judge;
+
+// 三處個性類型與兩處主題完全同步
+[...$("type").options].forEach(o=>$("type2").add(new Option(o.text,o.value)));
+function syncType(val){
+ $("type").value=val;
+ $("type2").value=val;
+ $("type3").value=val;
+ route();detail();fill();checks();
+}
+function syncArea(val){
+ AREAS.forEach((_,i)=>{if(i!==+val)$("q"+i).value=""});
+ $("group").value=groupOf(+val);showGroup();
+ $("area").value=val;
+ $("carea").value=val;
+ if($("customArea55"))$("customArea55").value=val;if($("topicSelect58")){rebuildTopicSelect58(groupOf(+val));$("topicSelect58").value=val;syncSingleQ58(+val);}
+ route();detail();checks();
+ if($("customQ").value.trim())updateQHint();
+}
+$("type").onchange=()=>syncType($("type").value);
+$("type2").onchange=()=>syncType($("type2").value);
+$("type3").onchange=()=>syncType($("type3").value);
+$("area").onchange=()=>syncArea($("area").value);
+$("carea").onchange=()=>syncArea($("carea").value);
+AREAS.forEach((_,k)=>$("q"+k).addEventListener("change",()=>{if($("q"+k).value)syncArea(String(k))}));
+
+// 依內容性質上色：同一類項目顏色相同
+GROUPS.forEach((g,i)=>$("group").add(new Option(g,i)));
+
+function rebuildTopicSelect58(g){
+ const ts=$("topicSelect58");if(!ts)return;
+ ts.innerHTML="";
+ AREAS.forEach((a,k)=>{if(groupOf(k)===g)ts.add(new Option(a,k));});
+}
+function syncSingleQ58(k){
+ const src=$("q"+k), dst=$("singleQ58");
+ if(!src||!dst)return;
+ dst.innerHTML=src.innerHTML;
+ dst.value=src.value;
+}
+$("topicSelect58").onchange=()=>{
+ const k=+$("topicSelect58").value;
+ $("clearQ").click();
+ syncArea(String(k));
+ syncSingleQ58(k);
+};
+$("singleQ58").onchange=()=>{
+ const k=+$("topicSelect58").value;
+ const src=$("q"+k);
+ if(src){src.value=$("singleQ58").value;src.dispatchEvent(new Event("change"));}
+};
+function showGroup(){const g=+$("group").value;document.querySelectorAll('#qs label').forEach(l=>l.hidden=+l.dataset.group!==g);rebuildTopicSelect58(g);if($("topicSelect58").options.length){$("topicSelect58").value=String(+$("area").value);syncSingleQ58(+$("area").value);}}
+$("group").onchange=()=>{const g=+$("group").value;const start=groupStart(g);$("clearQ").click();rebuildTopicSelect58(g);$("topicSelect58").value=String(start);syncArea(String(start));syncSingleQ58(start);};showGroup();
+const KINDS=[[/^(本卦|起點|目前較像|一、|位置與路線)/,"now"],[/^之卦/,"next"],[/^(照慣性|慣性|二、|退回提醒)/,"habit"],[/^(調整後|成長|三、|四、|本週一件事|可轉向)/,"adj"],[/^(你的問題|你的依據)/,"me"]];
+const kindOf=t=>(KINDS.find(x=>x[0].test(t))||[])[1];
+function paint(){
+ document.querySelectorAll("#out section,#route section,#cresult section").forEach(sec=>{
+  if(sec.classList.contains("link-card"))return;
+  const f=sec.firstElementChild, k=f&&f.tagName==="P"&&kindOf(f.textContent);
+  if(!k)return;
+  sec.classList.add("k-"+k);
+  [f,sec.querySelector("h2"),sec.querySelector(".shift-tag")].forEach(e=>e&&e.classList.add("k-"+k));
+ });
+ document.querySelectorAll("#cresult h3").forEach(h=>{
+  const k=kindOf(h.textContent); if(!k)return;
+  for(let e=h;e&&(e===h||e.tagName!=="H3");e=e.nextElementSibling){
+   if(/^(九型理論|卦本身)/.test(e.textContent))break;
+   e.classList.add("k-"+k);
+   e.querySelectorAll("li").forEach(li=>li.classList.add("k-"+k));
+  }
+ });
+ document.querySelectorAll("#cresult li").forEach(li=>{
+  const m=li.textContent.match(/（(慣性|成長|調整)，/); if(m)li.classList.add(m[1]==="慣性"?"k-habit":"k-adj");
+ });
+}
+const mo=new MutationObserver(paint);
+["out","route","detail","cresult"].forEach(id=>mo.observe($(id),{childList:true,subtree:true}));
+
+// 初始化
+TOPICS.slice(0,24).forEach((x,i)=>$("inner").add(new Option(x[0],i))); $("inner").onchange=()=>{if(lastCast58&&$("out").innerHTML.trim()){renderCastFull58(true);showToast58("✓ 已依新選擇的心情視角重新解析卦象");}};
+syncType("0"); syncArea("24");
+paint();
+
+const scenes4="事情的進展 拿不定主意 何時開始 要不要繼續 遇到困難 工作事業 金錢收入 戀愛感情 夫妻相處 與人相處 家庭孩子 讀書學習 搬家或換環境 遇到危機 了解自己 未來方向".split(" ");
+const modes4="現在怎樣 接下來如何 為什麼 卡在哪 有何機會 何時行動 怎麼選 要不要繼續 注意什麼 如何相處 怎麼做 如何進步".split(" ");
+const prompts4=["現在最需要注意什麼？","有哪些可能變化值得準備？","為什麼會遇到這個問題？","哪些阻礙需要處理？","可能忽略了哪些機會？","行動前需要哪些條件？","我該怎麼選比較好？","我該繼續努力，還是換個方向？","哪些風險需要優先評估？","如何改善相關人際互動？","現在可以採取哪些具體行動？","需要培養哪些能力？"];
+const sceneMap4=[24,46,46,46,47,28,31,33,34,39,36,41,43,47,23,26];
+const periods4=["目前","未來一週","未來一個月","未來三個月","未來半年","未來一年","長期人生方向"];
+[["scene4",scenes4],["mode4",modes4],["period4",periods4]].forEach(([id,arr])=>arr.forEach((x,i)=>$(id).add(new Option(x,i))));
+function preview4(){const e=$("event4").value.trim(), q=`關於「${e||scenes4[+$ ("scene4").value]}」，想了解${periods4[+$ ("period4").value]}的情況，${prompts4[+$ ("mode4").value]}`;$("preview4").textContent=q;$("quality4").textContent=/癌症|死亡|股票|樂透|官司|自殺|背叛|疾病/.test(e)?"提醒：不可用卦象判定疾病、他人行為、投資或法律結果；請核對事實並尋求專業協助。":e.length<4?"建議補充一件發生了什麼事，避免同時詢問多件事。":"已包含事件、時間及我想知道什麼；仍需以事實檢驗。";return q}
+["scene4","mode4","period4","event4"].forEach(id=>$(id).addEventListener("input",preview4));
+$("apply4").onclick=()=>{$("customQ").value=preview4();$("customQ").dispatchEvent(new Event("input"));showToast58("✓ 已套用至自訂提問");};
+function renderCastFull58(reuse){cast(reuse);const pos=["開始與動機","基礎與資源","瓶頸與衝突","外在環境與合作","決策與責任","收尾與分寸"];const labels=["本卦：檢視現況","變卦：準備可能變化","互卦：探索未注意因素","錯卦：考慮相反觀點","綜卦：重新理解立場"];const forkEl=$("out").querySelector(".fork-card");const navHtml=`<details style="grid-column:1/-1"><summary style="cursor:pointer;font-weight:700;color:var(--adj);padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px">展開六爻位置與五卦反思導航</summary><section class="link-card k-adj" style="margin-top:8px"><h2>六爻與五卦反思導航</h2>${labels.map(x=>`<p>${x}</p>`).join("")}<h3>六爻位置（現代反思模型）</h3>${pos.map((x,i)=>`<p>${POS[i]}爻：${x}${throws4[i]&&[6,9].includes(throws4[i].reduce((a,b)=>a+b,0))?"・動爻":""}</p>`).join("")}<p>請記錄一項可驗證事實、一項替代解釋及一項本週行動。</p></section></details>`;if(forkEl)forkEl.insertAdjacentHTML("beforebegin",navHtml);else $("out").insertAdjacentHTML("beforeend",navHtml);const preBtn=$("panel-cast").querySelector('[data-next42="test"]:not(.fork-card [data-next42])');if(preBtn)preBtn.hidden=true;saved42.cast=SUMMARIES.cast;render42();}
+$("go").onclick=()=>{ensure42();renderCastFull58(false);showToast58("✓ 起卦完成！已同步更新九型對照");};
+preview4();
+// 整合流程：以同一個性與主題為範圍，保留結果快照。
+const key42=()=>[$("type").value,$("area").value,$("inner").value,$("customQ").value,...AREAS.map((_,i)=>$("q"+i).value)].join("|");
+let context42=key42(), saved42={cast:"",test:"",route:""};
+const days42=["寫下事情的經過，分開事實與猜測。","列出自己最在意的事情與擔心。","找出兩個可行做法，寫下各自的代價。","向可信任的人請教，核對重要資訊。","嘗試一個小而安全的新做法。","記錄實際結果，看看哪些地方需要調整。","回顧這一週，決定下一步及需要的協助。"];
+function reset42(){saved42={cast:"",test:"",route:""};$("note42").value="";$("days42").innerHTML="";context42=key42();}
+function ensure42(){if(context42!==key42())reset42()}
+function render42(){ensure42();const k=+$('area').value;const r=R[+$('type').value][k];$("progress42").textContent=`目前主題：${AREAS[k]} ｜ 入口完成 ${(saved42.cast?1:0)+(saved42.test?1:0)}/2（${saved42.route?'已生成改善路線':'待生成改善路線'}）`;
+$("combined42").innerHTML=[["問事情","cast"],["了解自己的現況","test"],["找改善方法","route"]].map(([label,key])=>`<section><h3>${label}</h3><p style="white-space:pre-wrap">${escHtml(saved42[key]||"尚未完成，可先前往該分頁。")}</p><button type="button" class="jump-btn" data-next42="${key}">前往${label}</button></section>`).join("");
+if(!$("days42").children.length){const tasks=days42.slice();tasks[4]=`嘗試一個小而安全的新做法：${TOPICS[k][3]}。`;if(saved42.route)tasks[5]=`回顧新做法：${WEEK[r[3]][k]}。`;$("days42").innerHTML=tasks.map((t,i)=>`<label style="display:block;margin:10px 0"><input type="checkbox"> 第${i+1}天：${escHtml(t)}</label>`).join("");}}
+function next42(id,label,target){const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.next42=target;$(id).append(b)}
+next42("panel-cast","不起卦，直接前往 「2. 依現況定卦」","test");next42("panel-test","下一步：3. 斷卦／解卦建議","route");
+const rb=document.createElement("button");rb.type="button";rb.textContent="下一步：採用拆解與練習建議，前往行動計畫";$("panel-route").append(rb);rb.onclick=()=>{ensure42();saved42.route=SUMMARIES.route;$("days42").innerHTML="";switchTab("plan");render42()};
+
+const oldJudge42=$("judge").onclick;$("judge").onclick=()=>{ensure42();oldJudge42();saved42.test=SUMMARIES.test;render42()};
+$("checks").addEventListener("change",()=>{saved42.test="";render42()});$("clearC").addEventListener("click",()=>{saved42.test="";render42()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-next42]");if(b){switchTab(b.dataset.next42);render42()}else if(e.target.closest("[data-tab]"))render42()});
+document.addEventListener("change",()=>render42());$("customQ").addEventListener("input",render42);
+$("copy42").onclick=()=>{ensure42();const doneEntries=Object.entries(saved42).filter(([,v])=>v&&v.trim()&&!v.includes("尚未完成"));const text=["【易經 × MBTI 人格綜合分析與行動計畫】",`主題：${AREAS[+$('area').value]}｜類型：${TYPES[+$('type').value]}`,...doneEntries.map(([k,v])=>({cast:"一、起卦問事",test:"二、現況定卦",route:"三、改善路線"}[k])+"：\n"+v),"行動計畫檢核：\n"+Array.from($("days42").children).map(l=>(l.querySelector("input").checked?"✓ ":"□ ")+l.textContent.trim()).join("\n"),$("note42").value.trim()?"補充筆記：\n"+$("note42").value.trim():"","僅供自我反思，不作預測或醫療／法律／投資診斷。"].filter(Boolean).join("\n\n");const done=()=>$("copyStatus42").textContent="已複製";if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));else fallbackCopy(text,done)};
+render42();
+
+// 個性推薦僅在首次開啟及實際變更個性時套用；不干預隨機起卦。
+const defaults43=[
+ [27,3,5,3,2,"工作流程臨時變動，覺得難以掌控","我是不是太堅持照既有規矩，對突發變數感到焦慮？"],
+ [39,17,9,9,2,"常常幫別人收拾殘局卻忘了自己的需求","我該怎麼在照顧團隊和諧的同時，也守住自己的界線？"],
+ [26,20,15,6,3,"腦中有長遠規劃，但遲遲沒有踏出第一步","想太多長遠可能，反而遲遲沒踏出第一步，該如何破局？"],
+ [27,3,5,3,2,"對專案品質要求很高，覺得夥伴進度太慢","標準拉得太高，對周遭人的效率失去耐心，該如何調整？"],
+ [28,21,0,10,1,"習慣自己默默把問題修好，卻被抱怨不溝通","只想自己快速處理，懶得花時間向人解釋，會帶來什麼影響？"],
+ [33,18,8,9,2,"心裡有委屈或底線，但怕吵架一直沒說出口","怕破壞氣氛或起衝突，把真實底線吞回去，該怎麼溫和表達？"],
+ [21,11,2,10,1,"很在乎作品是否符合理念，導致進度一再延後","太在意內心完美畫面，把日常瑣事一再拖延，第一步該怎麼做？"],
+ [20,4,1,6,2,"研究了好多方案與原理，還是覺得資訊不夠","花太多時間分析原理，錯過實際動手的時機，該如何做決定？"],
+ [42,20,6,8,1,"遇到新機會想立刻衝，但擔心忽略隱藏風險","衝得太快就拍板，事後才發現細節沒談清楚，該怎麼把關？"],
+ [31,22,10,10,1,"邀約與活動排太滿，正事反而沒時間收尾","同時答應太多活動與人情，精力被嚴重分散，該如何取捨？"],
+ [30,21,0,10,2,"同時開了好幾個新點子，中段卻覺得枯燥想換","點子開得太多太快，遇到繁瑣收尾就想跳開，如何堅持完成？"],
+ [39,17,9,9,1,"討論時習慣直接指出邏輯漏洞，讓氣氛變僵","只顧著辯贏邏輯道理，忽略對方的情緒感受，該如何溝通？"],
+ [27,19,5,10,2,"急著把事情推動達標，讓同事覺得壓力很大","語氣太急著下指令，讓身邊人覺得沒有空間，該怎麼授權？"],
+ [39,17,9,9,2,"為了維持大家表面和氣，不敢做出得罪人的決定","太在意大家怎麼看，不敢做出得罪人的決定，該如何拿捏？"],
+ [36,17,10,10,2,"把家人或同事的責任全攬上身，累到沒時間休息","把別人的問題全扛上身，忘了留時間給自己，該怎麼放手？"],
+ [34,19,8,9,2,"習慣快速拍板主導，伴侶或夥伴覺得沒參與感","太快跳進主導與裁決，少了一點柔軟傾聽，該如何調整對話？"]
+];
+const hint43=document.createElement('p');hint43.className='k-me';hint43.textContent='依個性推薦的起始選項，可自由修改，不代表你的實際處境。';$('type2').parentElement.after(hint43);
+let init43Done=false;
+function recommend43(){
+ const t=+$('type2').value,d=defaults43[t];if(!d)return;
+ const hasCustom=$('customQ').value.trim().length>0;
+ const hasCast=Boolean(lastCast58);
+ if(init43Done&&(hasCustom||hasCast)){
+  hint43.textContent='已切換為「'+TYPES[t]+'」，並保留你目前的提問與卦象。';
+  render42();
+  return;
+ }
+ init43Done=true;
+ $('clearQ').click();syncArea(String(d[0]));$('inner').value=String(d[1]);
+ $('scene4').value=String(d[2]);$('mode4').value=String(d[3]);$('period4').value=String(d[4]);
+ // 事件僅作提示，不替使用者捏造經歷。
+ $('event4').value='';$('event4').placeholder='例如：'+d[5];
+ const sel=$('q'+d[0]);if(!Array.from(sel.options).some(o=>o.value===d[6]))sel.add(new Option('個性推薦｜'+d[6],d[6]),1);
+ sel.value=d[6];if($('topicSelect58')){$('topicSelect58').value=String(d[0]);syncSingleQ58(d[0]);}$('customQ').value='';updateQHint();preview4();$('coins4').innerHTML='';
+ hint43.textContent='依「'+TYPES[t]+'」推薦：'+AREAS[d[0]]+'。可自行更改任何選項。';
+ render42();
+}
+let lastType43=$('type2').value;
+for(const id of ['type','type2','type3']){const old=$(id).onchange;$(id).onchange=()=>{const changed=$(id).value!==lastType43;old();lastType43=$('type2').value;if(changed)recommend43();};}
+recommend43();
+
+// v5: transparent heuristic profiles, not psychometric norms.
+const axes5=['行動力','自信心','安全感','情緒穩定','人際信任','合作能力','自主能力','適應能力','責任感','自我照顧','堅持能力','改變意願'];
+const profiles5=`554434545354 345555355445 223333343243 223344344344 335444345354 432223533343 445345445354 344455345444 334444345354 335444445454 455555455454 222222323232 445455445454 555445545454 344555345454 544444544345 344455355445 434344445455 445455445454 235444445454 543334545455 444444444444 222222323223 334344445455 444555545454 345444445454 334444445554 432233435153 222233333243 444344444445 344355344444 445445445454 235344545443 553334545345 554444545454 222233333343 344455345454 433223533344 223344343344 344444445455 334444445554 445455445455 553334545455 434344445345 445455445444 445444445455 111223223123 345455445454 544344545455 445455445455 432233434245 235444445543 345445445455 333233333343 554444545345 233333343344 344455345445 445555445444 344455445455 345444545454 445555545454 335444445454 455555455454 333344445345`.split(' ').map(x=>[...x].map(v=>(+v-1)*25));
+const prompts5=[['我會主動開始重要的事情','我會把想法化為具體步驟','我能安排第一個行動','我願意先試做一小部分','我會主動尋找機會','我會處理拖延的事項','我會為目標安排時間','我能在準備足夠時開始','我會主動提出方案','我能完成第一步','我會採取可行的行動'],['我相信自己能處理問題','我能肯定自己的努力','我能接受自己偶爾犯錯','我敢表達自己的能力','我相信自己可以學會新方法','我不必靠別人的肯定才安心','我能看見自己的長處','我敢承擔合理的挑戰','我能從失敗中重新開始','我能肯定自己的判斷','我能接受合理的批評'],['我對目前的生活有安全感','我能分清事實和猜測','我能接受合理的不確定性','我有可依靠的資源','我知道遇到問題可以找誰','我不會一直預想最壞結果','我能安心等待消息','我有基本的備用方案','我能辨認真正的風險','我對近期安排感到踏實','我能在變動中保持安心'],['我遇到挫折能慢慢冷靜','我能說出自己的感受','我能在生氣時先停一下','我能處理失望','我能接受不同意見','我能讓自己放鬆','我能分辨情緒與事實','我能在壓力下保持分寸','我能調整自己的心情','我能接受事情不如預期','我能在衝突後恢復平靜'],['我願意接受可靠的人幫助','我能向信任的人說出困難','我能遵守彼此的約定','我願意聽別人的解釋','我能建立互相信任的關係','我能適度分享自己的需要','我會核對資訊而非猜疑','我能接受善意的回饋','我能尊重他人的隱私','我能辨認可靠的支持','我能坦誠溝通'],['我願意與人分工','我會聽取不同意見','我能協調彼此的需要','我願意分享資源','我會確認共同目標','我能與人商量做法','我會尊重別人的選擇','我能在合作中說明界線','我願意承認別人的貢獻','我能處理合作分歧','我會確認分工是否公平'],['我能自己做決定','我能說出自己的需要','我能拒絕不合理要求','我能為自己的選擇負責','我會保留自己的時間','我能表達不同意見','我能選擇適合自己的方法','我能在壓力下維持界線','我會確認自己的意願','我能獨立安排生活','我能在聽取意見後自行決定'],['我能接受計畫改變','我願意嘗試替代方法','我能調整原本的安排','我能適應陌生環境','我會依新資訊修正想法','我能在變動中找到可行做法','我願意學習不同方法','我能放下不適用的計畫','我能調整自己的期待','我能處理臨時變化','我能在新環境尋找支持'],['我會完成答應的事情','我會確認自己的責任','我能安排重要事項','我會核對完成的結果','我能承認自己的疏失','我會及時告知進度','我能遵守合理約定','我會處理未完成的工作','我能分辨自己與他人的責任','我會為承諾預留時間','我能在需要時重新協商'],['我有足夠的休息時間','我會留意自己的疲勞','我能安排自己的生活需要','我願意在過累時停下','我會保留放鬆時間','我能照顧基本飲食與睡眠','我會在需要時尋求協助','我能減少不必要的負擔','我會留意身體的訊號','我能接受自己需要休息','我會安排可持續的生活節奏'],['我能持續做重要的事情','我會把大目標拆成小步驟','我能在挫折後繼續努力','我能維持有益的習慣','我會定期檢查進度','我能耐心等待累積成果','我能完成枯燥但必要的事項','我會調整方法而不是立即放棄','我能維持合理的步調','我會記錄自己的進步','我能持續練習新技能'],['我願意改變不合適的習慣','我會檢查舊方法是否有效','我願意接受新的觀點','我能嘗試小幅調整','我會從經驗中學習','我願意修正自己的錯誤','我能放下已不適用的做法','我會觀察改變後的結果','我願意重新安排優先順序','我能接受成長需要時間','我會選擇更適合的做法']];
+const growth5=[
+ "挑一件非核心任務，刻意用「80 分即可」的標準在今天完成並結案",
+ "在答應別人的新請求前，先說「我想一下晚點回覆」，確認自己有餘力再決定",
+ "把腦中醞釀最久的想法寫成 3 個步驟，今天只執行最簡單的第 1 步",
+ "今天與人討論事情時，先肯定對方的一個優點，再提出你的改進建議",
+ "主動向一位相關夥伴同步你目前的進度與預計完成時間，減少彼此猜測",
+ "選一件最近讓你不舒服的小事，用「我希望…因為…」的句型溫和說出來",
+ "設下 15 分鐘計時器，不求完美地動手處理那件你拖延最久的小任務",
+ "把正在研究的問題列出「已掌握的 3 個事實」，今天直接做一個小規模測試",
+ "在答應任何新邀約、花費或合作前，強制讓自己冷靜一晚再回覆",
+ "推掉一項純屬應酬的安排，把這兩小時留給自己休息或收尾一件正事",
+ "從手邊所有進行中的點子裡只選 1 件，今天專注把它推進到下一個里程碑",
+ "在今天的對話中練習「先傾聽不反駁」，等對方說完後先同理感受再給建議",
+ "交辦或討論家務／工作時，只說明目標與期限，讓對方自己決定執行方式",
+ "練習拒絕一件你其實不想做的額外幫忙，體驗不討好也能維持好關係",
+ "從行事曆中刪掉一件別人的事，把這段時間拿來做純粹讓自己充電的活動",
+ "在今天的討論中刻意放慢語速、最後再發言，先邀請大家說出真實顧慮"
+];
+let items5=[], result5=null, follow5=false;
+const context5=()=>[$('type3').value,$('carea').value,$('mode44').value].join('|');
+function renderQuestions5(){ $('checks').innerHTML=items5.map((q,i)=>`<div class="ck" style="display:block" data-row5="${i}"><span>${i+1}. ${escHtml(q.q)}</span><select data-i="${i}" aria-label="第${i+1}題">${[['','尚未回答'],['yes','符合'],['no','不符合'],['unsure','不確定'],['na','不適用']].map(([v,l])=>`<option value="${v}" ${q.a===v?'selected':''}>${l}</option>`).join('')}</select></div>`).join(''); updateCheckCount(); filter5(); }
+function filter5(){ $('checks').querySelectorAll('[data-row5]').forEach(e=>e.hidden=$('onlyCore').checked&&!!items5[+e.dataset.row5].a); }
+function reset5(){result5=null;follow5=false;items5=[];const n=+$('mode44').value;if(n===16){const core16=[[0,1],[1,0],[2,0],[3,0],[4,1],[5,1],[6,0],[7,0],[8,0],[9,0],[10,0],[11,0],[2,1],[6,2],[9,3],[11,7]];for(const [d,j] of core16)items5.push({d,q:prompts5[d][j],a:''});}else{for(let i=0;i<n;i++){let d=i%12,j=Math.floor(i/12);items5.push({d,q:prompts5[d][j],a:''});}} $('ctitle').textContent='了解自己的現況（64種生活情境比對）';$('cdesc').innerHTML='<b>為什麼起完卦還要做「2. 依現況定卦」？</b>「1. 起卦問事」提供的是隨機抽出的<b>卦象視角</b>（看局勢與轉化線索），但抽中某個卦不代表你這兩週的真實行為已經走到那個狀態；<span style="color:var(--accent)">本頁則用最近兩週的實際生活經驗進行<b>現實校準</b>，幫你確認哪一卦最貼近現況、避免只憑單一卦象下定論。</span><b>（此為選修交叉驗證步驟：若你對剛抽出的卦已經很有感覺，可直接點擊起卦結果下方路線 B 的「以本卦前往 3. 斷卦／解卦建議」一鍵帶入，不必硬性經過本頁。）</b>';$('cresult').innerHTML='';$('cstale').style.display='none';SUMMARIES.test='';saved42.test='';saved42.route='';$('days42').innerHTML='';renderQuestions5(); }
+function score5(items){let sums=Array(12).fill(0),counts=Array(12).fill(0);for(const q of items)if(['yes','no'].includes(q.a)){counts[q.d]++;sums[q.d]+=q.a==='yes'?100:0;}let values=sums.map((v,i)=>counts[i]?v/counts[i]:null);let ranks=profiles5.map((p,i)=>({i,score:100-values.reduce((a,v,j)=>a+(v===null?0:Math.abs(v-p[j])),0)/Math.max(1,counts.filter(Boolean).length)})).sort((a,b)=>b.score-a.score||a.i-b.i);return {values,counts,ranks,n:counts.reduce((a,b)=>a+b,0)};}
+function assess5(){let r=score5(items5);let enough=r.counts.every(v=>v>=1)&&r.n>=Math.ceil(items5.filter(q=>q.d!==undefined).length*.5);let top=r.ranks[0],gap=top.score-r.ranks[1].score;result5=enough?{...r,key:context5(),ambiguous:gap<4}:null;let msg=!enough?'線索不足：每項至少一個有效回答，總有效回答至少一半。':gap<4?'多個卦象接近，暫不指定單一現況。':`較接近 ${N[top.i]} 卦`;let bar=(n,v)=>`<p>${escHtml(n)}：${v===null?'資料不足':Math.round(v)+'%'}</p>${v===null?'':`<progress max="100" value="${v}" style="width:100%"></progress>`}`;$('cresult').innerHTML=`<section style="grid-column:1/-1"><h2>${msg}</h2><p>有效基本回答 ${r.n}/${items5.filter(q=>q.d!==undefined).length}。分數為人工規則相似度，非機率。</p><h3>12項特質/能力指標</h3>${r.values.map((v,i)=>bar(axes5[i],v)).join('')}${enough?`<h3>前八卦</h3>${r.ranks.slice(0,8).map(x=>bar(N[x.i]+'・'+I[x.i][0],x.score)).join('')}<details><summary>查看全部64卦及分數</summary>${r.ranks.map(x=>`<p>${x.i+1}. ${N[x.i]} ${Math.round(x.score)}% — ${escHtml(I[x.i][0])}</p>`).join('')}</details>${!follow5&&+$('mode44').value<128?'<button id="follow5">智慧追問（12題）</button>':''}<p>個性反思：${growth5[+$('type3').value]}</p>`:''}<button class="copy-btn" data-copy="test">複製摘要</button></section>`;SUMMARIES.test=enough?[AREAS[+$('carea').value],msg,...r.ranks.slice(0,3).map(x=>N[x.i]+' '+Math.round(x.score)+'%'),...r.values.map((v,i)=>axes5[i]+' '+Math.round(v)+'%')].join('\n'):'';saved42.test=SUMMARIES.test;saved42.route='';$('days42').innerHTML='';$('cstale').style.display='none';render42();showRoute5();if($('follow5'))$('follow5').onclick=()=>{follow5=true;let top=r.ranks.slice(0,8);let order=axes5.map((_,d)=>({d,v:Math.max(...top.map(x=>profiles5[x.i][d]))-Math.min(...top.map(x=>profiles5[x.i][d]))})).sort((a,b)=>b.v-a.v);for(let i=0;i<12;i++){let d=order[i%6].d,j=prompts5[d].findIndex(q=>!items5.some(x=>x.d===d&&x.q===q));if(j>=0)items5.push({d,q:prompts5[d][j],a:''});}result5=null;saved42.test='';saved42.route='';$('cresult').innerHTML='';$('days42').innerHTML='';renderQuestions5();render42();showRoute5();};}
+const route5=document.createElement('section');$('route').before(route5);
+function showRoute5(){if(!result5||result5.key!==context5()){route5.innerHTML='<p>先完成生活評估，可取得依回答推薦的改善方向。下方為原有個性路線。</p>';return;}let low=result5.values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v).slice(0,2);let candidates=profiles5.map((p,i)=>({i,s:low.reduce((a,x)=>a+p[x.i],0)})).sort((a,b)=>b.s-a.s||a.i-b.i).slice(0,3);route5.innerHTML=`<h2>依生活評估推薦</h2><p>優先探索：${low.map(x=>axes5[x.i]).join('、')}。不代表能力不足。</p>${candidates.map(x=>`<p>${N[x.i]}卦：${escHtml(I[x.i][0])}</p>`).join('')}<p>個性練習：${growth5[+$('type3').value]}</p><p>改善卦象是規則推薦，不是動爻變卦。</p>`;SUMMARIES.route=route5.innerText;}
+const oldSyncArea5=syncArea,oldSyncType5=syncType;let last5=context5();function refresh5(){if(last5!==context5()){last5=context5();reset5();showRoute5();render42();}}syncArea=function(v){oldSyncArea5(v);refresh5();};syncType=function(v){oldSyncType5(v);refresh5();};
+// Existing handlers call checks(); replace its implementation for all subsequent changes.
+checks=function(){if(last5!==context5())reset5();}; $('mode44').onchange=()=>{last5=context5();reset5();showRoute5();render42();};$('onlyCore').onchange=filter5;
+$('checks').onchange=e=>{let q=items5[+e.target.dataset.i];if(!q)return;q.a=e.target.value;result5=null;SUMMARIES.test='';saved42.test='';saved42.route='';$('days42').innerHTML='';$('cstale').style.display='block';updateCheckCount();filter5();showRoute5();};$('clearC').onclick=()=>{reset5();showRoute5();render42();};$('judge').onclick=()=>{ensure42();assess5();};
+const period5=document.createElement('select');period5.innerHTML='<option>7</option><option>30</option><option>90</option>';$('days42').before(period5);$('days42').previousElementSibling.insertAdjacentHTML('beforebegin','<label>行動計畫天數</label>');const oldRender5=render42;render42=function(){oldRender5();if(!result5||result5.key!==context5())return;if($('days42').dataset.key===result5.key+'|'+period5.value&&$('days42').children.length===+period5.value)return;let low=result5.values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v)[0].i;let tasks=[`記錄與${axes5[low]}相關的一件實際事情。`,`選擇一個小練習：${growth5[+$('type3').value]}。`,`安排十分鐘練習${axes5[low]}。`,'核對實際結果，必要時尋求協助。','調整練習難度，保留休息時間。','記錄有幫助與沒幫助的做法。','回顧本週並決定下一步。'];$('days42').innerHTML=Array.from({length:+period5.value},(_,i)=>`<label style="display:block;margin:10px 0"><input type="checkbox"> 第${i+1}天：${escHtml(tasks[i%7])}</label>`).join('');$('days42').dataset.key=result5.key+'|'+period5.value;};period5.onchange=()=>{$('days42').innerHTML='';render42();};
+const hist5=document.createElement('section');hist5.innerHTML='<h3>個人成長紀錄（本機）</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button type="button" class="sub" id="save5">儲存本次評估</button><button type="button" class="danger-sub" id="erase5">清除本機紀錄</button></div><div id="history5"></div>'; $('panel-plan').append(hist5);function read5(){try{return JSON.parse(localStorage.getItem('yi5history')||'[]')}catch{return []}}function history5(){let h=read5();$('history5').innerHTML=h.slice(-10).reverse().map((x,i)=>`<p>${escHtml(x.date)}｜${escHtml(x.topic)}｜${escHtml(x.top)}${i===0&&h.length>1?'（可與前次同主題紀錄比較）':''}</p>`).join('')||'<p>尚無紀錄</p>';} $('save5').onclick=()=>{if(!result5){alert('請先完成有效評估');return;}try{let h=read5();h.push({date:new Date().toLocaleString(),topic:AREAS[+$('carea').value],top:result5.ranks.slice(0,3).map(x=>N[x.i]+' '+Math.round(x.score)+'%').join('、'),values:result5.values});localStorage.setItem('yi5history',JSON.stringify(h.slice(-100)));history5();}catch{alert('本機儲存不可用');}};$('erase5').onclick=()=>{if(confirm('清除本機評估紀錄？')){localStorage.removeItem('yi5history');history5();}};history5();reset5();showRoute5();render42();
+
+const anchors51=[["主動提出新計畫", "帶頭解決問題", "設定有挑戰的目標", "承擔開創責任", "推動事情開始"], ["配合共同安排", "支持他人完成任務", "耐心累積資源", "接受合理分工", "維持穩定日常"], ["開始時遇到阻礙", "摸索尚未熟悉的流程", "缺少起步資源", "反覆調整第一步", "尋找起步協助"], ["向有經驗的人請教", "承認自己不懂", "練習基本技能", "核對學習成果", "修正錯誤理解"], ["等待必要條件成熟", "準備備用資源", "暫緩重要決定", "觀察時機變化", "等待期間維持日常"], ["與人爭論責任", "對不同說法提出異議", "尋求公正協調", "保留爭議證據", "因分歧暫停合作"], ["安排團隊分工", "遵守共同紀律", "協調集體行動", "確認指揮責任", "處理團隊秩序"], ["尋找可靠夥伴", "建立互助關係", "確認彼此承諾", "維持群體連結", "選擇值得信任的人"], ["累積少量成果", "受限時調整步伐", "保留小額資源", "等待突破條件", "逐步改善細節"], ["注意行為分寸", "遵守場合規範", "謹慎面對權威", "避免冒犯他人", "先確認行動界線"], ["促進雙向溝通", "享受順暢合作", "維持互惠關係", "把握穩定進展", "分享共同成果"], ["遇到溝通阻塞", "難以取得共識", "暫停無效協商", "感到資源不流通", "面對長期停滯"], ["尋找共同理念", "跨群體合作", "分享共同目標", "接納不同背景", "建立公開協作"], ["管理充足資源", "分享已有成果", "承擔資源分配責任", "避免浪費優勢", "善用現有機會"], ["承認他人貢獻", "不急於展示成果", "接受自己有限", "主動讓出功勞", "平等對待他人"], ["期待即將開始的活動", "鼓舞身邊的人", "為活動做好準備", "享受共同期待", "把熱情化為安排"], ["依新情況調整安排", "跟隨可靠建議", "接受合理變動", "配合共同節奏", "檢查跟隨的理由"], ["清理長期積累問題", "修補失效流程", "追查舊問題原因", "承擔修復責任", "避免重複舊錯"], ["主動關心他人近況", "親自了解現場", "提供適時支持", "承擔照顧責任", "及早處理需求"], ["先觀察再下結論", "回顧自己的行為", "了解不同立場", "暫緩評價", "從全局看問題"], ["明確處理違規", "排除具體障礙", "核對問題證據", "執行合理規則", "處理難以迴避的衝突"], ["整理外在表達", "改善呈現方式", "留意形式與內容差異", "用合宜方式表達", "重視環境美感"], ["面對資源逐漸減少", "保留必要基礎", "停止無效消耗", "接受部分失去", "重新安排有限資源"], ["恢復中斷的習慣", "回到原先目標", "從錯誤重新開始", "重新建立日常", "把握小幅回升"], ["依事實自然行動", "避免過度操控", "坦誠面對結果", "不強求額外回報", "接受意外變化"], ["累積專業能力", "延後立即滿足", "儲備長期資源", "控制衝動決定", "準備較大責任"], ["照顧飲食休息", "留意資訊攝取", "安排滋養身心活動", "辨認自己的需要", "提供適當照顧"], ["承擔超出負荷的責任", "感到結構難以支撐", "重新分配沉重工作", "尋找緊急支援", "減少過度承諾"], ["反覆面對風險", "準備應急方案", "在困難中保持警覺", "處理重複挫折", "尋找安全通道"], ["釐清混亂資訊", "尋找可靠依靠", "辨認事情重點", "維持清楚表達", "確認判斷依據"], ["感受到彼此吸引", "留意互相影響", "回應他人感受", "建立自然互動", "尊重彼此意願"], ["維持長期承諾", "保持固定練習", "在變動中守住目標", "建立可持續節奏", "定期檢查習慣"], ["退出不利情境", "保留自身力量", "減少無益爭執", "拉開必要距離", "選擇適時退讓"], ["運用充足力量", "果斷推進任務", "克制過度強勢", "確認行動正當性", "承擔行動後果"], ["獲得逐步肯定", "展示實際進展", "接受新的機會", "累積可見成果", "善用支持資源"], ["保護受挫的自己", "暫時降低曝光", "在不利環境保持原則", "尋找安全支持", "避免無謂對抗"], ["協調家庭責任", "建立家中規則", "關心家人需要", "維持日常分工", "處理家庭溝通"], ["接受彼此差異", "處理相反意見", "尋找有限共識", "尊重不同選擇", "避免強迫一致"], ["遇到難以跨越的阻礙", "改走替代路線", "尋求有經驗者協助", "暫緩艱難前進", "重新評估障礙"], ["解除累積壓力", "處理已可解決的問題", "放下過去衝突", "恢復正常安排", "確認危機已緩和"], ["減少不必要支出", "放下過多要求", "簡化日常安排", "重新分配時間", "接受合理取捨"], ["增加可用資源", "提供互惠幫助", "改善有效方法", "分享成長機會", "投入有益活動"], ["明確作出決定", "公開說明重要問題", "停止不合適做法", "處理拖延的衝突", "確認決定的界線"], ["遇到意外機會", "接觸陌生邀請", "評估突然出現的關係", "避免倉促承諾", "確認新接觸的風險"], ["集合分散資源", "召集共同參與者", "建立群體目標", "協調聚會安排", "維持群體凝聚"], ["逐步提升能力", "接受階段性責任", "尋找成長支持", "累積小幅進步", "按步驟向上發展"], ["感到可用資源不足", "努力卻難見成果", "承受持續限制", "尋找可以求助的人", "重新安排有限精力"], ["維護長期共享資源", "改善基本服務", "確保資源公平使用", "修復日常供應問題", "建立穩定支持"], ["改變失效制度", "停止不合適習慣", "說明改革理由", "安排轉換步驟", "確認改變的效果"], ["建立新的生活流程", "整合不同資源", "培養新角色能力", "維持新制度運作", "把改變化為日常"], ["面對突發事件", "處理驚訝後的反應", "確認緊急安全", "恢復基本秩序", "從意外中學習"], ["暫停不必要行動", "安排安靜時間", "控制立即反應", "確認停止的界線", "讓自己恢復平靜"], ["依階段慢慢前進", "尊重成長所需時間", "建立穩定基礎", "避免跳過必要步驟", "累積長期成果"], ["確認關係中的角色", "處理不對等期待", "協商承諾條件", "尊重關係界線", "辨認不合適安排"], ["處理同時出現的多項成果", "管理繁忙時期", "善用充足機會", "避免過度擴張", "準備高峰後的調整"], ["適應陌生環境", "遵守當地規則", "維持必要行李資源", "建立臨時支持", "謹慎處理陌生關係"], ["用柔和方式提出意見", "逐步影響共同安排", "反覆確認溝通效果", "耐心協商", "避免過度順從"], ["分享愉快經驗", "透過交談建立連結", "表達欣賞", "安排共同休閒", "留意言語的影響"], ["化解人際隔閡", "重新連結疏遠關係", "疏通受阻資訊", "放下群體成見", "建立新的共同理解"], ["設定時間與資源界線", "遵守合理限制", "調整過度消耗", "建立可行規則", "拒絕不合理要求"], ["坦誠說明真實意圖", "履行彼此承諾", "核對言行一致", "建立深層信任", "尊重真實感受"], ["留意容易忽略的細節", "採取小幅修正", "避免超出能力的行動", "確認小事的影響", "保持謹慎步調"], ["確認任務已完成", "維護既有成果", "檢查收尾細節", "預防成果退步", "安排後續維護"], ["處理尚未完成的事項", "確認最後障礙", "調整接近完成的計畫", "避免過早宣布成功", "準備下一個步驟"]];
+
+const bank51=anchors51.flatMap((a,h)=>a.flatMap((v,j)=>[
+`最近兩週，我曾${v}。`,`遇到目前主題的困難時，我會${v}。`,`與相關的人商量時，我有機會${v}。`,`回顧最近的安排，我很少${v}。`
+].map((q,k)=>({id:h*20+j*4+k,h,q,sign:k===3?-1:1}))));
+const baseScore51=score5;
+score5=function(items){const r=baseScore51(items.filter(q=>q.d!==undefined));const extra=items.filter(q=>q.h!==undefined&&['yes','no'].includes(q.a));for(const x of r.ranks){let sum=0;for(const q of extra){let dist=profiles5[x.i].reduce((a,v,d)=>a+Math.abs(v-profiles5[q.h][d]),0)/1200;let w=x.i===q.h?1:Math.max(-0.5,0.45-2*dist);sum+=w*q.sign*(q.a==='yes'?1:-1);}x.base=x.score;x.evidence=extra.length?sum/extra.length:0;x.score=Math.max(0,Math.min(100,x.score+20*x.evidence));}r.ranks.sort((a,b)=>b.score-a.score||a.i-b.i);r.extra=extra.length;return r;};
+const oldAssess51=assess5;
+assess5=function(){oldAssess51();const r=score5(items5);if(!result5)return;const sec=$('cresult').querySelector('section');sec.insertAdjacentHTML('beforeend',`<h3>卦象專屬線索</h3><p>有效專屬回答 ${r.extra} 題。基礎相似度加上最多正負20分的規則調整；未回答不計入。</p><details><summary>查看前八卦的基礎分與線索調整</summary>${r.ranks.slice(0,8).map(x=>`<p>${N[x.i]}：基礎 ${x.base.toFixed(1)}，調整 ${(20*x.evidence).toFixed(1)}</p>`).join('')}</details><button id="deep51">${r.extra?'再追問':'卦象專屬智慧追問'}（16題）</button>`);$('deep51').onclick=()=>{const used=new Set(items5.map(q=>q.id));const top=r.ranks.slice(0,8);let picks=[];for(let j=0;j<20&&picks.length<16;j++){for(const x of top){const q=bank51[x.i*20+j];if(!used.has(q.id)&&picks.length<16)picks.push({...q,a:''});}}if(!picks.length){alert('目前候選卦的題目已全部詢問');return;}items5.push(...picks);result5=null;SUMMARIES.test='';saved42.test='';saved42.route='';$('days42').innerHTML='';$('cresult').innerHTML='';renderQuestions5();showRoute5();render42();};};
+const library51=document.createElement('section');library51.innerHTML='<details><summary>六十四卦專屬問題知識庫（1,280題）</summary><p>每卦五個生活行為線索，各四種問法，包含反向題。此為未經心理測量驗證的規則題庫。</p><select id="hex51"></select><div id="bank51"></div></details>';$('panel-test').append(library51);
+$('hex51').innerHTML=N.map((_,i)=>`<option value="${i}">${hexFullNameByIndex(i)}</option>`).join('');function view51(){$('bank51').innerHTML=bank51.filter(q=>q.h===+$('hex51').value).map(q=>`<p>${q.id%20+1}. ${escHtml(q.q)} ${q.sign<0?'（反向）':''}</p>`).join('');}$('hex51').onchange=view51;view51();
+
+// v5.2: compositional knowledge base; personality does not affect scores or random draws.
+const personality52=[
+ ["把事情按規矩辦妥、確保承諾兌現","計畫突然被打亂或缺乏明確標準","把「過往成功經驗」當成唯一正解，忽略環境已經改變","抓緊細節不放、對臨時改動顯得僵硬或煩躁","先確認雙方對「完成標準與期限」的共識，再討論執行步驟","挑一件非核心瑣事，試著用「80 分先交件」取代反覆檢查"],
+ ["照顧好身邊人的需求、維持穩定與和氣","讓別人失望或破壞長久建立的關係","把別人的責任默默攬上身，委屈累積到臨界點才爆發","表面照單全收、私下獨自加班或生悶氣","先說出自己目前的負荷量，再明確協議各自負責的部分","在答應新的幫忙前，先為自己保留今晚或本週末的休息時段"],
+ ["事情背後的長遠意義與人際真誠度","方向失去價值或與人產生表面虛應的疏離","在心裡替對方預設好立場與劇本，卻沒有實際開口確認","突然切斷社交退回內心，或對小事過度消耗精力","把直覺觀察轉成具體問題向對方求證，避免獨自猜測","把腦中的長遠構想縮成今天 20 分鐘能驗證的一個小動作"],
+ ["系統效率、長遠布局與問題的根本解法","時間浪費在無效溝通或低品質的重複勞動上","直接跳到結論與糾正，讓人覺得冷漠或被居高臨下評價","對周遭人的疏失失去耐性，語氣變得尖銳或完全不想解釋","先說明「這麼做對雙方有什麼好處」，再提出具體修改方案","在提出建議前先肯定對方已做到的部分，並設定方案修改截止時間"],
+ ["用最實際、省力的方式解決眼前問題","被繁文縟節綁住或被迫參與冗長的情緒討論","自己默默把問題修好了，卻忘了同步進度讓團隊或伴侶安心","關上溝通大門、獨自處理一切，讓身邊人感到被排除在外","用簡短條列說明「現況、解法、預計完成時間」，減少來回追問","針對進行中的事情，主動傳一則簡短進度更新給相關夥伴"],
+ ["忠於內心真實感受與個人自主空間","被迫做違背價值觀的事或面臨正面衝突","遇到不合理要求時當下說好，事後卻用沉默拖延或悄悄拉開距離","陷入自我懷疑、對外界反應過度敏感而選擇逃避","不用等到忍無可忍，在剛覺得卡住時就用平和語氣說出你的底線","寫下你在這件事上最在意的兩條原則，找個輕鬆時機向對方表達"],
+ ["內在原則的一致性與被真心理解","被迫妥協核心價值或把事情做得很敷衍","因為擔心現實成果不如理想完美，遲遲不敢踏出第一步","把還沒發生的困難想得太沉重，導致日常行動完全停擺","先分享你重視的初衷，再邀請務實型夥伴一起討論執行細節","設定 15 分鐘計時器，不求完美地完成那件拖延最久的小事"],
+ ["想透徹底層邏輯並保有獨立思考空間","在資訊不足的情況下被迫倉促表態或照單全收","花太多時間推演各種例外狀況，錯過實際行動與回饋的窗口","對日常行政瑣事或人情應酬感到極度煩躁，索性把決定往後推","把複雜分析濃縮成「三個選項與各自代價」，方便大家快速拍板","把研究到一半的想法直接拿出來小規模試做，用真實結果取代空想"],
+ ["抓住眼前機會、快速行動並看到即時成效","被過度保守的流程拖住而錯失良機","衝得太快就口頭答應，忽略了合約細節、後續收尾與他人感受","靠加倍忙碌或衝動決策來轉移壓力，導致戰線拉得太長","行動前花五分鐘核對風險底線，並指派或確認誰負責後續收尾","遇到新的合作或消費誘惑時，強制讓自己睡一覺隔天再做決定"],
+ ["當下的互動溫度、樂趣與實際參與感","氣氛變得沉悶僵硬或被嚴格規矩限制自由","為了讓大家都開心而答應太多邀約與任務，導致自己分身乏術","用熱鬧聚會或滑手機填滿時間，逃避眼前必須面對的嚴肅問題","在輕鬆氣氛中直接說出實際困難，不必為了維持笑臉而硬撐","取消一項非必要的社交行程，把這段時間用來完成一件正事"],
+ ["探索新可能、激發靈感與真誠的人際連結","陷入一成不變的例行公事或失去自由發揮空間","同時開太多令人興奮的新計畫，遇到枯燥收尾階段就想換跑道","情緒起伏變大、容易分心，對未完成事項產生隱隱的罪惡感","找一位擅長執行的夥伴分工，你負責開局破題、對方協助盯緊收尾","從手邊所有待辦中只挑 1 件，今天專心把它推進到可交付的狀態"],
+ ["打破舊框架、腦力激盪並找出更聰明的做法","被僵化權威壓制或只能照著無效率的舊規矩走","在討論中太享受辯贏邏輯的快感，無意間刺傷夥伴的自尊心","同時拋出太多反對意見，讓團隊或伴侶覺得無所適從、難以聚焦","先肯定對方方案中可行的一半，再用「如果加上…會不會更好」提議","在今天的對話中練習先聽完對方整段話，先回應感受再討論做法"],
+ ["建立清晰秩序、高效分工並如期達成目標","事情失控、權責不清或有人拖延影響整體進度","因為太急著把事情做對，語氣變得像在指揮下屬，壓縮他人空間","把所有責任往自己身上扛，對達不到標準的人表現出明顯不耐","講清楚「目標與截止日」，把「中間怎麼做」的空間留給對方發揮","交辦或討論事情時，刻意多問一句「你覺得怎麼安排最順手？」"],
+ ["團隊與家庭的和諧、彼此照顧與禮數周到","發生公開衝突、有人被冷落或自己不被需要","過度操心別人的反應，為了維持表面和氣而委屈自己的真實需求","在心裡反覆糾結別人的一句話，或忍不住用碎念表達關心","把期待化為具體、可執行的請求，而不是等對方自己猜出來","練習對一件超出負荷的請託溫和說不，把時間留給自己的生活"],
+ ["凝聚團隊共識、支持他人成長並實現共同目標","關係出現裂痕或大家各自為政、失去向心力","把別人的課題與情緒全當成自己的責任，累到忽略自身界線","在壓力下容易過度介入指導，無形中給身邊人帶來無形壓力","給予支持前先問「你需要我給建議，還是單純聽你說？」，尊重界線","從行事曆中刪掉一件別人的事，把這兩小時留給自己休息或充電"],
+ ["設定高標準戰略、整合資源並果斷拿下成果","效率低落、反覆猶豫或缺乏明確的決策權責","習慣快速拍板並主導全局，讓伴侶或夥伴覺得自己只能被迫配合","對遲疑不決的人失去耐心，說話變得強硬武斷、缺乏緩衝餘地","在討論中刻意最後再發言，先傾聽所有人的顧慮再做出共同決定","今天在工作或家庭討論中，練習先聽完對方的完整想法再給結論"]
+];
+const knowledge52=anchors51.flatMap((a,h)=>personality52.map((p,t)=>({id:`H${String(h+1).padStart(2,'0')}-T${t+1}`,h,t,theme:I[h][0],motivation:`在「${a[0]}」的情境中，可探索是否特別在意${p[0]}。`,fear:`當需要${a[1]}時，是否擔心${p[1]}？`,blind:`面對${a[2]}，留意是否出現「${p[2]}」的傾向。`,stress:`若${a[3]}不順利，觀察自己是否會${p[3]}。`,relationship:`與相關的人討論如何${a[4]}時，${p[4]}。`,action:`先確認「${a[0]}」是否符合實際情況，再嘗試：${p[5]}。`,reflection:`最近一次${a[2]}時，我真正想保護的是什麼？有何事實支持我的理解？`})));
+const fields52=[['motivation','內在動機'],['fear','核心恐懼探索'],['blind','行為盲點'],['stress','壓力反應'],['relationship','人際關係'],['action','成長練習'],['reflection','自我反思']];
+function detail52(h,t){const x=knowledge52[h*16+t];return `<h3>${N[h]}卦 × ${t+1}型・${TYPES[t]}</h3><p>${escHtml(x.theme)}｜${x.id}</p>${fields52.map(([k,l])=>`<p><strong>${l}：</strong>${escHtml(x[k])}</p>`).join('')}<p>以上是探索假設，不是對人格或未來的判定。</p>`;}
+const lib52=document.createElement('section');lib52.innerHTML=`<h2>MBTI 人格 × 六十四卦成長知識庫（1,024組）</h2><p>由64卦專屬行為線索與16種 MBTI 類型成長資料交叉組合；不影響起卦或評分。</p><label for="h52">選擇卦象</label><select id="h52">${N.map((_,i)=>`<option value="${i}">${hexFullNameByIndex(i)}</option>`).join('')}</select><label for="t52">選擇想探索的個性</label><select id="t52">${TYPES.map((n,i)=>`<option value="${i}">${i+1}型・${n}</option>`).join('')}</select><button type="button" class="sub" id="use52">帶入目前評估與個性</button><div id="detail52"></div><button type="button" class="sub" id="export52">匯出1,024組知識庫 JSON</button>`;$('panel-route').append(lib52);
+function view52(){$('detail52').innerHTML=detail52(+$('h52').value,+$('t52').value);}$('h52').onchange=view52;$('t52').onchange=view52;$('use52').onclick=()=>{if(!result5||result5.key!==context5()){alert('請先完成有效生活評估');return;}$('h52').value=result5.ranks[0].i;$('t52').value=$('type3').value;view52();};$('export52').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:'5.2',method:'規則組合，未經心理測量驗證',records:knowledge52},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='yi576_v52.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};view52();
+const prevRoute52=showRoute5;showRoute5=function(){prevRoute52();if(!result5||result5.key!==context5())return;const h=result5.ranks[0].i,t=+$('type3').value;route5.insertAdjacentHTML('beforeend',`<details open><summary>依目前評估與個性探索（${result5.ambiguous?'候選卦接近，僅供比較':'最高相似卦'}）</summary>${detail52(h,t)}</details>`);SUMMARIES.route=route5.innerText;};
+const prevAssess52=assess5;assess5=function(){prevAssess52();if(!result5)return;const t=+$('type3').value;const h=result5.ranks[0].i;const x=knowledge52[h*16+t];$('cresult').querySelector('section').insertAdjacentHTML('beforeend',`<details><summary>個性與前三候選卦的差異化探索</summary>${result5.ranks.slice(0,3).map(r=>detail52(r.i,t)).join('')}</details>`);SUMMARIES.test+='\n個性成長探索（最高相似候選）：'+x.motivation+'\n'+x.action;saved42.test=SUMMARIES.test;render42();};
+const prevRender52=render42;render42=function(){prevRender52();if(!result5||result5.key!==context5())return;const x=knowledge52[result5.ranks[0].i*9+(+$('type3').value)];const rows=$('days42').querySelectorAll('label');for(let i=1;i<rows.length;i+=7){const input=rows[i].querySelector('input');if(input){while(input.nextSibling)input.nextSibling.remove();rows[i].append(document.createTextNode(` 第${i+1}天：${x.action}`));}}};
+showRoute5();render42();
+// v5.3: topic-specific reflection, independent of scoring and random casting.
+const knowledge53=TOPICS.flatMap(([topic,focus,caution,practice],k)=>anchors51.map((a,h)=>({id:`A${String(k+1).padStart(2,'0')}-H${String(h+1).padStart(2,'0')}`,k,h,topic,theme:I[h][0],situation:`在「${topic}」方面，先確認是否真的出現「${a[0]}」或「${a[1]}」的情況；${focus}。`,evidence:`回想最近一次與${topic}有關的事件，記錄是否曾${a[2]}，以及可核對的事實與反例。`,risk:`留意「${a[3]}」是否符合現況；${caution}。不要僅憑卦象作重大決定。`,action:`針對${topic}：${practice}。再檢視是否適合${a[4]}，只選安全且可逆的步驟。`,review:`一週後檢查「${practice}」的實際結果：哪些條件改變了？哪些仍需協助？`})));
+const fields53=[['situation','生活情境'],['evidence','事實與線索'],['risk','注意事項'],['action','具體改善'],['review','回顧與追蹤']];
+function detail53(k,h,t){const x=knowledge53[k*64+h],p=knowledge52[h*16+t];return `<h3>${escHtml(x.topic)} × ${N[h]}卦</h3><p>${x.id}｜${escHtml(x.theme)}</p>${fields53.map(([key,label])=>`<p><strong>${label}：</strong>${escHtml(x[key])}</p>`).join('')}<p><strong>個性探索：</strong>${escHtml(p.motivation)} ${escHtml(p.action)}</p><p>此為規則組合的反思建議，不是預測、診斷或專業意見。</p>`;}
+const lib53=document.createElement('section');lib53.innerHTML=`<h2>48大人生主題 × 64卦生活情境（3,072組）</h2><label for="a53">人生主題</label><select id="a53">${AREAS.map((n,i)=>`<option value="${i}">${i+1}. ${escHtml(n)}</option>`).join('')}</select><label for="h53">卦象</label><select id="h53">${N.map((_,i)=>`<option value="${i}">${hexFullNameByIndex(i)}</option>`).join('')}</select><label for="t53">個性</label><select id="t53">${TYPES.map((n,i)=>`<option value="${i}">${i+1}型・${escHtml(n)}</option>`).join('')}</select><button type="button" class="sub" id="use53">帶入目前評估</button><div id="detail53"></div><button type="button" class="sub" id="export53">匯出3,072組 JSON</button>`;$('panel-route').append(lib53);
+function view53(){$('detail53').innerHTML=detail53(+$('a53').value,+$('h53').value,+$('t53').value);}for(const id of ['a53','h53','t53'])$(id).onchange=view53;$('a53').value=$('area').value;$('t53').value=$('type').value;view53();
+$('use53').onclick=()=>{if(!result5||result5.key!==context5()){alert('請先完成有效生活評估');return;}$('a53').value=$('carea').value;$('h53').value=result5.ranks[0].i;$('t53').value=$('type3').value;view53();};
+$('export53').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:'5.3',method:'主題與卦象線索規則組合，未驗證',records:knowledge53},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='yi3072_v53.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+const prevRoute53=showRoute5;showRoute5=function(){prevRoute53();if(!result5||result5.key!==context5())return;route5.insertAdjacentHTML('beforeend',`<details open><summary>目前主題的生活情境探索</summary>${detail53(+$('carea').value,result5.ranks[0].i,+$('type3').value)}</details>`);SUMMARIES.route=route5.innerText;};
+const prevAssess53=assess5;assess5=function(){prevAssess53();if(!result5)return;const k=+$('carea').value,t=+$('type3').value;$('cresult').querySelector('section').insertAdjacentHTML('beforeend',`<details><summary>目前主題與前三候選卦</summary>${result5.ranks.slice(0,3).map(r=>detail53(k,r.i,t)).join('')}</details>`);SUMMARIES.test+='\n主題改善：'+knowledge53[k*64+result5.ranks[0].i].action;saved42.test=SUMMARIES.test;render42();};
+const prevRender53=render42;render42=function(){prevRender53();if(!result5||result5.key!==context5())return;const x=knowledge53[(+$('carea').value)*64+result5.ranks[0].i];const rows=$('days42').querySelectorAll('label');for(let i=0;i<rows.length;i++){const task=i%7===4?x.action:i%7===6?x.review:null;if(task){const input=rows[i].querySelector('input');if(input){while(input.nextSibling)input.nextSibling.remove();rows[i].append(document.createTextNode(` 第${i+1}天：${task}`));}}}};
+showRoute5();render42();
+
+// v5.4 consolidated assessment controller; legacy knowledge and casting retained.
+const labels54=[['yes','非常符合'],['mostly','大致符合'],['half','有時符合'],['little','不太符合'],['no','完全不符合'],['unsure','不確定'],['na','不適用']];
+const val54={yes:100,mostly:75,half:50,little:25,no:0};
+let cursor54=0, single54=true, selected54=null, castPickedHex56=null, plans54={}, restoring54=false;
+const storage54='yi54-session';
+const tools54=document.createElement('div');tools54.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><button id="toggle54" class="sub" type="button">切換全部題目</button> <button id="prev54" class="sub" type="button">← 上一題</button> <button id="next54" class="sub" type="button">下一題 →</button> <button id="fillNa58" class="sub" type="button" hidden>其餘未答標為不適用</button></div><div id="jumpGrid56" class="q-jump-grid" aria-label="題號快速跳轉"></div><p id="status54" aria-live="polite" style="margin:4px 0 8px"></p>';$('checks').before(tools54);
+
+function persist54(){if(restoring54)return;try{localStorage.setItem(storage54,JSON.stringify(snapshot54()));}catch(e){$('status54').textContent='本機儲存不可用，請使用備份。';}}
+function snapshot54(){return {version:54,type:$('type').value,area:$('area').value,mode:$('mode44').value,items:items5.map(q=>({d:q.d,id:q.id,q:q.q,a:q.a})),plans:plans54,note:$('note42').value,period:period5.value,selected54,castPickedHex56,cursor54,single54};}
+function invalidate54(){result5=null;selected54=null;SUMMARIES.test='';saved42.test='';if(castPickedHex56===null){SUMMARIES.route='';saved42.route='';}$('cresult').innerHTML='';$('cstale').style.display='block';showRoute5();render42();}
+function renderQuestions54(){cursor54=Math.max(0,Math.min(cursor54,items5.length-1));$('checks').innerHTML=items5.map((q,i)=>`<div class="ck q54" ${single54&&i!==cursor54||$('onlyCore').checked&&q.a&&!single54?'hidden':''}><strong>${i+1}. ${escHtml(q.q)}</strong><div class="answers54">${labels54.map(([v,l],idx)=>`<button type="button" class="sub${idx>=5?' ans-alt':''}" data-answer54="${v}" data-index54="${i}" aria-pressed="${q.a===v}">${l}</button>`).join('')}</div></div>`).join('');$('jumpGrid56').innerHTML=items5.map((q,i)=>`<button type="button" class="q-jump-btn${q.a?' is-answered':''}${single54&&i===cursor54?' is-current':''}" data-jumpq56="${i}" title="跳至第 ${i+1} 題">${i+1}</button>`).join('');const answeredCnt=items5.filter(q=>q.a).length,remainCnt=items5.length-answeredCnt,rNow=score5(items5),canQuickFinish=remainCnt>0&&rNow.counts.every(Boolean)&&rNow.n>=Math.ceil(+$('mode44').value/2);$('fillNa58').hidden=!canQuickFinish;$('ccount').textContent=`已回答 ${answeredCnt}／${items5.length} 題`; $('status54').textContent=`第 ${cursor54+1} 題／${items5.length}（尚餘 ${remainCnt} 題未答）`;$('prev54').disabled=cursor54===0;$('next54').disabled=cursor54===items5.length-1;$('toggle54').textContent=single54?'切換全部題目':'切換逐題回答';}
+renderQuestions5=renderQuestions54;filter5=renderQuestions54;updateCheckCount=()=>{$('ccount').textContent=`已回答 ${items5.filter(q=>q.a).length}／${items5.length} 題`;};
+$('jumpGrid56').onclick=e=>{const b=e.target.closest('[data-jumpq56]');if(!b)return;single54=true;cursor54=+b.dataset.jumpq56;renderQuestions54();persist54();};$('fillNa58').onclick=()=>{items5.forEach(q=>{if(!q.a)q.a='na';});renderQuestions54();persist54();showToast58('✓ 已將其餘未答題標記為不適用');$('judge').scrollIntoView({behavior:'smooth',block:'center'});};
+$('checks').onchange=null;$('checks').onclick=e=>{const b=e.target.closest('[data-answer54]');if(!b)return;const idx=+b.dataset.index54;const wasEmpty=!items5[idx].a;items5[idx].a=b.dataset.answer54;invalidate54();if(single54){if(idx===items5.length-1){renderQuestions54();persist54();$('judge').scrollIntoView({behavior:'smooth',block:'center'});return;}if(wasEmpty||idx<items5.length-1)cursor54=Math.min(items5.length-1,idx+1);}renderQuestions54();persist54();};
+$('toggle54').onclick=()=>{single54=!single54;renderQuestions54();persist54()};$('prev54').onclick=()=>{cursor54--;renderQuestions54();persist54()};$('next54').onclick=()=>{cursor54++;renderQuestions54();persist54()};$('onlyCore').onchange=renderQuestions54;
+score5=function(items){let sums=Array(12).fill(0),counts=Array(12).fill(0);for(const q of items)if(q.d!==undefined&&Object.hasOwn(val54,q.a)){counts[q.d]++;sums[q.d]+=val54[q.a];}const values=sums.map((v,i)=>counts[i]?v/counts[i]:null),extra=items.filter(q=>q.h!==undefined&&Object.hasOwn(val54,q.a));const ranks=profiles5.map((p,i)=>{const base=100-values.reduce((s,v,d)=>s+(v===null?0:Math.abs(v-p[d])),0)/Math.max(1,counts.filter(Boolean).length);let evidence=extra.reduce((s,q)=>{const dist=p.reduce((a,v,d)=>a+Math.abs(v-profiles5[q.h][d]),0)/1200;const w=i===q.h?1:Math.max(-.5,.45-2*dist);return s+w*q.sign*(val54[q.a]/50-1)},0)/Math.max(1,extra.length);return {i,base,evidence,score:Math.max(0,Math.min(100,base+20*evidence))}}).sort((a,b)=>b.score-a.score||a.i-b.i);return {values,counts,ranks,n:counts.reduce((a,b)=>a+b,0),extra:extra.length};};
+function follow54(r){let picks=[];const missing=r.counts.map((v,d)=>v?null:d).filter(v=>v!==null);const add=(d)=>{const q=prompts5[d].find(q=>!items5.some(x=>x.q===q)&&!picks.some(x=>x.q===q));if(q)picks.push({d,q,a:''})};missing.slice(0,8).forEach(add);if(!picks.length){const top=r.ranks.slice(0,8);const used=new Set(items5.filter(q=>q.id!==undefined).map(q=>Math.floor(q.id/4)));const candidates=bank51.filter(q=>top.some(x=>x.i===q.h)&&!used.has(Math.floor(q.id/4)));for(let j=0;j<8;j++){const sign=j%2? -1:1;const q=candidates.filter(q=>q.sign===sign&&!used.has(Math.floor(q.id/4))).sort((a,b)=>{const spread=q=>top.reduce((s,x)=>s+(x.i===q.h?1:0),0);return spread(b)-spread(a)||a.id-b.id})[0];if(q){picks.push({...q,a:''});used.add(Math.floor(q.id/4));}}}if(!picks.length){alert('目前沒有未使用的補問題目。');return;}cursor54=items5.length;items5.push(...picks);invalidate54();renderQuestions54();persist54();}
+function assess54(){const r=score5(items5),enough=r.counts.every(Boolean)&&r.n>=Math.ceil(+$('mode44').value/2),gap=r.ranks[0].score-r.ranks[1].score;selected54=null;castPickedHex56=null;result5=enough?{...r,key:context5(),ambiguous:gap<4}:null;const msg=!enough?'線索不足，請補足特質/能力指標':gap<4?'候選卦接近，請比較或補問':'較接近 '+N[r.ranks[0].i]+' 卦';$('cresult').innerHTML=`<section style="grid-column:1/-1"><h2>${msg}</h2><p>有效基本回答 ${r.n}；專屬回答 ${r.extra}。分數不是機率。</p><details><summary>12項特質/能力指標</summary>${r.values.map((v,i)=>`<p>${axes5[i]}：${v===null?'缺少資料':Math.round(v)}</p>`).join('')}</details>${enough?`<h3>最貼近你近況的 8 種狀態（可自行點選採用）</h3><p style="font-size:14px;color:var(--mute);margin-bottom:8px">系統依你的回答列出相似度最高的前 8 個卦象。若第 1 名與其他狀態分數接近，可依實際感受點擊「採用此方向」作為後續改善與行動計畫的依據。</p>${r.ranks.slice(0,8).map(x=>`<p>${N[x.i]} ${x.score.toFixed(2)} 分 ${escHtml(I[x.i][0])} <button type="button" class="sub" data-pick54="${x.i}">採用此卦</button></p>`).join('')}<details><summary>展開完整 64 種生活情境相似度排行</summary>${r.ranks.map(x=>`<p>${N[x.i]} ${x.score.toFixed(2)}（基礎 ${x.base.toFixed(1)}）</p>`).join('')}</details>`:''}<button type="button" class="sub" id="follow54">${enough?'再比較：智慧追問（最多8題）':'補足缺少指標（最多8題）'}</button><p>可以停止追問；相近分數不必強制定卦。</p></section>`;$('follow54').onclick=()=>follow54(r);$('cstale').style.display='none';SUMMARIES.test=saved42.test=enough?msg+'\n'+r.ranks.slice(0,3).map(x=>N[x.i]+' '+x.score.toFixed(2)).join('、'):'';showRoute5();render42();persist54();}
+assess5=assess54;$('judge').onclick=assess54;
+$('cresult').onclick=e=>{const b=e.target.closest('[data-pick54]');if(!b||!result5)return;selected54=+b.dataset.pick54;castPickedHex56=null;const hitRank=Array.isArray(result5.ranks)?result5.ranks.find(x=>x.i===selected54):null;selectedPickLabel592=hitRank?`${hitRank.castRole?'['+hitRank.castRole+'] ':''}${N[hitRank.i]} ${hitRank.score.toFixed(2)} 分 ${I[hitRank.i][0]}`:`${N[selected54]}卦 ${I[selected54][0]}`;showRoute5();render42();persist54();b.textContent='✓ 已採用此卦';showToast58('✓ 已採用「'+selectedPickLabel592+'」作為改善方向');};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-adopt-cast]');if(!b)return;castPickedHex56=+b.dataset.adoptCast;selected54=null;showRoute5();render42();persist54();switchTab('route');showToast58('✨ 已帶入「'+N[castPickedHex56]+'卦」前往 3. 斷卦／解卦建議');});
+function chosen54(){if(selected54!==null)return selected54;if(castPickedHex56!==null)return castPickedHex56;return result5?(result5.ambiguous?null:result5.ranks[0].i):null;}
+function renderSourceBanner(h,k,t){
+ const sb=$('sourceBanner');if(!sb)return;
+ if(castPickedHex56!==null && h!==null){
+  sb.className='source-banner k-now';
+  const castRole = lastCast58 ? (hexFullName(lastCast58.a).n-1===h ? '本卦' : (lastCast58.x && hexFullName(lastCast58.a^lastCast58.x).n-1===h ? '之卦' : '起卦卦象')) : '起卦帶入';
+  const qInfo = asked && asked.q ? `｜提問：「${escHtml(asked.q)}」` : `｜主題：${escHtml(AREAS[k])}`;
+  sb.innerHTML=`<span class="sb-badge">📌 依據來源：1. 起卦問事（抽卦帶入）</span>
+   <h3>目前斷卦／解卦建議依據：【${castRole}】${hexFullNameByIndex(h)}（${escHtml(I[h][0])}）</h3>
+   <p>對照個性：${escHtml(TYPES[t])}${qInfo}。若想改用生活情境比對結果，可前往「2. 依現況定卦」完成評估或點選採用其他卦象。</p>
+   <div class="sb-acts"><button type="button" class="sub" data-next42="cast">查看原起卦結果</button><button type="button" class="sub" data-next42="test">前往 2. 依現況定卦</button></div>`;
+  return `【建議依據】1. 起卦問事（${castRole}・${N[h]}卦 ${I[h][0]}）`;
+ }
+ if(selected54!==null && h!==null){
+  sb.className='source-banner k-adj';
+  const pickTag=(typeof selectedPickLabel592==='string'&&selectedPickLabel592)?selectedPickLabel592:`${N[h]}卦 ${I[h][0]}`;
+  const scopeLabel=(typeof scope59Mode!=='undefined'&&scope59Mode==='cast')?'起卦相關卦（核心 8 題）':`全部 64 卦（${$('mode44').options[$('mode44').selectedIndex]?.text||''}）`;
+  sb.innerHTML=`<span class="sb-badge">📌 依據來源：2. 依現況定卦（手動點選採用）</span>
+   <h3>目前斷卦／解卦建議依據：${escHtml(pickTag)}</h3>
+   <p>比對範圍：${escHtml(scopeLabel)}｜對照個性：${escHtml(TYPES[t])}｜主題：${escHtml(AREAS[k])}。</p>
+   <div class="sb-acts"><button type="button" class="sub" data-next42="test">返回 2. 依現況定卦調整</button>${lastCast58?'<button type="button" class="sub" data-next42="cast">查看 1. 起卦問事</button>':''}</div>`;
+  return `【建議依據】2. 依現況定卦（手動採用・${pickTag}）`;
+ }
+ if(result5){
+  sb.className='source-banner k-adj';
+  const scopeLabel=(typeof scope59Mode!=='undefined'&&scope59Mode==='cast')?'起卦相關卦（核心 8 題）':`全部 64 卦（${$('mode44').options[$('mode44').selectedIndex]?.text||''}）`;
+  const topHex=result5.ranks&&result5.ranks[0]?result5.ranks[0]:null;
+  const statusDesc=h!==null&&topHex?`最高相似卦【${N[h]}卦 ${I[h][0]}（${topHex.score.toFixed(2)} 分）】`:'候選卦分數接近（尚未指定單一卦象）';
+  sb.innerHTML=`<span class="sb-badge">📌 依據來源：2. 依現況定卦（自動評估結果）</span>
+   <h3>目前斷卦／解卦建議依據：${escHtml(statusDesc)}</h3>
+   <p>比對範圍：${escHtml(scopeLabel)}｜對照個性：${escHtml(TYPES[t])}｜主題：${escHtml(AREAS[k])}。你也可以回到「2. 依現況定卦」從前 8 名候選卦中手動點選「採用此卦」。</p>
+   <div class="sb-acts"><button type="button" class="sub" data-next42="test">前往 2. 依現況定卦挑選候選卦</button></div>`;
+  return `【建議依據】2. 依現況定卦（${statusDesc}）`;
+ }
+ sb.className='source-banner k-me';
+ sb.innerHTML=`<span class="sb-badge">📌 依據來源：預設 MBTI 人格固定路線（尚未帶入起卦或現況定卦）</span>
+  <h3>目前顯示：${escHtml(TYPES[t])} × 【${escHtml(AREAS[k])}】預設路線</h3>
+  <p>尚未偵測到「1. 起卦問事」帶入或「2. 依現況定卦」評估結果。完成任一步驟後，此處會自動標示你的專屬斷卦／解卦依據。</p>
+  <div class="sb-acts"><button type="button" class="sub" data-next42="cast">前往 1. 起卦問事</button><button type="button" class="sub" data-next42="test">前往 2. 依現況定卦</button></div>`;
+ return `【建議依據】預設 MBTI 人格固定路線（${TYPES[t]}・${AREAS[k]}）`;
+}
+showRoute5=function(){SUMMARIES.route=saved42.route='';const h=chosen54(),k=+$('carea').value,t=+$('type3').value;const bannerSummary=renderSourceBanner(h,k,t);if(h===null&&!result5){route5.innerHTML='<p>尚未完成「1. 起卦問事」帶入或「2. 依現況定卦」評估，可先使用下方MBTI 固定路線與知識庫探索。</p>';return;}const low=result5?result5.values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v).slice(0,2):[];const pickDetailTag=(typeof selectedPickLabel592==='string'&&selectedPickLabel592)?selectedPickLabel592:(selected54!==null?`${N[selected54]}卦 ${I[selected54][0]}`:'');
+const sourceTag=selected54!==null?`依你選定的${pickDetailTag}建議/方向`:castPickedHex56!==null?'依「1. 起卦問事」帶入的卦象建議/方向':'依「2. 現況定卦」評估最高相似卦建議/方向';route5.innerHTML=`<h2>${sourceTag}</h2>${low.length?`<p>可優先探索特質/能力指標：${low.map(x=>axes5[x.i]).join('、')}。</p>`:''}${h===null?'<p>候選卦接近，尚未選定方向。以下為共同建議：記錄事實、尋求支持、採取安全小步驟。</p>':detail53(k,h,t)+`<details><summary>人格成長分析</summary>${detail52(h,t)}</details>`}`;SUMMARIES.route=saved42.route=h===null?`${bannerSummary}\n【動態現況建議】${sourceTag}：候選卦接近，建議先記錄事實、尋求支持、採取安全小步驟。`:`${bannerSummary}\n【動態現況建議】${sourceTag}：${N[h]}卦（${I[h][0]}）\n- 具體改善（${AREAS[k]}）：${knowledge53[k*64+h].action}\n- 行為盲點提醒：${knowledge52[h*16+t].blind}\n- 人格成長練習：${knowledge52[h*16+t].action}`;};
+for(const id of ['use52','use53']){const old=$(id).onclick;$(id).onclick=()=>{const h=chosen54();if(h===null){alert('請先完成評估並確認候選方向。');return;}if(id==='use52'){$('h52').value=h;$('t52').value=$('type3').value;view52()}else{$('h53').value=h;$('a53').value=$('carea').value;$('t53').value=$('type3').value;view53()}}}
+// Preserve plan progress by topic and duration, independent of assessment refresh.
+reset42=function(){saved42.cast='';context42=key42();};
+render42=function(){ensure42();const k=+$('area').value;$('progress42').textContent=`目前主題：${AREAS[k]} ｜ 入口完成 ${(saved42.cast?1:0)+(saved42.test?1:0)}/2（${saved42.route?'已生成改善路線':'待生成改善路線'}）`;$('combined42').innerHTML=[['問事情','cast'],['了解自己的現況','test'],['找改善方法','route']].map(([l,key])=>`<details><summary>${l}</summary><p style="white-space:pre-wrap">${escHtml(saved42[key]||'尚未完成')}</p><button data-next42="${key}">前往${l}</button></details>`).join('');const n=+period5.value,key=k+'|'+n,done=plans54[key]||{};const h=chosen54();const action=h===null?TOPICS[k][3]:knowledge53[k*64+h].action;const phases=n===7?['認識與嘗試']:n===30?['覺察','練習','調整','回顧']:['建立基礎','深化練習','鞏固成果'];$('days42').innerHTML=Array.from({length:n},(_,i)=>{const phase=phases[Math.min(phases.length-1,Math.floor(i/(n/phases.length)))];const task=i%7===4?action:days42[i%7];return `<label><input type="checkbox" data-day54="${i}" ${done[i]?'checked':''}> 第${i+1}天・${phase}：${escHtml(task)}</label>`}).join('');};
+$('days42').onchange=e=>{const i=e.target.dataset.day54;if(i===undefined)return;const key=$('area').value+'|'+period5.value;(plans54[key]??={})[i]=e.target.checked;persist54()};period5.onchange=()=>{render42();persist54()};$('note42').oninput=persist54;
+const oldReset54=reset5;reset5=function(){const prior=items5.slice();oldReset54();for(const q of items5){const match=prior.find(x=>x.q===q.q);if(match)q.a=match.a;}cursor54=0;renderQuestions54();invalidate54();persist54();};$('clearC').onclick=()=>{if(confirm('清除目前回答？')){items5=[];reset5();}};
+const backup54=document.createElement('section');backup54.innerHTML='<h3>本機備份與還原</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button type="button" class="sub" id="backup54">匯出目前進度 JSON</button><button type="button" class="danger-sub" id="fullReset57">🔄 開啟全新探索（重置目前狀態）</button></div><label style="display:block;font-size:14px">還原進度 JSON<input id="restore54" type="file" accept="application/json,.json"></label>';$('panel-plan').append(backup54);
+function restore54(s){if(s.version!==54||!Array.isArray(s.items)||![16,32,64,128].includes(+s.mode)||!(+s.type>=0&&+s.type<16)||!(+s.area>=0&&+s.area<48))throw Error('格式不符');restoring54=true;try{syncType(String(s.type));syncArea(String(s.area));$('mode44').value=s.mode;items5=[];oldReset54();for(const q of s.items){const target=items5.find(x=>x.q===q.q);if(target)target.a=labels54.some(x=>x[0]===q.a)?q.a:'';else if(Number.isInteger(q.id)&&bank51[q.id])items5.push({...bank51[q.id],a:labels54.some(x=>x[0]===q.a)?q.a:''});else if(Number.isInteger(q.d)&&prompts5[q.d]?.includes(q.q))items5.push({d:q.d,q:q.q,a:labels54.some(x=>x[0]===q.a)?q.a:''});}plans54=s.plans&&typeof s.plans==='object'?s.plans:{};$('note42').value=String(s.note||'');period5.value=['7','30','90'].includes(s.period)?s.period:'7';last5=context5();invalidate54();if(Number.isInteger(s.castPickedHex56)&&s.castPickedHex56>=0&&s.castPickedHex56<64)castPickedHex56=s.castPickedHex56;if(Number.isInteger(s.cursor54))cursor54=s.cursor54;if(typeof s.single54==='boolean')single54=s.single54;renderQuestions54();const rCheck=score5(items5);if(rCheck.counts.every(Boolean)&&rCheck.n>=Math.ceil(+$('mode44').value/2)){assess54();if(Number.isInteger(s.selected54)&&s.selected54>=0&&s.selected54<64){selected54=s.selected54;showRoute5();render42();}}else{showRoute5();render42();}}finally{restoring54=false;}persist54();}
+$('backup54').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(snapshot54())],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='yi58-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);showToast58('✓ 已匯出 v5.8 進度備份檔');};$('restore54').onchange=async e=>{try{restore54(JSON.parse(await e.target.files[0].text()));alert('已成功還原進度並自動更新評估結果！')}catch{alert('備份格式錯誤或無法讀取。')}};
+$('fullReset57').onclick=()=>{if(!confirm('確定要開啟全新探索嗎？這將清除當前的起卦結果、問卷作答、當次行動勾選與筆記（本機歷史評估紀錄會保留）。'))return;castPickedHex56=null;selected54=null;result5=null;plans54={};saved42={cast:'',test:'',route:''};SUMMARIES.cast=SUMMARIES.test=SUMMARIES.route='';$('note42').value='';$('clearQ').click();$('coins4').innerHTML='';items5=[];oldReset54();cursor54=0;renderQuestions54();$('cresult').innerHTML='';$('cstale').style.display='none';showRoute5();render42();persist54();switchTab('cast');};
+for(const lib of [lib52,lib53]){const d=document.createElement('details'),s=document.createElement('summary');s.textContent=lib.querySelector('h2').textContent;lib.before(d);d.append(s,lib);}
+try{const s=localStorage.getItem(storage54);if(s){restore54(JSON.parse(s));}}catch{}renderQuestions54();showRoute5();render42();
+
+
+let selectedPickLabel592='';
+// v5.9.1 方法一：起卦連動縮限（預設啟用，並精簡為最核心的 8 題）
+let scope59Mode = 'all';
+let savedModeBeforeCast591 = $('mode44').value || '16';
+const CORE8_INDICES_591 = [
+ [0, 1], // 行動力
+ [1, 0], // 自信心
+ [2, 0], // 安全感
+ [3, 0], // 情緒穩定
+ [4, 1], // 人際信任
+ [6, 0], // 自主能力
+ [7, 0], // 適應能力
+ [11, 0] // 改變意願
+];
+function getCastPool59(){
+ if(!lastCast58)return [];
+ const {a, x} = lastCast58;
+ const hu = ((a>>1)&7)|(((a>>2)&7)<<3);
+ const cuo = a^63;
+ const zong = Array.from({length:6},(_,i)=>((a>>i)&1)<<(5-i)).reduce((u,v)=>u|v,0);
+ const rawBits = [a, ...(x?[a^x]:[]), hu, cuo, zong];
+ const seen = new Set(), out = [];
+ for(const b of rawBits){
+  const idx = hexFullName(b).n - 1;
+  if(idx>=0 && idx<64 && !seen.has(idx)){
+   seen.add(idx);
+   const role = out.length===0?'本卦':(x && b===(a^x))?'之卦':b===hu?'互卦':b===cuo?'錯卦':'綜卦';
+   out.push({idx, name:N[idx], role});
+  }
+ }
+ return out;
+}
+function applyCore8Questions591(preserveAnswers){
+ const prior = preserveAnswers ? items5.slice() : [];
+ result5 = null;
+ follow5 = false;
+ items5 = CORE8_INDICES_591.map(([d, j])=>{
+  const qText = prompts5[d][j];
+  const matched = prior.find(x=>x.q===qText);
+  return {d, q:qText, a:(matched && matched.a) ? matched.a : ''};
+ });
+ cursor54 = 0;
+ $('cresult').innerHTML = '';
+ $('cstale').style.display = 'none';
+ SUMMARIES.test = '';
+ saved42.test = '';
+ renderQuestions54();
+}
+function updateScopeHint59(){
+ const hint = $('scopeHint59');
+ const mSel = $('mode44'), mWrap = $('mode44Wrap');
+ if(mSel) mSel.disabled = (scope59Mode === 'cast');
+ if(mWrap) mWrap.style.opacity = (scope59Mode === 'cast') ? '0.62' : '1';
+ if(!hint)return;
+ const pool = getCastPool59();
+ if(scope59Mode==='cast'){
+  if(!pool.length){
+   hint.innerHTML = '<span class="k-warn">已精簡為最核心 8 題（尚未偵測到前次起卦紀錄）</span>：可先至「1. 起卦問事」起卦，或切換為「全部 64 卦」。';
+  }else{
+   hint.innerHTML = '已啟動<strong>起卦連動縮限・最核心 8 題</strong>（候選共 ' + pool.length + ' 卦：' + pool.map(p=>`${p.role}・${escHtml(p.name)}卦`).join('、') + '）。快速回答 8 題即可比對最貼近你近況的狀態。';
+  }
+ }else{
+  hint.textContent = pool.length
+   ? `目前比對全部 64 卦；若想聚焦在剛才起卦抽出的 ${pool.length} 個相關卦象並精簡為 8 題，可切換上方「僅比對前次起卦相關卦」。`
+   : '目前比對全部 64 卦；若先在「1. 起卦問事」起卦，可切換「僅比對前次起卦相關卦」並精簡為最核心 8 題。';
+ }
+}
+const origReset5_591 = reset5;
+reset5 = function(){
+ if(scope59Mode === 'cast'){
+  applyCore8Questions591(true);
+  invalidate54();
+  persist54();
+ }else{
+  origReset5_591();
+ }
+};
+const origScore5_59 = score5;
+score5 = function(items){
+ const res = origScore5_59(items);
+ const pool = getCastPool59();
+ if(scope59Mode === 'cast' && pool.length > 0){
+  const allowed = new Set(pool.map(p=>p.idx));
+  const roleMap = Object.fromEntries(pool.map(p=>[p.idx, p.role]));
+  const filtered = res.ranks.filter(x=>allowed.has(x.i)).map(x=>({...x, castRole:roleMap[x.i]}));
+  filtered.sort((a,b)=>b.score-a.score||a.i-b.i);
+  return {...res, ranks:filtered, scopedCast:true, castPool:pool};
+ }
+ return {...res, scopedCast:false, castPool:pool};
+};
+const origAssess54_59 = assess54;
+assess54 = function(){
+ origAssess54_59();
+ const r = score5(items5);
+ const minReq = (scope59Mode === 'cast') ? Math.min(4, Math.max(1, Math.ceil(items5.length/2))) : Math.ceil(+$('mode44').value/2);
+ const enough = r.counts.some(Boolean) && r.n >= minReq;
+ if(r.scopedCast && r.ranks.length > 0){
+  const gap = r.ranks.length > 1 ? (r.ranks[0].score - r.ranks[1].score) : 100;
+  selected54 = null;
+  castPickedHex56 = null;
+  result5 = enough ? {...r, key:context5(), ambiguous:gap<4} : null;
+  const top = r.ranks[0];
+  const msg = !enough ? `線索不足（核心 8 題至少需有效作答 ${minReq} 題）`
+   : gap < 4 ? '起卦候選卦分數接近，請比較或點選採用'
+   : `較接近 ${N[top.i]} 卦 ${I[top.i][0]}（${top.castRole}・核心 8 題）`;
+  const listTitle = `最貼近你近況的起卦相關狀態（共 ${r.ranks.length} 卦，可自行點選採用）`;
+  $('cresult').innerHTML = `<section style="grid-column:1/-1"><h2>${escHtml(msg)}</h2><p>比對範圍：起卦連動縮限・核心 8 題（${r.castPool.map(p=>p.role+'・'+p.name+'卦').join('、')}）｜有效基本回答 ${r.n}／${items5.length}；專屬回答 ${r.extra}。分數不是機率。</p><details><summary>12項特質/能力指標</summary>${r.values.map((v,i)=>`<p>${axes5[i]}：${v===null?'缺少資料':Math.round(v)}</p>`).join('')}</details>${enough?`<h3>${escHtml(listTitle)}</h3><p style="font-size:14px;color:var(--mute);margin-bottom:8px">僅針對前次起卦產生的相關卦象計算相似度；可依實際感受點擊「採用此方向」作為後續改善與行動計畫的依據。</p>${r.ranks.map(x=>`<p><strong>[${escHtml(x.castRole)}]</strong> ${N[x.i]} ${x.score.toFixed(2)} 分 <span style="color:var(--accent);font-weight:700">${escHtml(I[x.i][0])}</span> <button type="button" class="sub" data-pick54="${x.i}">採用此卦</button></p>`).join('')}`:''}<button type="button" class="sub" id="follow54">${enough?'再比較：智慧追問（最多8題）':'補足缺少指標（最多8題）'}</button><p>可以停止追問；相近分數不必強制定卦。</p></section>`;
+  $('follow54').onclick = ()=>follow54(r);
+  $('cstale').style.display = 'none';
+  SUMMARIES.test = saved42.test = enough ? msg + '\n' + r.ranks.slice(0,3).map(x=>`[${x.castRole}]${N[x.i]} ${x.score.toFixed(2)}`).join('、') : '';
+  showRoute5();
+  render42();
+  persist54();
+ }else if(scope59Mode === 'cast' && (!r.castPool || !r.castPool.length)){
+  $('cresult').innerHTML = `<section style="grid-column:1/-1"><h2>尚未有前次起卦卦象可供縮限</h2><p>請先到「1. 起卦問事」抽卦一次，再回到此處使用「僅比對前次起卦相關卦」，或改選「全部 64 卦」。</p></section>`;
+  SUMMARIES.test = saved42.test = '';
+  showRoute5();
+  render42();
+ }
+};
+$('judge').onclick = assess54;
+function setScope59Mode(nextScope, silent){
+ const prevScope = scope59Mode;
+ if(prevScope === nextScope){
+  if($('scope59'))$('scope59').value = nextScope;
+  updateScopeHint59();
+  return;
+ }
+ scope59Mode = nextScope;
+ if($('scope59'))$('scope59').value = nextScope;
+ if(scope59Mode === 'cast'){
+  if(prevScope !== 'cast')savedModeBeforeCast591 = $('mode44').value;
+  applyCore8Questions591(false);
+ }else{
+  if(prevScope === 'cast' && savedModeBeforeCast591)$('mode44').value = savedModeBeforeCast591;
+  origReset5_591();
+  renderQuestions54();
+ }
+ updateScopeHint59();
+ invalidate54();
+ persist54();
+ if(!silent)showToast58(scope59Mode==='cast'?'✓ 已切換為「起卦連動縮限・核心 8 題」':'✓ 已切換為「全部 64 卦」比對模式');
+}
+$('scope59').onchange = ()=>setScope59Mode($('scope59').value, false);
+
+// Listen to clicks on:
+// 1) Fork card button "前往 2. 依現況定卦（起卦 + 現實校準） →" (data-fork-test59) -> set scope59 to 'cast'
+// 2) Tab "2. 依現況定卦" (data-tab="test") or pre-cast button (data-next42="test" outside fork-card) -> if !lastCast58, force scope59 to 'all'
+document.addEventListener('click', e=>{
+ const forkTestBtn = e.target.closest('[data-fork-test59]');
+ if(forkTestBtn){
+  if(lastCast58){
+   setScope59Mode('cast', true);
+   showToast58('✓ 已依前次起卦設定為「僅比對前次起卦相關卦（核心 8 題）」');
+  }else{
+   setScope59Mode('all', true);
+  }
+  return;
+ }
+ const tabTestBtn = e.target.closest('[data-tab="test"]');
+ const directTestBtn = e.target.closest('[data-next42="test"]');
+ if((tabTestBtn || directTestBtn) && !lastCast58){
+  setScope59Mode('all', true);
+ }
+});
+const origRenderCastFull58_59 = renderCastFull58;
+renderCastFull58 = function(reuse){
+ origRenderCastFull58_59(reuse);
+ updateScopeHint59();
+ if(scope59Mode==='cast'){
+  applyCore8Questions591(false);
+  invalidate54();
+ }
+};
+$('go').onclick = ()=>{
+ ensure42();
+ renderCastFull58(false);
+ showToast58('✓ 起卦完成！已同步更新九型對照與核心 8 題候選池');
+};
+const origSnapshot54_59 = snapshot54;
+snapshot54 = function(){
+ return {...origSnapshot54_59(), scope59Mode, savedModeBeforeCast591, selectedPickLabel592};
+};
+const origRestore54_59 = restore54;
+restore54 = function(s){
+ if(s && typeof s.selectedPickLabel592 === 'string'){
+  selectedPickLabel592 = s.selectedPickLabel592;
+ }
+ if(s && typeof s.savedModeBeforeCast591 === 'string'){
+  savedModeBeforeCast591 = s.savedModeBeforeCast591;
+ }
+ if(s && (s.scope59Mode==='cast' || s.scope59Mode==='all')){
+  scope59Mode = s.scope59Mode;
+  if($('scope59'))$('scope59').value = scope59Mode;
+ }
+ origRestore54_59(s);
+ if(scope59Mode === 'cast'){
+  applyCore8Questions591(true);
+  for(const q of items5){
+   const found = Array.isArray(s?.items) ? s.items.find(x=>x.q===q.q) : null;
+   if(found && labels54.some(lbl=>lbl[0]===found.a))q.a = found.a;
+  }
+  renderQuestions54();
+  const r8 = score5(items5);
+  const min8 = Math.min(4, Math.max(1, Math.ceil(items5.length/2)));
+  if(r8.counts.some(Boolean) && r8.n >= min8){
+   assess54();
+   if(Number.isInteger(s?.selected54) && s.selected54>=0 && s.selected54<64){
+    selected54 = s.selected54;
+    showRoute5();
+    render42();
+   }
+  }
+ }
+ if(!lastCast58 && scope59Mode==='cast'){
+  scope59Mode = 'all';
+  if($('scope59'))$('scope59').value = 'all';
+  origReset5_591();
+  renderQuestions54();
+ }
+ updateScopeHint59();
+};
+const origFullReset57_59 = $('fullReset57').onclick;
+$('fullReset57').onclick = ()=>{
+ scope59Mode = 'all';
+ if($('scope59'))$('scope59').value = 'all';
+ if($('mode44'))$('mode44').value = '16';
+ origFullReset57_59();
+ updateScopeHint59();
+};
+if(scope59Mode === 'cast'){
+ applyCore8Questions591(true);
+}
+updateScopeHint59();
+
+
+// P1 & P2 Integrated Enhancements (v6.0)
+(function enhanceTestJumpAndUnsure60(){
+ const jumpGrid = $("jumpGrid56");
+ if(!jumpGrid)return;
+ const foldWrap = document.createElement("details");
+ foldWrap.className = "jump-fold592";
+ const foldSummary = document.createElement("summary");
+ foldWrap.append(foldSummary, jumpGrid);
+ $("status54").after(foldWrap);
+
+ const origRenderQ54 = renderQuestions54;
+ renderQuestions54 = function(){
+  origRenderQ54();
+  const total = items5.length;
+  const answered = items5.filter(q => q.a).length;
+  const isOver16 = total > 16;
+  foldSummary.textContent = `題號快速跳轉（已答 ${answered}／${total} 題${isOver16 ? "・題數較多已自動收合，點此展開" : ""}）`;
+  foldWrap.open = !isOver16;
+ };
+
+ function buildUnsureGuideHtml60(){
+  const answeredItems = items5.filter(q => q.a);
+  const allNonScoring = answeredItems.length > 0 && answeredItems.every(q => q.a === "unsure" || q.a === "na");
+  if(!allNonScoring)return "";
+  return `
+   <div class="unsure-guide592" role="region" aria-label="不確定或暫不適用快捷引導">
+    <p><strong>💡 偵測到目前作答多為「不確定」或「不適用」：</strong>若最近兩週確實沒有對應情境，不必勉強猜測，可改用以下方式繼續：</p>
+    <div class="ug-btns">
+     <button type="button" class="sub" data-next42="cast" style="border-color:var(--now);color:var(--now);font-weight:700">改以「1. 起卦問事」卦象直接解讀</button>
+     <button type="button" class="sub" id="resetNonScoring592" style="border-color:var(--me);color:var(--me);font-weight:700">清除這批「不確定／不適用」重答</button>
+     <button type="button" class="sub" data-next42="plan" style="border-color:var(--adj);color:var(--adj);font-weight:700">直接前往「4. 行動計畫」做日常微調</button>
+    </div>
+   </div>`;
+ }
+
+ const origAssess54 = assess54;
+ assess54 = function(){
+  origAssess54();
+  if(!result5){
+   const sec = $("cresult") && $("cresult").querySelector("section");
+   const guideHtml = buildUnsureGuideHtml60();
+   if(sec && guideHtml){
+    sec.insertAdjacentHTML("beforeend", guideHtml);
+    const resetBtn = $("resetNonScoring592");
+    if(resetBtn){
+     resetBtn.onclick = ()=>{
+      items5.forEach(q => {
+       if(q.a === "unsure" || q.a === "na")q.a = "";
+      });
+      cursor54 = 0;
+      renderQuestions54();
+      invalidate54();
+      persist54();
+      showToast58("✓ 已清除「不確定／不適用」作答，可重新作答");
+     };
+    }
+   }
+  }
+ };
+ renderQuestions54();
+})();
+
+(function enhanceP2Details60(){
+ const customInput = $("customQ");
+ if(customInput){
+  let lastPickedBeforeCustom = null;
+  customInput.addEventListener("focus", ()=>{
+   if(customInput.value.trim())return;
+   const k = AREAS.findIndex((_, j) => $("q" + j) && $("q" + j).value);
+   if(k >= 0){
+    lastPickedBeforeCustom = { k, val: $("q" + k).value };
+   }
+  });
+  customInput.addEventListener("input", ()=>{
+   const txt = customInput.value.trim();
+   if(txt){
+    const k = AREAS.findIndex((_, j) => $("q" + j) && $("q" + j).value);
+    if(k >= 0){
+     lastPickedBeforeCustom = { k, val: $("q" + k).value };
+    }
+   }else if(lastPickedBeforeCustom){
+    const { k, val } = lastPickedBeforeCustom;
+    lastPickedBeforeCustom = null;
+    if(typeof syncArea === "function")syncArea(String(k));
+    const sel = $("q" + k);
+    if(sel && Array.from(sel.options).some(o => o.value === val)){
+     sel.value = val;
+     if($("topicSelect58"))$("topicSelect58").value = String(k);
+     if(typeof syncSingleQ58 === "function")syncSingleQ58(k);
+     updateQHint();
+     if(typeof render42 === "function")render42();
+     showToast58("✓ 已恢復先前選擇的反思問題");
+    }
+   }
+  });
+  const clearBtn = $("clearQ");
+  if(clearBtn){
+   clearBtn.addEventListener("click", ()=>{ lastPickedBeforeCustom = null; }, true);
+  }
+ }
+
+ const planPanel = $("panel-plan");
+ const planH2 = planPanel && planPanel.querySelector("h2");
+ let badgeEl = $("planSourceBadge592");
+ if(planH2 && !badgeEl){
+  badgeEl = document.createElement("div");
+  badgeEl.id = "planSourceBadge592";
+  badgeEl.className = "plan-badge592";
+  planH2.after(badgeEl);
+ }
+
+ function updatePlanBadge60(){
+  if(!badgeEl)return;
+  const t = +($("type") && $("type").value || 0);
+  const k = +($("area") && $("area").value || 0);
+  const typeName = (typeof TYPES !== "undefined" && TYPES[t]) ? TYPES[t] : `${t+1} 型`;
+  const areaName = (typeof AREAS !== "undefined" && AREAS[k]) ? AREAS[k] : "";
+
+  let srcLabel = "預設路線";
+  let hexLabel = "尚未選定特定卦象";
+  if(typeof selected54 !== "undefined" && selected54 !== null){
+   srcLabel = "2. 現況定卦（手動採用）";
+   hexLabel = `${N[selected54]}卦・${I[selected54][0]}`;
+  }else if(typeof castPickedHex56 !== "undefined" && castPickedHex56 !== null){
+   srcLabel = "1. 起卦問事（抽卦帶入）";
+   hexLabel = `${N[castPickedHex56]}卦・${I[castPickedHex56][0]}`;
+  }else if(typeof result5 !== "undefined" && result5 && !result5.ambiguous && result5.ranks && result5.ranks[0]){
+   const topIdx = result5.ranks[0].i;
+   srcLabel = "2. 現況定卦（最高相似）";
+   hexLabel = `${N[topIdx]}卦・${I[topIdx][0]}`;
+  }else if(typeof R !== "undefined" && R[t] && R[t][k]){
+   const gName = R[t][k][3];
+   const gIdx = N.indexOf(gName);
+   hexLabel = gIdx >= 0 ? `建議轉向 ${gName}卦・${I[gIdx][0]}` : `${gName}卦`;
+  }
+
+  badgeEl.innerHTML = `
+   <span class="pb-tag">依據來源：${escHtml(srcLabel)}</span>
+   <span>${escHtml(typeName)} × 【${escHtml(areaName)}】</span>
+   <span class="pb-hex">${escHtml(hexLabel)}</span>`;
+ }
+
+ if(typeof render42 === "function"){
+  const origRender42_60 = render42;
+  render42 = function(){
+   origRender42_60();
+   updatePlanBadge60();
+  };
+ }
+ updatePlanBadge60();
+})();
+
+</script>
+</html>
