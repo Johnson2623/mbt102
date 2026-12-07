@@ -1133,7 +1133,7 @@ showRoute5();render42();
 // v5.4 consolidated assessment controller; legacy knowledge and casting retained.
 const labels54=[['yes','非常符合'],['mostly','大致符合'],['half','有時符合'],['little','不太符合'],['no','完全不符合'],['unsure','不確定'],['na','不適用']];
 const val54={yes:100,mostly:75,half:50,little:25,no:0};
-let cursor54=0, single54=true, selected54=null, castPickedHex56=null, plans54={}, restoring54=false;
+let cursor54=0, single54=true, selected54=null, castPickedHex56=null, plans54={}, restoring54=false, selectedPickLabel592='';
 const storage54='yi54-session';
 const tools54=document.createElement('div');tools54.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><button id="toggle54" class="sub" type="button">切換全部題目</button> <button id="prev54" class="sub" type="button">← 上一題</button> <button id="next54" class="sub" type="button">下一題 →</button> <button id="fillNa58" class="sub" type="button" hidden>其餘未答標為不適用</button></div><div id="jumpGrid56" class="q-jump-grid" aria-label="題號快速跳轉"></div><p id="status54" aria-live="polite" style="margin:4px 0 8px"></p>';$('checks').before(tools54);
 
@@ -1208,7 +1208,7 @@ for(const lib of [lib52,lib53]){const d=document.createElement('details'),s=docu
 try{const s=localStorage.getItem(storage54);if(s){restore54(JSON.parse(s));}}catch{}renderQuestions54();showRoute5();render42();
 
 
-let selectedPickLabel592='';
+
 // v5.9.1 方法一：起卦連動縮限（預設啟用，並精簡為最核心的 8 題）
 let scope59Mode = 'all';
 let savedModeBeforeCast591 = $('mode44').value || '16';
@@ -1595,6 +1595,38 @@ updateScopeHint59();
  }
  updatePlanBadge60();
 })();
+
+
+function rebuildByMode44(){
+ result5=null;
+ follow5=false;
+ items5=[];
+ const n=+$('mode44').value;
+ if(n===16){
+  const core16=[[0,1],[1,0],[2,0],[3,0],[4,1],[5,1],[6,0],[7,0],[8,0],[9,0],[10,0],[11,0],[2,1],[6,2],[9,3],[11,7]];
+  for(const [d,j] of core16)items5.push({d,q:prompts5[d][j],a:''});
+ }else{
+  for(let i=0;i<n;i++){
+   const d=i%12,j=Math.floor(i/12);
+   items5.push({d,q:prompts5[d][j],a:''});
+  }
+ }
+ cursor54=0;
+ $('cresult').innerHTML='';
+ $('cstale').style.display='none';
+ SUMMARIES.test='';
+ saved42.test='';
+ if(typeof renderQuestions54==='function')renderQuestions54();
+ if(typeof render42==='function')render42();
+}
+$('mode44').onchange=()=>{
+ if(typeof scope59Mode!=='undefined'&&scope59Mode==='cast'){
+  if(typeof applyCore8Questions591==='function')applyCore8Questions591(false);
+  return;
+ }
+ rebuildByMode44();
+};
+if(!items5.length)rebuildByMode44();
 
 </script>
 </html>
