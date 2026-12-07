@@ -296,6 +296,8 @@ function switchTab(name){
   btn.setAttribute("aria-selected",on?"true":"false");
  });
  ["cast","route","test","plan"].forEach(p=>{$("panel-"+p).hidden=p!==name});
+ if(name==="route"&&typeof showRoute5==="function")showRoute5();
+ if(name==="plan"&&typeof render42==="function")render42();
  scrollToTop592();
 }
 document.querySelectorAll('.tabs [role="tab"]').forEach(btn=>{
@@ -1152,45 +1154,82 @@ assess5=assess54;$('judge').onclick=assess54;
 $('cresult').onclick=e=>{const b=e.target.closest('[data-pick54]');if(!b||!result5)return;selected54=+b.dataset.pick54;castPickedHex56=null;const hitRank=Array.isArray(result5.ranks)?result5.ranks.find(x=>x.i===selected54):null;selectedPickLabel592=hitRank?`${hitRank.castRole?'['+hitRank.castRole+'] ':''}${N[hitRank.i]} ${hitRank.score.toFixed(2)} 分 ${I[hitRank.i][0]}`:`${N[selected54]}卦 ${I[selected54][0]}`;showRoute5();render42();persist54();b.textContent='✓ 已採用此卦';showToast58('✓ 已採用「'+selectedPickLabel592+'」作為改善方向');};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-adopt-cast]');if(!b)return;castPickedHex56=+b.dataset.adoptCast;selected54=null;showRoute5();render42();persist54();switchTab('route');showToast58('✨ 已帶入「'+N[castPickedHex56]+'卦」前往 3. 斷卦／解卦建議');});
 function chosen54(){if(selected54!==null)return selected54;if(castPickedHex56!==null)return castPickedHex56;return result5?(result5.ambiguous?null:result5.ranks[0].i):null;}
-function renderSourceBanner(h,k,t){
- const sb=$('sourceBanner');if(!sb)return;
- if(castPickedHex56!==null && h!==null){
-  sb.className='source-banner k-now';
-  const castRole = lastCast58 ? (hexFullName(lastCast58.a).n-1===h ? '本卦' : (lastCast58.x && hexFullName(lastCast58.a^lastCast58.x).n-1===h ? '之卦' : '起卦卦象')) : '起卦帶入';
-  const qInfo = asked && asked.q ? `｜提問：「${escHtml(asked.q)}」` : `｜主題：${escHtml(AREAS[k])}`;
-  sb.innerHTML=`<span class="sb-badge">📌 依據來源：1. 起卦問事（抽卦帶入）</span>
-   <h3>目前斷卦／解卦建議依據：【${castRole}】${hexFullNameByIndex(h)}（${escHtml(I[h][0])}）</h3>
-   <p>對照個性：${escHtml(TYPES[t])}${qInfo}。若想改用生活情境比對結果，可前往「2. 依現況定卦」完成評估或點選採用其他卦象。</p>
-   <div class="sb-acts"><button type="button" class="sub" data-next42="cast">查看原起卦結果</button><button type="button" class="sub" data-next42="test">前往 2. 依現況定卦</button></div>`;
-  return `【建議依據】1. 起卦問事（${castRole}・${N[h]}卦 ${I[h][0]}）`;
- }
- if(selected54!==null && h!==null){
-  sb.className='source-banner k-adj';
-  const pickTag=(typeof selectedPickLabel592==='string'&&selectedPickLabel592)?selectedPickLabel592:`${N[h]}卦 ${I[h][0]}`;
-  const scopeLabel=(typeof scope59Mode!=='undefined'&&scope59Mode==='cast')?'起卦相關卦（核心 8 題）':`全部 64 卦（${$('mode44').options[$('mode44').selectedIndex]?.text||''}）`;
-  sb.innerHTML=`<span class="sb-badge">📌 依據來源：2. 依現況定卦（手動點選採用）</span>
-   <h3>目前斷卦／解卦建議依據：${escHtml(pickTag)}</h3>
-   <p>比對範圍：${escHtml(scopeLabel)}｜對照個性：${escHtml(TYPES[t])}｜主題：${escHtml(AREAS[k])}。</p>
-   <div class="sb-acts"><button type="button" class="sub" data-next42="test">返回 2. 依現況定卦調整</button>${lastCast58?'<button type="button" class="sub" data-next42="cast">查看 1. 起卦問事</button>':''}</div>`;
-  return `【建議依據】2. 依現況定卦（手動採用・${pickTag}）`;
- }
- if(result5){
-  sb.className='source-banner k-adj';
-  const scopeLabel=(typeof scope59Mode!=='undefined'&&scope59Mode==='cast')?'起卦相關卦（核心 8 題）':`全部 64 卦（${$('mode44').options[$('mode44').selectedIndex]?.text||''}）`;
-  const topHex=result5.ranks&&result5.ranks[0]?result5.ranks[0]:null;
-  const statusDesc=h!==null&&topHex?`最高相似卦【${N[h]}卦 ${I[h][0]}（${topHex.score.toFixed(2)} 分）】`:'候選卦分數接近（尚未指定單一卦象）';
-  sb.innerHTML=`<span class="sb-badge">📌 依據來源：2. 依現況定卦（自動評估結果）</span>
-   <h3>目前斷卦／解卦建議依據：${escHtml(statusDesc)}</h3>
-   <p>比對範圍：${escHtml(scopeLabel)}｜對照個性：${escHtml(TYPES[t])}｜主題：${escHtml(AREAS[k])}。你也可以回到「2. 依現況定卦」從前 8 名候選卦中手動點選「採用此卦」。</p>
-   <div class="sb-acts"><button type="button" class="sub" data-next42="test">前往 2. 依現況定卦挑選候選卦</button></div>`;
-  return `【建議依據】2. 依現況定卦（${statusDesc}）`;
- }
- sb.className='source-banner k-me';
- sb.innerHTML=`<span class="sb-badge">📌 依據來源：預設 MBTI 人格固定路線（尚未帶入起卦或現況定卦）</span>
-  <h3>目前顯示：${escHtml(TYPES[t])} × 【${escHtml(AREAS[k])}】預設路線</h3>
-  <p>尚未偵測到「1. 起卦問事」帶入或「2. 依現況定卦」評估結果。完成任一步驟後，此處會自動標示你的專屬斷卦／解卦依據。</p>
-  <div class="sb-acts"><button type="button" class="sub" data-next42="cast">前往 1. 起卦問事</button><button type="button" class="sub" data-next42="test">前往 2. 依現況定卦</button></div>`;
- return `【建議依據】預設 MBTI 人格固定路線（${TYPES[t]}・${AREAS[k]}）`;
+function renderSourceBanner(h, k, t) {
+  const sb = $('sourceBanner');
+  if (!sb) return '【建議依據】預設 MBTI 人格固定路線';
+
+  const safeType = (Array.isArray(TYPES) && TYPES[t]) ? TYPES[t] : `類型 ${Number(t) + 1}`;
+  const safeArea = (Array.isArray(AREAS) && AREAS[k]) ? AREAS[k] : '人生方向';
+
+  if (castPickedHex56 !== null && h !== null && N[h] && I[h]) {
+    sb.className = 'source-banner k-now';
+    const castRole = lastCast58
+      ? (hexFullName(lastCast58.a).n - 1 === h
+        ? '本卦'
+        : (lastCast58.x && hexFullName(lastCast58.a ^ lastCast58.x).n - 1 === h ? '之卦' : '起卦卦象'))
+      : '起卦帶入';
+    const qInfo = (asked && asked.q)
+      ? `｜提問：「${escHtml(asked.q)}」`
+      : `｜主題：${escHtml(safeArea)}`;
+    sb.innerHTML = `
+      <span class="sb-badge">📌 依據來源：1. 起卦問事（抽卦帶入）</span>
+      <h3>目前斷卦／解卦建議依據：【${escHtml(castRole)}】${escHtml(hexFullNameByIndex(h))}（${escHtml(I[h][0])}）</h3>
+      <p>對照個性：${escHtml(safeType)}${qInfo}。若想改用最近兩週生活情境比對結果，可前往「2. 依現況定卦」完成評估或點選採用其他卦象。</p>
+      <div class="sb-acts">
+        <button type="button" class="sub" data-next42="cast">查看原起卦結果</button>
+        <button type="button" class="sub" data-next42="test">前往 2. 依現況定卦</button>
+      </div>`;
+    return `【建議依據】1. 起卦問事（${castRole}・${N[h]}卦 ${I[h][0]}）`;
+  }
+
+  if (selected54 !== null && h !== null && N[h] && I[h]) {
+    sb.className = 'source-banner k-adj';
+    const pickTag = (typeof selectedPickLabel592 === 'string' && selectedPickLabel592)
+      ? selectedPickLabel592
+      : `${N[h]}卦 ${I[h][0]}`;
+    const scopeLabel = (typeof scope59Mode !== 'undefined' && scope59Mode === 'cast')
+      ? '起卦相關卦（核心 8 題）'
+      : `全部 64 卦（${$('mode44')?.options[$('mode44').selectedIndex]?.text || '16題'}）`;
+    sb.innerHTML = `
+      <span class="sb-badge">📌 依據來源：2. 依現況定卦（手動點選採用）</span>
+      <h3>目前斷卦／解卦建議依據：${escHtml(pickTag)}</h3>
+      <p>比對範圍：${escHtml(scopeLabel)}｜對照個性：${escHtml(safeType)}｜主題：${escHtml(safeArea)}。</p>
+      <div class="sb-acts">
+        <button type="button" class="sub" data-next42="test">返回 2. 依現況定卦調整</button>
+        ${lastCast58 ? '<button type="button" class="sub" data-next42="cast">查看 1. 起卦問事</button>' : ''}
+      </div>`;
+    return `【建議依據】2. 依現況定卦（手動採用・${pickTag}）`;
+  }
+
+  if (result5) {
+    sb.className = 'source-banner k-adj';
+    const scopeLabel = (typeof scope59Mode !== 'undefined' && scope59Mode === 'cast')
+      ? '起卦相關卦（核心 8 題）'
+      : `全部 64 卦（${$('mode44')?.options[$('mode44').selectedIndex]?.text || '16題'}）`;
+    const topHex = (result5.ranks && result5.ranks[0]) ? result5.ranks[0] : null;
+    const statusDesc = (h !== null && topHex && N[h] && I[h])
+      ? `最高相似卦【${N[h]}卦 ${I[h][0]}（${topHex.score.toFixed(2)} 分）】`
+      : '候選卦分數接近（尚未指定單一卦象）';
+    sb.innerHTML = `
+      <span class="sb-badge">📌 依據來源：2. 依現況定卦（自動評估結果）</span>
+      <h3>目前斷卦／解卦建議依據：${escHtml(statusDesc)}</h3>
+      <p>比對範圍：${escHtml(scopeLabel)}｜對照個性：${escHtml(safeType)}｜主題：${escHtml(safeArea)}。你也可以回到「2. 依現況定卦」從候選卦中手動點選「採用此卦」。</p>
+      <div class="sb-acts">
+        <button type="button" class="sub" data-next42="test">前往 2. 依現況定卦挑選候選卦</button>
+      </div>`;
+    return `【建議依據】2. 依現況定卦（${statusDesc}）`;
+  }
+
+  sb.className = 'source-banner k-me';
+  sb.innerHTML = `
+    <span class="sb-badge">📌 依據來源：預設 MBTI 人格固定路線（尚未帶入起卦或現況定卦）</span>
+    <h3>目前顯示：${escHtml(safeType)} × 【${escHtml(safeArea)}】預設路線</h3>
+    <p>尚未偵測到「1. 起卦問事」帶入或「2. 依現況定卦」評估結果。下方先提供此 MBTI 類型與主題的起點、慣性與解套方向；你也可以隨時前往起卦或現況定卦帶入專屬卦象。</p>
+    <div class="sb-acts">
+      <button type="button" class="sub" data-next42="cast">前往 1. 起卦問事</button>
+      <button type="button" class="sub" data-next42="test">前往 2. 依現況定卦</button>
+    </div>`;
+  return `【建議依據】預設 MBTI 人格固定路線（${safeType}・${safeArea}）`;
 }
 showRoute5=function(){SUMMARIES.route=saved42.route='';const h=chosen54(),k=+$('carea').value,t=+$('type3').value;const bannerSummary=renderSourceBanner(h,k,t);if(h===null&&!result5){route5.innerHTML='<p>尚未完成「1. 起卦問事」帶入或「2. 依現況定卦」評估，可先使用下方MBTI 固定路線與知識庫探索。</p>';return;}const low=result5?result5.values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v).slice(0,2):[];const pickDetailTag=(typeof selectedPickLabel592==='string'&&selectedPickLabel592)?selectedPickLabel592:(selected54!==null?`${N[selected54]}卦 ${I[selected54][0]}`:'');
 const sourceTag=selected54!==null?`依你選定的${pickDetailTag}建議/方向`:castPickedHex56!==null?'依「1. 起卦問事」帶入的卦象建議/方向':'依「2. 現況定卦」評估最高相似卦建議/方向';route5.innerHTML=`<h2>${sourceTag}</h2>${low.length?`<p>可優先探索特質/能力指標：${low.map(x=>axes5[x.i]).join('、')}。</p>`:''}${h===null?'<p>候選卦接近，尚未選定方向。以下為共同建議：記錄事實、尋求支持、採取安全小步驟。</p>':detail53(k,h,t)+`<details><summary>人格成長分析</summary>${detail52(h,t)}</details>`}`;SUMMARIES.route=saved42.route=h===null?`${bannerSummary}\n【動態現況建議】${sourceTag}：候選卦接近，建議先記錄事實、尋求支持、採取安全小步驟。`:`${bannerSummary}\n【動態現況建議】${sourceTag}：${N[h]}卦（${I[h][0]}）\n- 具體改善（${AREAS[k]}）：${knowledge53[k*64+h].action}\n- 行為盲點提醒：${knowledge52[h*16+t].blind}\n- 人格成長練習：${knowledge52[h*16+t].action}`;};
@@ -1627,6 +1666,7 @@ $('mode44').onchange=()=>{
  rebuildByMode44();
 };
 if(!items5.length)rebuildByMode44();
+if(typeof showRoute5==='function')showRoute5();
 
 </script>
 </html>
